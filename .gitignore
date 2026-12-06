@@ -1,0 +1,20 @@
+﻿# Build artifacts
+*.o
+*.obj
+*.pch
+*.pdb
+*.idb
+*.ipch
+*.tlog
+*.ilk
+*.exp
+*.exe
+*.dll
+*.core
+*.log
+*.pid
+__pycache__/
+*.pyc
+.vs/
+bin/
+OBJDIR*/
