@@ -266,6 +266,8 @@ class MiniMap(ui.ScriptWindow):
 
 	def __Initialize(self):
 		self.positionInfo = 0
+		self.__positionInfoInput = None
+		self.__positionInfoText = None
 		self.observerCount = 0
 
 		self.OpenWindow = 0
@@ -413,14 +415,25 @@ class MiniMap(ui.ScriptWindow):
 
 		self.observerCount.SetText(localeInfo.MINIMAP_OBSERVER_COUNT % observerCount)
 
+	def __UpdatePositionInfo(self, x, y):
+		isArabic = localeInfo.IsARABIC()
+		position = (x, y, isArabic)
+		# A zero coordinate can change sign without changing float equality.
+		if position == self.__positionInfoInput and x and y:
+			return
+
+		positionFormat = "%.0f, %.0f" if isArabic else "(%.0f, %.0f)"
+		text = positionFormat % (x / 100, y / 100)
+		if text != self.__positionInfoText:
+			self.positionInfo.SetText(text)
+			self.__positionInfoText = text
+		self.__positionInfoInput = position
+
 	def OnUpdate(self):
 		(x, y, z) = player.GetMainCharacterPosition()
 		miniMap.Update(x, y)
 
-		if localeInfo.IsARABIC():
-			self.positionInfo.SetText("%.0f, %.0f" % (x/100, y/100))
-		else:
-			self.positionInfo.SetText("(%.0f, %.0f)" % (x/100, y/100))
+		self.__UpdatePositionInfo(x, y)
 
 		if self.tooltipInfo:
 			if True == self.MiniMapWindow.IsIn():

@@ -153,7 +153,7 @@ window = {
 					),
 				},
 
-				## Ã¤ÆÃ ¼³Á¤
+				## ÃƒÂ¤Ã†Ãƒ Â¼Â³ÃÂ¤
 				{
 					"name" : "chatting_setting_menu_bg", "type" : "image", "x" : 15, "y" : 37,
 					"image" : CHATTING_PATH + "chattingoption_menu_bg.sub",
@@ -162,7 +162,7 @@ window = {
 						{ "name" : "chatting_setting", "type" : "text", "x" : 0, "y" : 0, "text" : uiScriptLocale.CHATTING_SETTING_TITLE, "all_align":"center"	},
 					),
 				},
-				## ¸ñ·Ï µå·Ó´Ù¿î
+				## Â¸Ã±Â·Ã ÂµÃ¥Â·Ã“Â´Ã™Â¿Ã®
 				{
 					"name" : "chatting_setting_change_window", "type" : "window", "x" : 145, "y" : 64, "width" : 90, "height" : 18,			
 					"children" :
@@ -189,7 +189,7 @@ window = {
 						},
 					),
 				},
-				## ¸ñ·Ï
+				## Â¸Ã±Â·Ã
 				{
 					"name" : "chatting_setting_list_bg", "type" : "image", "x" : 18, "y" : 65,
 					"image" : CHATTING_PATH + "chattingoption_sub_large_bg.sub",
@@ -198,7 +198,7 @@ window = {
 						{ "name" : "chatting_setting_list", "type" : "text", "x" : 0, "y" : 0, "text" : uiScriptLocale.CHATTING_SETTING_LIST, "all_align":"center"	},
 					),
 				},
-				## ÀÏ¹İ
+				## Ã€ÃÂ¹Ã
 				{
 					"name" : "chatting_setting_talking_bg", "type" : "image", "x" : 18, "y" : 83,
 					"image" : CHATTING_PATH + "chattingoption_sub_large_bg.sub",
@@ -207,7 +207,7 @@ window = {
 						{ "name" : "chatting_setting_talking", "type" : "text", "x" : 0, "y" : 0, "text" : uiScriptLocale.CHATTING_SETTING_TALKING, "all_align":"center"	},
 					),
 				},
-				## ÆÄÆ¼
+				## Ã†Ã„Ã†Â¼
 				{
 					"name" : "chatting_setting_party_bg", "type" : "image", "x" : 18, "y" : 101,
 					"image" : CHATTING_PATH + "chattingoption_sub_large_bg.sub",
@@ -216,7 +216,7 @@ window = {
 						{ "name" : "chatting_setting_party", "type" : "text", "x" : 0, "y" : 0, "text" : uiScriptLocale.CHATTING_SETTING_PARTY, "all_align":"center"	},
 					),
 				},
-				## ±æµå
+				## Â±Ã¦ÂµÃ¥
 				{
 					"name" : "chatting_setting_guild_bg", "type" : "image", "x" : 18, "y" : 119,
 					"image" : CHATTING_PATH + "chattingoption_sub_large_bg.sub",
@@ -225,7 +225,7 @@ window = {
 						{ "name" : "chatting_setting_guild", "type" : "text", "x" : 0, "y" : 0, "text" : uiScriptLocale.CHATTING_SETTING_GUILD, "all_align":"center"	},
 					),
 				},
-				## ¿ÜÄ§
+				## Â¿ÃœÃ„Â§
 				{
 					"name" : "chatting_setting_shout_bg", "type" : "image", "x" : 18, "y" : 137,
 					"image" : CHATTING_PATH + "chattingoption_sub_large_bg.sub",
@@ -234,7 +234,7 @@ window = {
 						{ "name" : "chatting_setting_shout", "type" : "text", "x" : 0, "y" : 0, "text" : uiScriptLocale.CHATTING_SETTING_SHOUT, "all_align":"center"	},
 					),
 				},
-				## ½Ã½ºÅÛ
+				## Â½ÃƒÂ½ÂºÃ…Ã›
 				{
 					"name" : "chatting_setting_info_bg", "type" : "image", "x" : 18, "y" : 155,
 					"image" : CHATTING_PATH + "chattingoption_sub_large_bg.sub",
@@ -243,7 +243,7 @@ window = {
 						{ "name" : "chatting_setting_info", "type" : "text", "x" : 0, "y" : 0, "text" : uiScriptLocale.CHATTING_SETTING_SYSTEM, "all_align":"center"	},
 					),
 				},
-				## °øÁö
+				## Â°Ã¸ÃÃ¶
 				{
 					"name" : "chatting_setting_notice_bg", "type" : "image", "x" : 18, "y" : 173,
 					"image" : CHATTING_PATH + "chattingoption_sub_large_bg.sub",
@@ -252,7 +252,7 @@ window = {
 						{ "name" : "chatting_setting_notice", "type" : "text", "x" : 0, "y" : 0, "text" : uiScriptLocale.CHATTING_SETTING_NOTICE, "all_align":"center"	},
 					),
 				},				
-				## ¾ğ¾î¼³Á¤
+				## Â¾Ã°Â¾Ã®Â¼Â³ÃÂ¤
 				{
 					"name" : "languate_setting_menu_bg", "type" : "image", "x" : 15, "y" : 194,
 					"image" : "d:/ymir work/ui/chat/chattingoption_menu_bg.sub",
@@ -261,7 +261,7 @@ window = {
 						{ "name" : "language_setting_text", "type" : "text", "x" : 0, "y" : 0, "text" : "", "all_align":"center"	},
 					),
 				},
-				## ÀüÃ¼
+				## Ã€Ã¼ÃƒÂ¼
 				{
 					"name" : "chatting_setting_notice_bg", "type" : "image", "x" : 18, "y" : 222,
 					"image" : CHATTING_PATH + "chattingoption_sub_small_1_bg.sub",
@@ -278,7 +278,7 @@ window = {
 					"down_image"	: "d:/ymir work/ui/public/small_button_03.sub",
 					"text" : "ON",
 				},
-				## ¾ğ¾î1
+				## Â¾Ã°Â¾Ã®1
 				{
 					"name" : "chatting_setting_language1_bg", "type" : "image", "x" : 18, "y" : 242,
 					"image" : CHATTING_PATH + "chattingoption_sub_small_2_bg.sub",
@@ -287,7 +287,7 @@ window = {
 						{ "name" : "chatting_setting_language1", "type" : "text", "x" : 0, "y" : 0, "text" : uiScriptLocale.CHATTING_SETTING_LANGUAGE_1, "all_align":"center"	},
 					),
 				},
-				## ¾ğ¾î1 µå·Ó´Ù¿î
+				## Â¾Ã°Â¾Ã®1 ÂµÃ¥Â·Ã“Â´Ã™Â¿Ã®
 				{
 					"name" : "language_1_change_window", "type" : "window", "x" : 98, "y" : 241, "width" : 137, "height" : 18,
 					"children" :
@@ -314,7 +314,7 @@ window = {
 						},
 					),
 				},
-				## ¾ğ¾î2
+				## Â¾Ã°Â¾Ã®2
 				{
 					"name" : "chatting_setting_language2_bg", "type" : "image", "x" : 18, "y" : 260,
 					"image" : CHATTING_PATH + "chattingoption_sub_small_2_bg.sub",
@@ -323,7 +323,7 @@ window = {
 						{ "name" : "chatting_setting_language2", "type" : "text", "x" : 0, "y" : 0, "text" : uiScriptLocale.CHATTING_SETTING_LANGUAGE_2, "all_align":"center"	},
 					),
 				},
-				## ¾ğ¾î2 µå·Ó´Ù¿î
+				## Â¾Ã°Â¾Ã®2 ÂµÃ¥Â·Ã“Â´Ã™Â¿Ã®
 				{
 					"name" : "language_2_change_window", "type" : "window", "x" : 98, "y" : 260, "width" : 137, "height" : 18,
 					"children" :
@@ -350,7 +350,7 @@ window = {
 						},
 					),
 				},
-				## ¾ğ¾î3
+				## Â¾Ã°Â¾Ã®3
 				{
 					"name" : "chatting_setting_language3_bg", "type" : "image", "x" : 18, "y" : 278,
 					"image" : CHATTING_PATH + "chattingoption_sub_small_2_bg.sub",
@@ -359,7 +359,7 @@ window = {
 						{ "name" : "chatting_setting_language3", "type" : "text", "x" : 0, "y" : 0, "text" : uiScriptLocale.CHATTING_SETTING_LANGUAGE_3, "all_align":"center"	},
 					),
 				},
-				## ¾ğ¾î3 µå·Ó´Ù¿î
+				## Â¾Ã°Â¾Ã®3 ÂµÃ¥Â·Ã“Â´Ã™Â¿Ã®
 				{
 					"name" : "language_3_change_window", "type" : "window", "x" : 98, "y" : 278, "width" : 137, "height" : 18,					
 					"children" :
@@ -386,7 +386,7 @@ window = {
 						},
 					),
 				},
-				## ÁÖ»çÀ§ ¼³Á¤
+				## ÃÃ–Â»Ã§Ã€Â§ Â¼Â³ÃÂ¤
 				{
 					"name" : "dice_setting_menu_bg", "type" : "image", "x" : 15, "y" : 299,
 					"image" : "d:/ymir work/ui/chat/chattingoption_menu_bg.sub",
@@ -395,7 +395,7 @@ window = {
 						{ "name" : "dice_setting", "type" : "text", "x" : 0, "y" : 0, "text" : uiScriptLocale.CHATTING_SETTING_DICE_SETTING, "all_align":"center"	},
 					),
 				},
-				## ÁÖ»çÀ§
+				## ÃÃ–Â»Ã§Ã€Â§
 				{
 					"name" : "chatting_setting_dice_bg", "type" : "image", "x" : 18, "y" : 327,
 					"image" : CHATTING_PATH + "chattingoption_sub_large_bg.sub",
@@ -404,7 +404,7 @@ window = {
 						{ "name" : "chatting_setting_dice", "type" : "text", "x" : 0, "y" : 0, "text" : uiScriptLocale.CHATTING_SETTING_DICE, "all_align":"center"	},
 					),
 				},
-				## ½Ã½ºÅÛ ¼¼ºÎ¼³Á¤
+				## Â½ÃƒÂ½ÂºÃ…Ã› Â¼Â¼ÂºÃÂ¼Â³ÃÂ¤
 				{
 					"name" : "system_setting_menu_bg", "type" : "image", "x" : 15, "y" : 348,
 					"image" : "d:/ymir work/ui/chat/chattingoption_menu_bg.sub",
@@ -413,7 +413,7 @@ window = {
 						{ "name" : "system_setting", "type" : "text", "x" : 0, "y" : 0, "text" : uiScriptLocale.CHATTING_SETTING_DETAIL, "all_align":"center"	},
 					),
 				},
-				## °æÇèÄ¡
+				## Â°Ã¦Ã‡Ã¨Ã„Â¡
 				{
 					"name" : "chatting_setting_exp_bg", "type" : "image", "x" : 18, "y" : 376,
 					"image" : CHATTING_PATH + "chattingoption_sub_large_bg.sub",
@@ -422,7 +422,7 @@ window = {
 						{ "name" : "chatting_setting_exp", "type" : "text", "x" : 0, "y" : 0, "text" : uiScriptLocale.CHATTING_SETTING_EXP, "all_align":"center"	},
 					),
 				},
-				## ¾ÆÀÌÅÛ
+				## Â¾Ã†Ã€ÃŒÃ…Ã›
 				{
 					"name" : "chatting_setting_item_bg", "type" : "image", "x" : 18, "y" : 394,
 					"image" : CHATTING_PATH + "chattingoption_sub_large_bg.sub",
@@ -431,7 +431,7 @@ window = {
 						{ "name" : "chatting_setting_item", "type" : "text", "x" : 0, "y" : 0, "text" : uiScriptLocale.CHATTING_SETTING_ITEM, "all_align":"center"	},
 					),
 				},
-				## ÀçÈ­
+				## Ã€Ã§ÃˆÂ­
 				{
 					"name" : "chatting_setting_gold_bg", "type" : "image", "x" : 18, "y" : 412,
 					"image" : CHATTING_PATH + "chattingoption_sub_large_bg.sub",
@@ -440,7 +440,7 @@ window = {
 						{ "name" : "chatting_setting_gold", "type" : "text", "x" : 0, "y" : 0, "text" : uiScriptLocale.CHATTING_SETTING_GOLD, "all_align":"center"	},
 					),
 				},
-				## ÅÇÀÌ¸§ ¼¼ºÎ¼³Á¤
+				## Ã…Ã‡Ã€ÃŒÂ¸Â§ Â¼Â¼ÂºÃÂ¼Â³ÃÂ¤
 				{
 					"name" : "tabname_setting_menu_bg", "type" : "image", "x" : 15, "y" : 433,
 					"image" : "d:/ymir work/ui/chat/chattingoption_menu_bg.sub",

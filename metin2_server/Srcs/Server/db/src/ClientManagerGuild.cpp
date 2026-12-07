@@ -165,12 +165,8 @@ void CClientManager::GuildWar(CPeer* peer, TPacketGuildWar* p)
 				sys_log(0, "GuildWar: GUILD_WAR_RESERVE type(%s) guild(%d - %d)", __GetWarType(p->bType), p->dwGuildFrom, p->dwGuildTo);
 			CGuildManager::instance().RemoveDeclare(p->dwGuildFrom, p->dwGuildTo);
 
-			if (!CGuildManager::instance().ReserveWar(p))
-				p->bWar = GUILD_WAR_CANCEL;
-			else
-				p->bWar = GUILD_WAR_RESERVE;
-
-			break;
+			CGuildManager::instance().ReserveWar(*p);
+			return;
 
 		case GUILD_WAR_ON_WAR:
 			sys_log(0, "GuildWar: GUILD_WAR_ON_WAR type(%s) guild(%d - %d)", __GetWarType(p->bType), p->dwGuildFrom, p->dwGuildTo);
@@ -230,14 +226,5 @@ void CClientManager::SendGuildSkillUsable(DWORD guild_id, DWORD dwSkillVnum, boo
 
 void CClientManager::GuildChangeMaster(TPacketChangeGuildMaster* p)
 {
-	if (CGuildManager::instance().ChangeMaster(p->dwGuildID, p->idFrom, p->idTo) == true)
-	{
-		TPacketChangeGuildMaster packet;
-		packet.dwGuildID = p->dwGuildID;
-		packet.idFrom = 0;
-		packet.idTo = 0;
-
-		ForwardPacket(HEADER_DG_ACK_CHANGE_GUILD_MASTER, &packet, sizeof(packet));
-	}
+	CGuildManager::instance().ChangeMaster(*p);
 }
-

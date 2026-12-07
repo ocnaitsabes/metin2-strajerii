@@ -180,7 +180,7 @@ window = {
 					"name" : "probability_text_window", "type" : "window", "x" : 326, "y" : 151, "width" : 120, "height" : 18,
 					"children" :
 					(
-						{"name":"probability_text", "type":"text", "x":0, "y":0, "text":"µµ", "all_align" : "center", "color" : 0xffEEA900, },
+						{"name":"probability_text", "type":"text", "x":0, "y":0, "text":"ÂµÂµ", "all_align" : "center", "color" : 0xffEEA900, },
 					),	
 				},
 				

@@ -20,7 +20,7 @@ window = {
 			"y" : 0,
 			"width" : 150,
 			"height" : 195,
-			"title" : "³¬½Ã",
+			"title" : "Â³Â¬Â½Ãƒ",
 
 			"children" :
 			(
@@ -82,7 +82,7 @@ window = {
 							"x" : 10,
 							"y" : 10,
 
-							"text" : "¹°°í±â ÀÌ¸§",
+							"text" : "Â¹Â°Â°Ã­Â±Ã¢ Ã€ÃŒÂ¸Â§",
 						},
 
 						{
@@ -215,7 +215,7 @@ window = {
 					"x" : 0,
 					"y" : 30,
 
-					"text" : "³¬½Ã",
+					"text" : "Â³Â¬Â½Ãƒ",
 					"horizontal_align" : "center",
 					"vertical_align" : "bottom",
 

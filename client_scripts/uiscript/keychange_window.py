@@ -45,7 +45,7 @@ window = {
 						{ "name":"TitleName", "type":"text", "x":400, "y":3, "text":uiScriptLocale.KEYCHANGE_KEY_SETTING, "text_horizontal_align":"center" },
 					),
 				},
-				## ±‚∫ªµø¿€ bar
+				## ¬±√¢¬∫¬ª¬µ¬ø√Ä√õ bar
 				{
 					"name" : "HorizontalBar1",
 					"type" : "horizontalbar",
@@ -55,13 +55,13 @@ window = {
 				
 					"children":
 					(
-						## ±‚∫ªµø¿€ Text
+						## ¬±√¢¬∫¬ª¬µ¬ø√Ä√õ Text
 						{
 							"name" : "BaseInfo", "type" : "text", "x" : 8, "y" : 2, "text" : uiScriptLocale.KEYCHANGE_BASEACTION,
 						},				
 					),
 				},
-				## ΩΩ∑‘ ¥‹√‡≈∞ bar
+				## ¬Ω¬Ω¬∑√î ¬¥√ú√É√†√Ö¬∞ bar
 				{
 					"name" : "HorizontalBar1",
 					"type" : "horizontalbar",
@@ -71,13 +71,13 @@ window = {
 				
 					"children":
 					(
-						## ΩΩ∑‘ ¥‹√‡≈∞ Text
+						## ¬Ω¬Ω¬∑√î ¬¥√ú√É√†√Ö¬∞ Text
 						{
 							"name" : "BaseInfo", "type" : "text", "x" : 8, "y" : 2, "text" : uiScriptLocale.KEYCHANGE_SLOT_KET,
 						},				
 					),
 				},
-				## ¿Œ≈Õ∆‰¿ÃΩ∫ bar
+				## √Ä√é√Ö√ç√Ü√§√Ä√å¬Ω¬∫ bar
 				{
 					"name" : "HorizontalBar1",
 					"type" : "horizontalbar",
@@ -87,7 +87,7 @@ window = {
 				
 					"children":
 					(
-						## ¿Œ≈Õ∆‰¿ÃΩ∫ Text
+						## √Ä√é√Ö√ç√Ü√§√Ä√å¬Ω¬∫ Text
 						{
 							"name" : "BaseInfo", "type" : "text", "x" : 8, "y" : 2, "text" : uiScriptLocale.KEYCHANGE_INTERFACE,
 						},				
@@ -137,7 +137,7 @@ window = {
 				
 				},				
 
-				## ±‚∫ªµø¿€
+				## ¬±√¢¬∫¬ª¬µ¬ø√Ä√õ
 				{ "name" : "Main", "type" : "text", "text" : uiScriptLocale.KEYCHANGE_UP1,    "text_horizontal_align" : "left", "x" : 28, "y" : 75,	},
 				{ "name" : "Main", "type" : "text", "text" : uiScriptLocale.KEYCHANGE_DOWN1,      "text_horizontal_align" : "left", "x" : 28, "y" : 75 + 20,	},
 				{ "name" : "Main", "type" : "text", "text" : uiScriptLocale.KEYCHANGE_LEFT1,      "text_horizontal_align" : "left", "x" : 28, "y" : 75 + 40,	},
@@ -177,7 +177,7 @@ window = {
 				{ "name" : "Main", "type" : "text", "text" : uiScriptLocale.KEYCHANGE_EMOTION8, "text_horizontal_align" : "left", "x" : 28+180+10, "y" : 75 + 320,	},
 				{ "name" : "Main", "type" : "text", "text" : uiScriptLocale.KEYCHANGE_EMOTION9, "text_horizontal_align" : "left", "x" : 28+180+10, "y" : 75 + 340,	},
 				{ "name" : "Main", "type" : "text", "text" : uiScriptLocale.KEYCHANGE_NEXT_TARGET, "text_horizontal_align" : "left", "x" : 28+180+10, "y" : 75 + 360,	},
-				##ΩΩ∑‘ ¥‹√‡≈∞
+				##¬Ω¬Ω¬∑√î ¬¥√ú√É√†√Ö¬∞
 				{ "name" : "Main", "type" : "text", "text" : uiScriptLocale.KEYCHANGE_SLOT1,         "text_horizontal_align" : "left", "x" : 28+360+35, "y" : 75,	},
 				{ "name" : "Main", "type" : "text", "text" : uiScriptLocale.KEYCHANGE_SLOT2,         "text_horizontal_align" : "left", "x" : 28+360+35, "y" : 75 + 20,	},
 				{ "name" : "Main", "type" : "text", "text" : uiScriptLocale.KEYCHANGE_SLOT3,         "text_horizontal_align" : "left", "x" : 28+360+35, "y" : 75 + 40,	},
@@ -190,7 +190,7 @@ window = {
 				{ "name" : "Main", "type" : "text", "text" : uiScriptLocale.KEYCHANGE_QUICKSLOT2,         "text_horizontal_align" : "left", "x" : 28+360+35, "y" : 75 + 180,	},
 				{ "name" : "Main", "type" : "text", "text" : uiScriptLocale.KEYCHANGE_QUICKSLOT3,         "text_horizontal_align" : "left", "x" : 28+360+35, "y" : 75 + 200,	},
 				{ "name" : "Main", "type" : "text", "text" : uiScriptLocale.KEYCHANGE_QUICKSLOT4,         "text_horizontal_align" : "left", "x" : 28+360+35, "y" : 75 + 220,	},
-				##¿Œ≈Õ∆‰¿ÃΩ∫
+				##√Ä√é√Ö√ç√Ü√§√Ä√å¬Ω¬∫
 				{ "name" : "Main", "type" : "text", "text" : uiScriptLocale.KEYCHANGE_STATUS_WINDOW,  "text_horizontal_align" : "left", "x" : 28+540+35, "y" : 75,	},
 				{ "name" : "Main", "type" : "text", "text" : uiScriptLocale.KEYCHANGE_SKILL_WINDOW,  "text_horizontal_align" : "left", "x" : 28+540+35, "y" : 75 + 20,	},
 				{ "name" : "Main", "type" : "text", "text" : uiScriptLocale.KEYCHANGE_QUEST_WINDOW,  "text_horizontal_align" : "left", "x" : 28+540+35, "y" : 75 + 40,	},

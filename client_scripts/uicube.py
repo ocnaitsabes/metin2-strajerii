@@ -203,20 +203,19 @@ class CubeWindow(ui.ScriptWindow):
 
 	@ui.WindowDestroy
 	def Destroy(self):
-		if getattr(self, "materialSlots", None):
-			for row in self.materialSlots:
-				for slot in row:
-					if slot:
-						slot.SetOverInItemEvent(None)
-						slot.SetSelectItemSlotEvent(None)
-						slot.SetOverOutItemEvent(None)
-			self.materialSlots = None
-		if getattr(self, "resultSlots", None):
-			for slot in self.resultSlots:
-				if slot:
-					slot.SetOverInItemEvent(None)
-					slot.SetOverOutItemEvent(None)
-			self.resultSlots = None
+		for row in getattr(self, "materialSlots", None) or ():
+			for slot in row:
+				slot.SetOverInItemEvent(None)
+				slot.SetSelectItemSlotEvent(None)
+				slot.SetOverOutItemEvent(None)
+		for slot in getattr(self, "resultSlots", None) or ():
+			slot.SetOverInItemEvent(None)
+			slot.SetOverOutItemEvent(None)
+		if getattr(self, "contentScrollbar", None):
+			self.contentScrollbar.SetScrollEvent(None)
+
+		self.materialSlots = None
+		self.resultSlots = None
 		self.contentScrollbar = None
 		self.ClearDictionary()
 		self.titleBar = None
@@ -537,7 +536,7 @@ class CubeWindow(ui.ScriptWindow):
 
 	def __OnOverInItem(self, slotIndex):
 		if self.tooltipItem:
-			if self.cubeItemInfo.has_key(slotIndex):
+			if (slotIndex in self.cubeItemInfo):
 				self.tooltipItem.SetInventoryItem(self.cubeItemInfo[slotIndex])
 
 	def __OnOverOutItem(self):

@@ -1,18 +1,57 @@
 import sys
 import app
 import dbg
+import builtins
+import types
+import marshal
+import pack
+import re
+import __main__
 
-sys.path = []
-sys.path.append("lib")
+# Keep import paths deterministic for the embedded Python 3.14 runtime.
+sys.path = [p for p in sys.path if isinstance(p, str)]
+if "lib" not in sys.path:
+	sys.path.append("lib")
+
+# Python 2 -> 3 runtime compatibility aliases
+sys.modules["__builtin__"] = builtins
+sys.modules["exceptions"] = builtins
+try:
+	import winreg
+	sys.modules["_winreg"] = winreg
+except Exception:
+	pass
+try:
+	import time as _time
+	if not hasattr(_time, "clock"):
+		_time.clock = _time.perf_counter
+except Exception:
+	pass
+builtins.xrange = range
+builtins.long = int
+builtins.unicode = str
+builtins.basestring = str
+builtins.cmp = lambda a, b: (a > b) - (a < b)
+builtins.apply = lambda f, args=(), kw={}: f(*args, **kw)
+if not hasattr(builtins, "TRUE"):
+	builtins.TRUE = 1
+if not hasattr(builtins, "FALSE"):
+	builtins.FALSE = 0
 
 class TraceFile:
 	def write(self, msg):
 		dbg.Trace(msg)
 
+	def flush(self):
+		pass
+
 class TraceErrorFile:
 	def write(self, msg):
 		dbg.TraceError(msg)
 		dbg.RegisterExceptionString(msg)
+
+	def flush(self):
+		pass
 
 class LogBoxFile:
 	def __init__(self):
@@ -23,134 +62,183 @@ class LogBoxFile:
 		self.restore()
 
 	def restore(self):
-		sys.stderr = self.stderrSave
+		if sys:
+			sys.stderr = self.stderrSave
 
 	def write(self, msg):
 		self.msg = self.msg + msg
 
 	def show(self):
 		dbg.TraceError(self.msg)
-		dbg.LogBox(self.msg,"Error")
+		dbg.LogBox(self.msg, "Error")
 
 sys.stdout = TraceFile()
 sys.stderr = TraceErrorFile()
-#
-# pack file support (must move to system.py, systemrelease.pyc)
-#
-import marshal
-import imp
-import pack
+
+_chr = builtins.chr
+_SOURCE_ENCODING_RE = re.compile(br"coding[:=]\s*([-\w.]+)")
+
+def _extract_source_encoding(data):
+	for line in data.splitlines()[:2]:
+		match = _SOURCE_ENCODING_RE.search(line)
+		if not match:
+			continue
+		try:
+			return match.group(1).decode("ascii")
+		except Exception:
+			return None
+	return None
+
+def _decode_pack_text(data):
+	if isinstance(data, str):
+		return data
+	if isinstance(data, bytearray):
+		data = bytes(data)
+	elif not isinstance(data, bytes):
+		data = bytes(data)
+
+	encodings = []
+	source_encoding = _extract_source_encoding(data)
+	if source_encoding:
+		encodings.append(source_encoding)
+	encodings.extend(("utf-8-sig", "cp1252", "cp949", "latin-1"))
+
+	seen = set()
+	for encoding in encodings:
+		if encoding in seen:
+			continue
+		seen.add(encoding)
+		try:
+			return data.decode(encoding)
+		except (LookupError, UnicodeDecodeError):
+			pass
+
+	return data.decode("utf-8", "replace")
+
 class pack_file_iterator(object):
 	def __init__(self, packfile):
 		self.pack_file = packfile
 
-	def next(self):
+	def __next__(self):
 		tmp = self.pack_file.readline()
 		if tmp:
 			return tmp
 		raise StopIteration
 
-_chr = __builtins__.chr
+	next = __next__
 
-__builtins__.NEW_PACK_FILE = True
-if NEW_PACK_FILE:
-	__builtins__.old_len = len
+builtins.NEW_PACK_FILE = True
+builtins.old_len = len
+
 class pack_file(object):
-	def __init__(self, filename, mode = 'rb'):
-		assert mode in ('r', 'rb')
+	def __init__(self, filename, mode="rb"):
+		assert mode in ("r", "rb")
 		if not pack.Exist(filename):
-			raise(IOError, 'No file or directory')
+			raise IOError("No file or directory: " + str(filename))
+		self.mode = mode
+		self.closed = False
+		self.tell_size = 0
 		self.data = pack.Get(filename)
-		if NEW_PACK_FILE and not self.data:
-			tmp = old_open(filename)
-			self.data = tmp and tmp.read() or ''
-		if mode == 'r':
-			self.data=_chr(10).join(self.data.split(_chr(13)+_chr(10)))
-		if NEW_PACK_FILE:
-			self.mode = mode
-			self.closed = False
-			self.tell_size = 0L
+		if not self.data:
+			try:
+				with old_open(filename, "rb") as tmp:
+					self.data = tmp.read()
+			except Exception:
+				self.data = b""
+		if mode == "r":
+			self.data = _decode_pack_text(self.data)
+			self.data = self.data.replace("\r\n", "\n").replace("\r", "\n")
+		elif isinstance(self.data, str):
+			self.data = self.data.encode("latin-1")
 
 	def __iter__(self):
 		return pack_file_iterator(self)
 
-	def read(self, length = 0):
+	def __enter__(self):
+		return self
+
+	def __exit__(self, exc_type, exc_val, exc_tb):
+		self.close()
+		return False
+
+	def read(self, length=0):
+		empty = b"" if self.mode == "rb" else ""
 		if not self.data:
-			return ''
+			return empty
 		if length:
 			tmp = self.data[:length]
-			if NEW_PACK_FILE:
-				self.tell_size += old_len(tmp)
+			self.tell_size += old_len(tmp)
 			self.data = self.data[length:]
 			return tmp
 		else:
 			tmp = self.data
-			if NEW_PACK_FILE:
-				self.tell_size += old_len(tmp)
-			self.data = ''
+			self.tell_size += old_len(tmp)
+			self.data = empty
 			return tmp
 
 	def readline(self):
-		return self.read(self.data.find(_chr(10))+1)
+		newline = b"\n" if self.mode == "rb" else "\n"
+		pos = self.data.find(newline)
+		if pos == -1:
+			return self.read()
+		return self.read(pos + 1)
 
 	def readlines(self):
 		return [x for x in self]
 
-	if NEW_PACK_FILE:
-		def tell(self):
-			return self.tell_size
-		def close(self):
-			self.closed = True
-			self.data = ''
-		def flush(self):
-			pass
-		def seek(self):
-			pass
+	def tell(self):
+		return self.tell_size
+
+	def close(self):
+		self.closed = True
+		self.data = b"" if self.mode == "rb" else ""
+
+	def flush(self):
+		pass
+
+	def readable(self):
+		return True
+
+	def writable(self):
+		return False
+
+	def seekable(self):
+		return False
+
+	def seek(self, *args):
+		pass
 
 old_open = open
-def open(filename, mode = 'rb'):
-	if pack.Exist(filename) and mode in ('r', 'rb'):
+def custom_open(filename, mode="r", *args, **kwargs):
+	if mode in ("r", "rb") and pack.Exist(filename):
 		return pack_file(filename, mode)
-	else:
-		return old_open(filename, mode)
+	return old_open(filename, mode, *args, **kwargs)
 
-__builtins__.open = open
-__builtins__.old_open = old_open
-__builtins__.new_open = open
+builtins.pack_open = pack_file
+builtins.open = custom_open
+builtins.old_open = old_open
+builtins.new_open = custom_open
 
 _ModuleType = type(sys)
+old_import = builtins.__import__
 
-old_import = __import__
 def _process_result(code, fqname):
-	# did get_code() return an actual module? (rather than a code object)
 	is_module = isinstance(code, _ModuleType)
-
-	# use the returned module, or create a new one to exec code into
 	if is_module:
 		module = code
 	else:
-		module = imp.new_module(fqname)
+		module = types.ModuleType(fqname)
 
-	# insert additional values into the module (before executing the code)
-	#module.__dict__.update(values)
-
-	# the module is almost ready... make it visible
 	sys.modules[fqname] = module
 
-	# execute the code within the module's namespace
 	if not is_module:
-		exec code in module.__dict__
+		exec(code, module.__dict__)
 
-	# fetch from sys.modules instead of returning module directly.
-	# also make module's __name__ agree with fqname, in case
-	# the "exec code in module.__dict__" played games on us.
 	module = sys.modules[fqname]
 	module.__name__ = fqname
 	return module
 
-module_do = lambda x:None
-if __USE_CYTHON__:
-	import rootlib
+module_do = lambda x: None
 
 class LocaleInfoWrapper(object):
 	def __init__(self, wrapped, module_name):
@@ -160,54 +248,35 @@ class LocaleInfoWrapper(object):
 	def __getattr__(self, name):
 		try:
 			return getattr(self.wrapped, name)
-
 		except AttributeError:
 			dbg.TraceError("LocaleInfoWrapper AttributeError {}.{}".format(self.module_name, name))
 			return name
 
-def __hybrid_import(name,globals=None,locals=None,fromlist=None, level=-1):
-	if __USE_CYTHON__ and rootlib.isExist(name):
-		for mname,module in sys.modules.items():
-			if mname.lower() == name.lower():
-				dbg.Tracen('importing from sys.modules %s' % name)
-				return module
-
-		dbg.Tracen('importing from rootlib %s' % name)
-		newmodule = rootlib.moduleImport(name)
-
-		module_do(newmodule)
-		if name.lower() in ("localeinfo", "uiscriptlocale"):
-			newmodule = LocaleInfoWrapper(newmodule, name)
-		sys.modules[name] = newmodule
-		return newmodule
-	else:
-		filename = name + '.py'
-
+def __hybrid_import(name, globals=None, locals=None, fromlist=(), level=0):
+	if level == 0:
+		filename = name + ".py"
 		if pack.Exist(filename):
-			for mname,module in sys.modules.items():
+			for mname, module in list(sys.modules.items()):
 				if mname.lower() == name.lower():
-					dbg.Tracen('importing from sys.modules %s' % name)
 					return module
 
-			dbg.Tracen('importing from pack %s' % name)
-
-			newmodule = _process_result(compile(pack_file(filename,'r').read(),filename,'exec'),name)
-
+			dbg.Tracen("importing from pack %s" % name)
+			code = compile(pack_file(filename, "r").read(), filename, "exec")
+			newmodule = _process_result(code, name)
 			module_do(newmodule)
 			if name.lower() in ("localeinfo", "uiscriptlocale"):
 				newmodule = LocaleInfoWrapper(newmodule, name)
 				sys.modules[name] = newmodule
 			return newmodule
-		else:
-			dbg.Tracen('importing from lib %s' % name)
-			return old_import(name,globals,locals,fromlist)#, level)
+
+	return old_import(name, globals, locals, fromlist, level)
 
 def splitext(p):
-	root, ext = '', ''
+	root, ext = "", ""
 	for c in p:
-		if c in ['/']:
-			root, ext = root + ext + c, ''
-		elif c == '.':
+		if c in ["/"]:
+			root, ext = root + ext + c, ""
+		elif c == ".":
 			if ext:
 				root, ext = root + ext, c
 			else:
@@ -220,66 +289,44 @@ def splitext(p):
 
 def __IsCompiledFile__(sFileName):
 	sBase, sExt = splitext(sFileName)
-	sExt=sExt.lower()
-	if sExt==".pyc" or sExt==".pyo":
-		return 1
-	else:
-		return 0
+	sExt = sExt.lower()
+	return 1 if sExt in (".pyc", ".pyo") else 0
 
 def __LoadTextFile__(sFileName):
-	sText=open(sFileName,'r').read()
+	sText = custom_open(sFileName, "r").read()
 	return compile(sText, sFileName, "exec")
 
 def __LoadCompiledFile__(sFileName):
-	kFile=open(sFileName)
-	if kFile.read(4)!=imp.get_magic():
-		raise
-
-	kFile.read(4)
-
-	kData=kFile.read()
+	kFile = custom_open(sFileName, "rb")
+	kFile.read(16)
+	kData = kFile.read()
 	return marshal.loads(kData)
 
-def execfile(fileName, dict):
+def execfile(fileName, ns_dict=None):
+	if ns_dict is None:
+		ns_dict = __main__.__dict__
 	if __IsCompiledFile__(fileName):
-		code=__LoadCompiledFile__(fileName)
+		code = __LoadCompiledFile__(fileName)
 	else:
-		code=__LoadTextFile__(fileName)
-		exec code in dict
+		code = __LoadTextFile__(fileName)
+	exec(code, ns_dict)
 
-import __builtin__
-__builtin__.__import__ = __hybrid_import
-
-__builtin__.old_execfile = __builtin__.execfile
-__builtin__.execfile = execfile
+builtins.__import__ = __hybrid_import
+builtins.execfile = execfile
 
 def GetExceptionString(excTitle):
-	(excType, excMsg, excTraceBack)=sys.exc_info()
-	excText=""
-	excText+=_chr(10)
-
+	(excType, excMsg, excTraceBack) = sys.exc_info()
 	import traceback
-	traceLineList=traceback.extract_tb(excTraceBack)
-
-	for traceLine in traceLineList:
-		if traceLine[3]:
-			excText+="%s(line:%d) %s - %s" % (traceLine[0], traceLine[1], traceLine[2], traceLine[3])
-		else:
-			excText+="%s(line:%d) %s"  % (traceLine[0], traceLine[1], traceLine[2])
-
-		excText+=_chr(10)
-
-	excText+=_chr(10)
-	excText+="%s - %s:%s" % (excTitle, excType, excMsg)
-	excText+=_chr(10)
-
-	return excText
+	try:
+		lines = traceback.format_exception(excType, excMsg, excTraceBack)
+		return "\n" + "".join(lines) + "\n%s - %s:%s\n" % (excTitle, excType, excMsg)
+	except Exception:
+		return "\n%s - %s:%s\n" % (excTitle, excType, excMsg)
 
 def ShowException(excTitle):
-	excText=GetExceptionString(excTitle)
+	excText = GetExceptionString(excTitle)
 	dbg.TraceError(excText)
 	app.Abort()
-
 	return 0
 
 def RunMainScript(name):
@@ -287,17 +334,19 @@ def RunMainScript(name):
 		execfile(name, __main__.__dict__)
 	except RuntimeError as msg:
 		msg = str(msg)
-
 		import localeInfo
-		if localeInfo.error:
+		if getattr(localeInfo, "error", None):
 			msg = localeInfo.error.get(msg, msg)
-
 		dbg.TraceError(msg)
 		dbg.LogBox(msg)
 		app.Abort()
-
-	except:
+	except Exception:
 		msg = GetExceptionString("Run")
+		try:
+			with old_open("py_err.txt", "w", encoding="utf-8") as _ef:
+				_ef.write(msg)
+		except Exception:
+			pass
 		dbg.TraceError(msg)
 		dbg.LogBox(msg)
 		app.Abort()
@@ -306,10 +355,5 @@ import debugInfo
 debugInfo.SetDebugMode(__DEBUG__)
 
 loginMark = "-cs"
-
 app.__COMMAND_LINE__ = __COMMAND_LINE__
-if __USE_CYTHON__:
-	import __main__
-	__hybrid_import('Prototype', __main__.__dict__)
-else:
-	RunMainScript("prototype.py")
+RunMainScript("prototype.py")

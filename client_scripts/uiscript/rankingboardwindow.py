@@ -29,11 +29,11 @@ window = {
 			"width" : 480,
 			"height" : 378,
 
-			"title" : "·©Å·",
+			"title" : "Â·Â©Ã…Â·",
 
 			"children" :
 			(							
-				## ¼¾ÅÍ ¹é±×¶ó¿îµå ½ÃÀÛ
+				## Â¼Â¾Ã…Ã Â¹Ã©Â±Ã—Â¶Ã³Â¿Ã®ÂµÃ¥ Â½ÃƒÃ€Ã›
 				## LeftTop
 				{
 					"name" : "LeftTop",
@@ -119,9 +119,9 @@ window = {
 					"image" : BACK_IMG_PATH+"boardback_centerImg.tga",
 					"rect" : (0.0, 0.0, 24, 14),
 				},
-				## ¼¾ÅÍ ¹é±×¶ó¿îµå ³¡
+				## Â¼Â¾Ã…Ã Â¹Ã©Â±Ã—Â¶Ã³Â¿Ã®ÂµÃ¥ Â³Â¡
 				
-				## ÄÃ·³ ÀÌ¸§
+				## Ã„ÃƒÂ·Â³ Ã€ÃŒÂ¸Â§
 				{
 					"name" : "ItemTypeImg",
 					"type" : "expanded_image",
@@ -131,14 +131,14 @@ window = {
 					"children" :
 					(
 						## Text
-						{ "name" : "ColumnNameRank", "type" : "text", "style" : ("ltr",), "x" : 23, "y" : 4,  "text" : "¼øÀ§", "text_horizontal_align" : "center"},
-						{ "name" : "ColumnNamePlayer", "type" : "text", "style" : ("ltr",), "x" : 115, "y" : 4, "text" : "ÀÌ¸§", "text_horizontal_align" : "center"},
-						{ "name" : "ColumnNameRecord", "type" : "text", "style" : ("ltr",), "x" : 205, "y" : 4, "text" : "Á¡¼ö", "text_horizontal_align" : "center"},
-						{ "name" : "ColumnNameRecord2", "type" : "text", "style" : ("ltr",), "x" : 270, "y" : 4, "text" : "Á¡¼ö", "text_horizontal_align" : "center"},
-						{ "name" : "ColumnNameUpdateTime", "type" : "text", "style" : ("ltr",), "x" : 357, "y" : 4, "text" : "½Ã°£", "text_horizontal_align" : "center"},
+						{ "name" : "ColumnNameRank", "type" : "text", "style" : ("ltr",), "x" : 23, "y" : 4,  "text" : "Â¼Ã¸Ã€Â§", "text_horizontal_align" : "center"},
+						{ "name" : "ColumnNamePlayer", "type" : "text", "style" : ("ltr",), "x" : 115, "y" : 4, "text" : "Ã€ÃŒÂ¸Â§", "text_horizontal_align" : "center"},
+						{ "name" : "ColumnNameRecord", "type" : "text", "style" : ("ltr",), "x" : 205, "y" : 4, "text" : "ÃÂ¡Â¼Ã¶", "text_horizontal_align" : "center"},
+						{ "name" : "ColumnNameRecord2", "type" : "text", "style" : ("ltr",), "x" : 270, "y" : 4, "text" : "ÃÂ¡Â¼Ã¶", "text_horizontal_align" : "center"},
+						{ "name" : "ColumnNameUpdateTime", "type" : "text", "style" : ("ltr",), "x" : 357, "y" : 4, "text" : "Â½ÃƒÂ°Â£", "text_horizontal_align" : "center"},
 					),
 				},
-				## ³» ±â·Ï º¸¿©ÁÙ°÷.
+				## Â³Â» Â±Ã¢Â·Ã ÂºÂ¸Â¿Â©ÃÃ™Â°Ã·.
 				## LeftTop
 				{
 					"name" : "LeftTop",
@@ -195,7 +195,7 @@ window = {
 					"image" : BACK_IMG_PATH+"boardback_bottomcenterImg.tga",
 					"rect" : (0.0, 0.0, 24, 0),
 				},
-				## ¼¾ÅÍ ¹é±×¶ó¿îµå ³¡
+				## Â¼Â¾Ã…Ã Â¹Ã©Â±Ã—Â¶Ã³Â¿Ã®ÂµÃ¥ Â³Â¡
 			),
 		},
 	),

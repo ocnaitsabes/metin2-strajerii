@@ -264,7 +264,7 @@ window = {
 			"color" : 0x4CFFFFFF,
 		},
 		
-		## ģ�� �̸� ��ư��
+		## Ä£±¸ ÀÌ¸§ ¹öÆ°µé
 		{
 			"name" : "friend_select_img_window",
 			"type" : "window",
@@ -284,7 +284,7 @@ window = {
 			"y" : 0 + 32,
 			"image" : ROOT + "friend_list_mouse_over_img.sub",
 		},
-		## ģ�� �̸� text
+		## Ä£±¸ ÀÌ¸§ text
 		{
 			"name" : "friend_select_text_window",
 			"type" : "window",

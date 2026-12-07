@@ -40,7 +40,7 @@ window = {
 			"width"		: WINDOW_WIDTH,
 			"height"	: WINDOW_HEIGHT,
 			
-			## È²±İÀÇ¶¥
+			## ÃˆÂ²Â±ÃÃ€Ã‡Â¶Â¥
 			"title"		: uiScriptLocale.GOLDEN_LAND_FIND_GOLDEN_FRUIT_TITLE,
 
 			"children" :
@@ -357,7 +357,7 @@ window = {
 					"text" : uiScriptLocale.GOLDEN_LAND_FIND_GOLDEN_FRUIT_FIND_CARD,
 				},
 
-				# ÃÊ±âÈ­ ¹öÆ°
+				# ÃƒÃŠÂ±Ã¢ÃˆÂ­ Â¹Ã¶Ã†Â°
 				{
 					"name" : "reset_button", "type" : "button", "x" : 340 - 75, "y" : 38 - 35,
 					
@@ -380,7 +380,7 @@ window = {
 			"image"	: ROOT_PATH + "card_window_bg.sub",	
 		},
 
-		#Ä«µå ½½·Ô
+		#Ã„Â«ÂµÃ¥ Â½Â½Â·Ã”
 		{
 			"name" : "card_slot", "type" : "slot", "x" : 84, "y" : 66, "width" : 264, "height" : 132,
 			"slot" :
@@ -427,7 +427,7 @@ window = {
 			),	
 		},
 
-		# ÇÊ¿ä ³ë¶õ¿­¸Å °³¼ö À©µµ¿ì 
+		# Ã‡ÃŠÂ¿Ã¤ Â³Ã«Â¶ÃµÂ¿Â­Â¸Ã… Â°Â³Â¼Ã¶ Ã€Â©ÂµÂµÂ¿Ã¬ 
 		{
 			"name" : "need_yellow_fruit_window",
 			"type" : "window",
@@ -440,7 +440,7 @@ window = {
 
 			"children" :
 			(
-				# ÇÊ¿ä ³ë¶õ¿­¸Å °³¼ö
+				# Ã‡ÃŠÂ¿Ã¤ Â³Ã«Â¶ÃµÂ¿Â­Â¸Ã… Â°Â³Â¼Ã¶
 				{
 					"name" : "need_yellow_fruit_text_window",
 					"type" : "window",
@@ -515,7 +515,7 @@ window = {
 			),
 		},
 
-		# º¸À¯ ³ë¶õ¿­¸Å °³¼ö À©µµ¿ì
+		# ÂºÂ¸Ã€Â¯ Â³Ã«Â¶ÃµÂ¿Â­Â¸Ã… Â°Â³Â¼Ã¶ Ã€Â©ÂµÂµÂ¿Ã¬
 		{
 			"name" : "yellow_fruit_window",
 			"type" : "window",
@@ -528,7 +528,7 @@ window = {
 
 			"children" :
 			(
-				# º¸À¯ ³ë¶õ¿­¸Å °³¼ö
+				# ÂºÂ¸Ã€Â¯ Â³Ã«Â¶ÃµÂ¿Â­Â¸Ã… Â°Â³Â¼Ã¶
 				{
 					"name" : "yellow_fruit_text_window",
 					"type" : "window",

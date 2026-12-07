@@ -144,7 +144,7 @@ window = {
 							"image" : PATTERN_PATH + "border_A_center.tga",
 							"rect" : (0.0, 0.0, LIST_WINDOW_PATTERN_X_COUNT, LIST_WINDOW_PATTERN_Y_COUNT),
 						},
-						## ���� ó���� ���� �ȿ� �ִ� ������
+						## °£°Ý Ã³¸®¸¦ À§ÇÑ ¾È¿¡ ÀÖ´Â À©µµ¿ì
 						{
 							"name" : "item_list_window",
 							"type" : "window",

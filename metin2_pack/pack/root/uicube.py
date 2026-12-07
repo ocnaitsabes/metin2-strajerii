@@ -203,6 +203,20 @@ class CubeWindow(ui.ScriptWindow):
 
 	@ui.WindowDestroy
 	def Destroy(self):
+		for row in getattr(self, "materialSlots", None) or ():
+			for slot in row:
+				slot.SetOverInItemEvent(None)
+				slot.SetSelectItemSlotEvent(None)
+				slot.SetOverOutItemEvent(None)
+		for slot in getattr(self, "resultSlots", None) or ():
+			slot.SetOverInItemEvent(None)
+			slot.SetOverOutItemEvent(None)
+		if getattr(self, "contentScrollbar", None):
+			self.contentScrollbar.SetScrollEvent(None)
+
+		self.materialSlots = None
+		self.resultSlots = None
+		self.contentScrollbar = None
 		self.ClearDictionary()
 		self.titleBar = None
 		self.btnAccept = None

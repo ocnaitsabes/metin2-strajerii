@@ -62,7 +62,7 @@ window = {
 					"over_image" : BUTTON_ROOT+"SearchGuildButton01.sub",
 					"down_image" : BUTTON_ROOT+"SearchGuildButton02.sub",
 				},
-				## ¼¾ÅÍ ¹é±×¶ó¿îµå ½ÃÀÛ
+				## Â¼Â¾Ã…Ã Â¹Ã©Â±Ã—Â¶Ã³Â¿Ã®ÂµÃ¥ Â½ÃƒÃ€Ã›
 				## LeftTop
 				{
 					"name" : "LeftTop",
@@ -140,8 +140,8 @@ window = {
 					"image" : BACK_IMG_PATH+"boardback_centerImg.tga",
 					"rect" : (0.0, 0.0, 24, 12),
 				},
-				## ¼¾ÅÍ ¹é±×¶ó¿îµå ³¡
-				## ÆäÀÌÁö ¹öÆ° ½ÃÀÛ
+				## Â¼Â¾Ã…Ã Â¹Ã©Â±Ã—Â¶Ã³Â¿Ã®ÂµÃ¥ Â³Â¡
+				## Ã†Ã¤Ã€ÃŒÃÃ¶ Â¹Ã¶Ã†Â° Â½ÃƒÃ€Ã›
 				{
 					"name" : "first_prev_button", "type" : "button",
 					"horizontal_align" : "center",
@@ -233,7 +233,7 @@ window = {
 					"over_image" 	: PAGE_IMG_PATH + "page_last_next_btn_02.sub",
 					"down_image" 	: PAGE_IMG_PATH + "page_last_next_btn_01.sub",
 				},				
-				## ÆäÀÌÁö ¹öÆ° ³¡
+				## Ã†Ã¤Ã€ÃŒÃÃ¶ Â¹Ã¶Ã†Â° Â³Â¡
 				## tab_menu_01
 				{
 					"name" : "ItemTypeImg",

@@ -26,7 +26,8 @@ class CursorImage(object):
 		self.LoadImage(imageName)
 
 	def __del__(self):
-		grpImage.Delete(self.handle)
+		if grpImage:
+			grpImage.Delete(self.handle)
 
 	def LoadImage(self, imageName):
 		try:
@@ -416,7 +417,7 @@ class CMouseController(ui.NoWindow):
 
 	def RunCallBack(self, type, *arg):
 
-		if not self.callbackDict.has_key(type):
+		if not (type in self.callbackDict):
 			self.DeattachObject()
 			return
 

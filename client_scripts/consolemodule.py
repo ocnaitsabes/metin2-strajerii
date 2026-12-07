@@ -754,7 +754,7 @@ class ConsoleWindow(ui.Window):
 
 		sCmd=lstsArg[0]
 
-		if self.functionDict.has_key(sCmd):
+		if (sCmd in self.functionDict):
 			try:
 				self.functionDict[sCmd](self.Console, *lstsArg[1:])
 			except Exception as e:
@@ -766,19 +766,19 @@ class ConsoleWindow(ui.Window):
 				try:
 					k = lstsArg[1]
 					v = self.functionDict[k]
-					argcount = v.im_func.func_code.co_argcount - 1 # -1 for self
-					if v.im_func.func_code.co_flags & 4:
+					argcount = v.__func__.__code__.co_argcount - 1 # -1 for self
+					if v.__func__.__code__.co_flags & 4:
 						argcount+=1
-					argnames = v.im_func.func_code.co_varnames[1:argcount+1]
+					argnames = v.__func__.__code__.co_varnames[1:argcount+1]
 					if argcount:
 						Console.Print("%s(%s) : %s" % (k,argcount, v.__doc__))
 						Console.Print("   arg : %s" % argnames)
 					else:
 						Console.Print("%s : %s" % (k,v.__doc__))
 				except:
-					for k,v in self.functionDict.iteritems():
-						argcount = v.im_func.func_code.co_argcount - 1 # -1 for self
-						if v.im_func.func_code.co_flags & 4:
+					for k,v in self.functionDict.items():
+						argcount = v.__func__.__code__.co_argcount - 1 # -1 for self
+						if v.__func__.__code__.co_flags & 4:
 							argcount+=1
 						if argcount:
 							Console.Print("%s(%s) : %s" % (k,argcount, v.__doc__))

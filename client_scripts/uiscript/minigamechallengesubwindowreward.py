@@ -74,7 +74,7 @@ window = {
 			"disable_image" : ROOT_PATH + "challenge_button_down.sub",
 		},
 		
-		## µµÀü °æÇèÄ¡ bg
+		## ÂµÂµÃ€Ã¼ Â°Ã¦Ã‡Ã¨Ã„Â¡ bg
 		{
 			"name" : "challenge_exp_title_bg",
 			"type" : "image",
@@ -83,7 +83,7 @@ window = {
 			"y" : 210-32,
 			"image" : ROOT_PATH + "name_value_bg.sub",
 		},
-		## µµÀü °æÇèÄ¡ title
+		## ÂµÂµÃ€Ã¼ Â°Ã¦Ã‡Ã¨Ã„Â¡ title
 		{
 			"name" : "challenge_exp_title_text_window", "type" : "window", "x" : 14-10, "y" : 214-32, "width" : 117, "height" : 12, "style" : ("attach",),
 			"children" :
@@ -91,7 +91,7 @@ window = {
 				{"name":"challenge_exp_title_text", "type":"text", "x":0, "y":0, "text": uiScriptLocale.MINI_GAME_CHALLENGE_REWARD_TAB_CHALLENGE_EXP_TITLT_TEXT, "all_align" : "center", "color" : 0xFFD9D9D9, },
 			),
 		},
-		## µµÀü °æÇèÄ¡ ¼öÄ¡ Ç¥±â text
+		## ÂµÂµÃ€Ã¼ Â°Ã¦Ã‡Ã¨Ã„Â¡ Â¼Ã¶Ã„Â¡ Ã‡Â¥Â±Ã¢ text
 		{
 			"name" : "challenge_exp_text_window", "type" : "window", "x" : 14-10, "y" : 233-32, "width" : 117, "height" : 12, "style" : ("attach",),
 			"children" :
@@ -110,7 +110,7 @@ window = {
 			"image" : ROOT_PATH + "reward_tab_text_bg.sub",
 		},
 		
-		## ·¹º§ title text
+		## Â·Â¹ÂºÂ§ title text
 		{
 			"name" : "level_title_text_window", "type" : "window", "x" : 140-10, "y" : 39-32, "width" : 62, "height" : 13, "style" : ("attach",),
 			"children" :
@@ -118,7 +118,7 @@ window = {
 				{"name":"level_title_text", "type":"text", "x":0, "y":0, "text": uiScriptLocale.MINI_GAME_CHALLENGE_REWARD_TAB_LEVEL_TEXT, "all_align" : "center", "color" : 0xFFD9D9D9, },
 			),
 		},
-		## ÀÏ¹İ title text
+		## Ã€ÃÂ¹Ã title text
 		{
 			"name" : "common_title_text_window", "type" : "window", "x" : 214-10, "y" : 39-32, "width" : 95, "height" : 13, "style" : ("attach",),
 			"children" :
@@ -126,7 +126,7 @@ window = {
 				{"name":"common_title_text", "type":"text", "x":0, "y":0, "text": uiScriptLocale.MINI_GAME_CHALLENGE_REWARD_TAB_COMMON_TEXT, "all_align" : "center", "color" : 0xFFD9D9D9, },
 			),
 		},
-		## ÇÁ¸®¹Ì¾ö title text
+		## Ã‡ÃÂ¸Â®Â¹ÃŒÂ¾Ã¶ title text
 		{
 			"name" : "premium_title_text_window", "type" : "window", "x" : 324-10, "y" : 39-32, "width" : 95, "height" : 13, "style" : ("attach",),
 			"children" :
@@ -135,7 +135,7 @@ window = {
 			),
 		},
 		
-		## º¸»ó ¸®½ºÆ® Ç¥½Ã ¿µ¿ª
+		## ÂºÂ¸Â»Ã³ Â¸Â®Â½ÂºÃ†Â® Ã‡Â¥Â½Ãƒ Â¿ÂµÂ¿Âª
 		{
 			"name" : "reward_list_window",
 			"type" : "window",
@@ -149,7 +149,7 @@ window = {
 			"height" : 281,
 		},
 		
-		## º¸»ó ¸®½ºÆ® scroll bar
+		## ÂºÂ¸Â»Ã³ Â¸Â®Â½ÂºÃ†Â® scroll bar
 		{
 			"name" : "reward_list_scrollbar",
 			"type" : "scrollbar",

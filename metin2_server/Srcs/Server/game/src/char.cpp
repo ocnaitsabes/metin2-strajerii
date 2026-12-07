@@ -5956,6 +5956,9 @@ void CHARACTER::SpecificEffectPacket(const std::string_view filename) noexcept
 
 void CHARACTER::MonsterChat(BYTE bMonsterChatType)
 {
+#ifdef DISABLE_MONSTER_CHAT
+	return;
+#endif
 	if (IsPC())
 		return;
 

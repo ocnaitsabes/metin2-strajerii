@@ -80,10 +80,10 @@ if not app.ENABLE_GUILD_VOTE_SYSTEM_OFF:
 						"text_vertical_align" : "left",
 					},
 					
-					## °Å·¡ ±æµå
+					## Â°Ã…Â·Â¡ Â±Ã¦ÂµÃ¥
 					{"name" : "DealGuildName", "type" : "text", "x" : 20, "y" : 83, "text" : uiScriptLocale.GUILD_LANDDEAL_VOTE_DEALGUILDNAME,	},
 					
-					## °Å·¡ ±æµå ÀÌ¸§ ½½·Ô
+					## Â°Ã…Â·Â¡ Â±Ã¦ÂµÃ¥ Ã€ÃŒÂ¸Â§ Â½Â½Â·Ã”
 					{
 						"name" : "dealguildname_slot",
 						"type" : "image",

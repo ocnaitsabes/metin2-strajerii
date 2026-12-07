@@ -49,7 +49,7 @@ window = {
 					),
 				},
 
-				## ¹é ÀÌ¹ÌÁö
+				## Â¹Ã© Ã€ÃŒÂ¹ÃŒÃÃ¶
 				{ 
 					"name":"gemshopbackimg", 
 					"type":"image", 
@@ -58,11 +58,11 @@ window = {
 					"image": GEM_PATH+"gemshop_backimg.sub",
 				},
 				
-				## ³²Àº½Ã°£
+				## Â³Â²Ã€ÂºÂ½ÃƒÂ°Â£
 				{ "name":"BuyRefreshTimeName", "type":"text", "x":BOARD_WIDTH / 2 - 10, "y":35, "text": uiScriptLocale.GEMSHOP_LEFTTIME, "text_horizontal_align":"center" },
 				{ "name":"BuyRefreshTime", "type":"text", "x" : (BOARD_WIDTH / 2) + 48, "y":35, "text":"10:10", "text_horizontal_align":"center" },
 
-				## ÆÈ ¾ÆÀÌÅÛ ½½·Ô
+				## Ã†Ãˆ Â¾Ã†Ã€ÃŒÃ…Ã› Â½Â½Â·Ã”
 				{
 					"name" : "SellItemSlot",
 					"type" : "slot",
@@ -116,7 +116,7 @@ window = {
 				{ "name":"slot_9_price", "type":"text", "x" : 109+28, "y":216, "text":"9", "text_horizontal_align":"center" },
 				{ "name":"slot_9_Icon", "type":"image", "x":109, "y":216, "image":GEM_ICON, },	
 
-				## °»½Å ¹öÆ°
+				## Â°Â»Â½Ã… Â¹Ã¶Ã†Â°
 				{
 					"name" : "RefreshButton",
 					"type" : "button",

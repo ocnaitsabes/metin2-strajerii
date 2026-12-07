@@ -44,7 +44,7 @@ window = {
 			"width"		: WINDOW_WIDTH,
 			"height"	: WINDOW_HEIGHT,
 			
-			# ¹ß·»Å¸ÀÎµ¥ÀÌ ÀÌº¥Æ® ÇöÈ²
+			# Â¹ÃŸÂ·Â»Ã…Â¸Ã€ÃÂµÂ¥Ã€ÃŒ Ã€ÃŒÂºÂ¥Ã†Â® Ã‡Ã¶ÃˆÂ²
 			"title"		: uiScriptLocale.VALENTINE_DAY_EVENT_TITLE,
 
 			"children" :
@@ -100,7 +100,7 @@ window = {
 					]
 				},
 
-				# ¹ß·»Å¸ÀÎµ¥ÀÌ ¼³¸í ÆäÀÌÁö
+				# Â¹ÃŸÂ·Â»Ã…Â¸Ã€ÃÂµÂ¥Ã€ÃŒ Â¼Â³Â¸Ã­ Ã†Ã¤Ã€ÃŒÃÃ¶
 				{
 					"name"		: "desc_window",
 					"type"		: "window",
@@ -111,7 +111,7 @@ window = {
 					"style"		: ("not_pick", ),
 				},
 
-				# ¹ß·»Å¸ÀÎµ¥ÀÌ ÀÌº¥Æ® Äù½ºÆ® ÇÃ·¡±× ÇöÈ²
+				# Â¹ÃŸÂ·Â»Ã…Â¸Ã€ÃÂµÂ¥Ã€ÃŒ Ã€ÃŒÂºÂ¥Ã†Â® Ã„Ã¹Â½ÂºÃ†Â® Ã‡ÃƒÂ·Â¡Â±Ã— Ã‡Ã¶ÃˆÂ²
 				{
 					"name"		: "status_window",
 					"type"		: "window",
@@ -123,7 +123,7 @@ window = {
 
 					"children"	:
 					[
-						# Àå¹Ì
+						# Ã€Ã¥Â¹ÃŒ
 						{
 							"name"		: "rose_slot_bg",
 							"type"		: "image",
@@ -163,7 +163,7 @@ window = {
 									"horizontal_align"		: "center",
 									"text_horizontal_align"	: "center",
 
-									# ÇöÀç °³¼ö
+									# Ã‡Ã¶Ã€Ã§ Â°Â³Â¼Ã¶
 									"text"					: uiScriptLocale.VALENTINE_DAY_EVENT_CURRENT_COUNT,
 								},
 							],
@@ -206,7 +206,7 @@ window = {
 									"y"						: 1,
 									"horizontal_align"		: "center",
 									"text_horizontal_align"	: "center",
-									# º¸À¯°¡´É °³¼ö
+									# ÂºÂ¸Ã€Â¯Â°Â¡Â´Ã‰ Â°Â³Â¼Ã¶
 									"text"					: uiScriptLocale.VALENTINE_DAY_EVENT_MAX_COUNT,
 								},
 							],
@@ -241,7 +241,7 @@ window = {
 							"x"				: 9,
 							"y"				: 105,
 
-							# »ç¿ëÇÏ±â
+							# Â»Ã§Â¿Ã«Ã‡ÃÂ±Ã¢
 							"text"			: uiScriptLocale.VALENTINE_DAY_EVENT_USE_BUTTON,
 							"default_image" : PUBLIC_PATH + "large_button_01.sub",
 							"over_image"	: PUBLIC_PATH + "large_button_02.sub",
@@ -254,14 +254,14 @@ window = {
 							"x"				: 97,
 							"y"				: 105,
 
-							# Æ÷ÀåÇÏ±â
+							# Ã†Ã·Ã€Ã¥Ã‡ÃÂ±Ã¢
 							"text"			: uiScriptLocale.VALENTINE_DAY_EVENT_WRAP_BUTTON,
 							"default_image" : PUBLIC_PATH + "large_button_01.sub",
 							"over_image"	: PUBLIC_PATH + "large_button_02.sub",
 							"down_image"	: PUBLIC_PATH + "large_button_03.sub",
 						},
 
-						# ÃÊÄİ¸´
+						# ÃƒÃŠÃ„ÃÂ¸Â´
 						{
 							"name"		: "chocolate_slot_bg",
 							"type"		: "image",
@@ -301,7 +301,7 @@ window = {
 									"horizontal_align"		: "center",
 									"text_horizontal_align"	: "center",
 
-									# ÇöÀç °³¼ö
+									# Ã‡Ã¶Ã€Ã§ Â°Â³Â¼Ã¶
 									"text"					: uiScriptLocale.VALENTINE_DAY_EVENT_CURRENT_COUNT,
 								},
 							],
@@ -345,7 +345,7 @@ window = {
 									"horizontal_align"		: "center",
 									"text_horizontal_align"	: "center",
 
-									# º¸À¯°¡´É °³¼ö
+									# ÂºÂ¸Ã€Â¯Â°Â¡Â´Ã‰ Â°Â³Â¼Ã¶
 									"text"					: uiScriptLocale.VALENTINE_DAY_EVENT_MAX_COUNT,
 								},
 							],
@@ -378,7 +378,7 @@ window = {
 							"x"				: 9,
 							"y"				: 230,
 
-							# »ç¿ëÇÏ±â
+							# Â»Ã§Â¿Ã«Ã‡ÃÂ±Ã¢
 							"text"			: uiScriptLocale.VALENTINE_DAY_EVENT_USE_BUTTON,
 							"default_image" : PUBLIC_PATH + "large_button_01.sub",
 							"over_image"	: PUBLIC_PATH + "large_button_02.sub",
@@ -391,7 +391,7 @@ window = {
 							"x"				: 97,
 							"y"				: 230,
 
-							# Æ÷ÀåÇÏ±â
+							# Ã†Ã·Ã€Ã¥Ã‡ÃÂ±Ã¢
 							"text"			: uiScriptLocale.VALENTINE_DAY_EVENT_WRAP_BUTTON,
 							"default_image" : PUBLIC_PATH + "large_button_01.sub",
 							"over_image"	: PUBLIC_PATH + "large_button_02.sub",

@@ -33,7 +33,7 @@ window = {
 			"type" : "board",
 			"style" : ("attach","ltr"),
 			
-			## CharacterWindow.py ¿µÇâ ¹ŞÀ½
+			## CharacterWindow.py Â¿ÂµÃ‡Ã¢ Â¹ÃÃ€Â½
 			"x" : 0,
 			"y" : 0,
 
@@ -42,7 +42,7 @@ window = {
 			
 			"children" :
 			(
-				## Å¸ÀÌÆ²¹Ù
+				## Ã…Â¸Ã€ÃŒÃ†Â²Â¹Ã™
 				{
 					"name" : "TitleBar",
 					"type" : "titlebar",
@@ -59,7 +59,7 @@ window = {
 					),
 				},
 							
-				## ½ºÅ©·Ñ ¹Ù
+				## Â½ÂºÃ…Â©Â·Ã‘ Â¹Ã™
 				{
 					"name" : "ScrollBar",
 					"type" : "scrollbar",
@@ -70,7 +70,7 @@ window = {
 					"horizontal_align" : "right",
 				},
 				
-				## È£¸®Áğ ¹Ù
+				## ÃˆÂ£Â¸Â®ÃÃ° Â¹Ã™
 				{ 
 					"name" : "horizontalbar0", "type":"horizontalbar", "x":TITLE_BAR_POS_X, "y":LABEL_START_Y+LABEL_GAP*0, "width":TITLE_BAR_WIDTH, 
 					"children" : ( { "name" : "horizontalbarName0", "type" : "text", "x" : 0, "y" : 0, "text" : "", "all_align" : "center", }, ),
@@ -122,9 +122,9 @@ window = {
 				{ 
 					"name" : "horizontalbar12", "type":"horizontalbar", "x":TITLE_BAR_POS_X, "y":LABEL_START_Y+LABEL_GAP*12, "width":TITLE_BAR_WIDTH,
 					"children" : ( { "name" : "horizontalbarName12", "type" : "text", "x" : 0, "y" : 0, "text" : "", "all_align" : "center", }, ),
-				}, ## È£¸®Áğ ¹Ù ³¡
+				}, ## ÃˆÂ£Â¸Â®ÃÃ° Â¹Ã™ Â³Â¡
 				
-				## ¶óº§ ##
+				## Â¶Ã³ÂºÂ§ ##
 				{
 					"name" : "label0", "type" : "thinboard_circle", "x" : LABEL_START_X, "y" : LABEL_START_Y+LABEL_GAP*0, "width" : LABEL_WIDTH, "height" : LABEL_HEIGHT,
 					"horizontal_align" : "center",
@@ -215,9 +215,9 @@ window = {
 					"children" : ( 
 						{ "name" : "labelvalue12", "type" : "text", "x" : 0, "y" : 0, "text" : "", "all_align" : "center", },
 					),
-				}, ## ¶óº§ ³¡
+				}, ## Â¶Ã³ÂºÂ§ Â³Â¡
 				
-				## ¹öÆ°
+				## Â¹Ã¶Ã†Â°
 				{ 
 							"name" : "labelname0", "type" : "button",
 							"x" : LABEL_NAME_POS_X, "y" : LABEL_START_Y+LABEL_GAP*0, 
@@ -361,7 +361,7 @@ window = {
 							"default_image" : LOCALE_PATH + "details.sub",
 							"over_image" : LOCALE_PATH + "details.sub",
 							"down_image" : LOCALE_PATH + "details.sub",
-				}, ## ¹öÆ° ³¡
+				}, ## Â¹Ã¶Ã†Â° Â³Â¡
 				
 			),
 		}, ## MainBoard End

@@ -48,8 +48,8 @@ window = {
 	"name" : "PetInformationWindow",
 	"style" : ("movable", "float",),
 	
-	"x" : SCREEN_WIDTH - 176 -200 -146 -145,	## inven x ÁÂÇ¥¿¡¼­ ´õ »©ÁØ´Ù.
-	"y" : SCREEN_HEIGHT - 37 - 565,				## inven y ÁÂÇ¥¿Í °°´Ù.
+	"x" : SCREEN_WIDTH - 176 -200 -146 -145,	## inven x ÃÃ‚Ã‡Â¥Â¿Â¡Â¼Â­ Â´Ãµ Â»Â©ÃÃ˜Â´Ã™.
+	"y" : SCREEN_HEIGHT - 37 - 565,				## inven y ÃÃ‚Ã‡Â¥Â¿Ã Â°Â°Â´Ã™.
 
 	"width" : PET_UI_BG_WIDTH,
 	"height" : PET_UI_BG_HEIGHT,
@@ -436,17 +436,17 @@ PET_UI_TAB_X = 13
 PET_UI_TAB_Y = 8
 PET_UI_TAB_WIDTH = 77
 PET_UI_TAB_HEIGHT = 30
-#Tab Ãß°¡	
+#Tab ÃƒÃŸÂ°Â¡	
 window["children"] = window["children"] + [
 	{
 		"name" : "TabControl",
 		"type" : "window",
 		
 		"x" : 0,
-		"y" : PET_UI_BG_HEIGHT - 40 - 8,	#°ãÄ¡Áö ¾Ê±â À§ÇÑ º¸Á¤ °ª
+		"y" : PET_UI_BG_HEIGHT - 40 - 8,	#Â°Ã£Ã„Â¡ÃÃ¶ Â¾ÃŠÂ±Ã¢ Ã€Â§Ã‡Ã‘ ÂºÂ¸ÃÂ¤ Â°Âª
 		
 		"width" : PET_UI_BG_WIDTH,
-		"height" : 48,				#ÀÌ¹ÌÁö Å©±â
+		"height" : 48,				#Ã€ÃŒÂ¹ÃŒÃÃ¶ Ã…Â©Â±Ã¢
 		
 		"children" :
 		[
@@ -521,7 +521,7 @@ window["children"] = window["children"] + [
 		 ],	
 	},]
 	
-#Æê ¼Ó¼º °¨º° ¹öÆ°
+#Ã†Ãª Â¼Ã“Â¼Âº Â°Â¨ÂºÂ° Â¹Ã¶Ã†Â°
 window["children"] = window["children"] + [
 ## Click DETERMINE Button(DETERMINE)
 	{
@@ -538,7 +538,7 @@ window["children"] = window["children"] + [
 		"down_image" : PET_UI_ROOT + "determine_button/determine_button_down.sub",
 	},]
 
-#Æê ¼Ó¼º º¯°æ À©µµ¿ì
+#Ã†Ãª Â¼Ã“Â¼Âº ÂºÂ¯Â°Ã¦ Ã€Â©ÂµÂµÂ¿Ã¬
 window["children"] = window["children"] + [						
 	{
 		"name" : "PetAttrChange_Page",
@@ -575,9 +575,9 @@ window["children"] = window["children"] + [
 				"height" : 173,
 				
 				"slot" : (
-					{"index":0, "x":0, "y":0, "width":32, "height":32},	# ¼Ó¼ºº¯°æ Æê ¾ÆÀÌÅÛ
-					{"index":1, "x":0, "y":69, "width":32, "height":32}, # ¼Ó¼ºº¯°æ ¾ÆÀÌÅÛ
-					{"index":2, "x":0, "y":140, "width":32, "height":32}, # °á°ú
+					{"index":0, "x":0, "y":0, "width":32, "height":32},	# Â¼Ã“Â¼ÂºÂºÂ¯Â°Ã¦ Ã†Ãª Â¾Ã†Ã€ÃŒÃ…Ã›
+					{"index":1, "x":0, "y":69, "width":32, "height":32}, # Â¼Ã“Â¼ÂºÂºÂ¯Â°Ã¦ Â¾Ã†Ã€ÃŒÃ…Ã›
+					{"index":2, "x":0, "y":140, "width":32, "height":32}, # Â°Ã¡Â°Ãº
 				),
 			},
 			
@@ -660,7 +660,7 @@ window["children"] = window["children"] + [
 		],	
 	},]
 
-# ÇÁ¸®¹Ì¾ö Æê »ç·á À©µµ¿ì
+# Ã‡ÃÂ¸Â®Â¹ÃŒÂ¾Ã¶ Ã†Ãª Â»Ã§Â·Ã¡ Ã€Â©ÂµÂµÂ¿Ã¬
 window["children"] = window["children"] + [						
 	{
 		"name" : "PetPrimiumFeefstuff_Page",
@@ -678,7 +678,7 @@ window["children"] = window["children"] + [
 			## Pet Primium Feefstuff Page UI BG
 			{ "name" : "PetPrimiumFeefstuffUIBG", "type" : "expanded_image", "style" : ("attach",), "x" : 0, "y" : 0, "image" : PET_PRIMIUM_FEEFSTUFF_UI_BG_IMAGE },
 			
-			## Æê ºÎÈ°
+			## Ã†Ãª ÂºÃÃˆÂ°
 			{ 
 				"name" : "PetReviveTitleTextWindow", "type" : "window", "x" : 17, "y" : 36, "width" : 317, "height" : 21, "style" : ("attach",),
 				"children" :
@@ -687,7 +687,7 @@ window["children"] = window["children"] + [
 				),	
 			},
 			
-			## ºÎÈ°ÇÒ Æê
+			## ÂºÃÃˆÂ°Ã‡Ã’ Ã†Ãª
 			{ 
 				"name" : "PetReviveTextWindow", "type" : "window", "x" : 35, "y" : 59, "width" : 135, "height" : 21, "style" : ("attach",),
 				"children" :
@@ -695,7 +695,7 @@ window["children"] = window["children"] + [
 					{"name":"PetReviveText", "type":"text", "x":0, "y":0, "text": uiScriptLocale.PET_REVIVE_TARGET, "r":0.8, "g":0.76, "b":0.7, "a":1.0, "all_align" : "center"},
 				),	
 			},
-			## ºÎÈ°ÇÒ Æê ÇÏ´Ü "Æê ³ªÀÌ" Text
+			## ÂºÃÃˆÂ°Ã‡Ã’ Ã†Ãª Ã‡ÃÂ´Ãœ "Ã†Ãª Â³ÂªÃ€ÃŒ" Text
 			{ 
 				"name" : "PetReviveAgeTextWindow", "type" : "window", "x" : 53, "y" : 132, "width" : 100, "height" : 18, "style" : ("attach",),
 				"children" :
@@ -703,7 +703,7 @@ window["children"] = window["children"] + [
 					{"name":"PetReviveAgeText", "type":"text", "x":0, "y":0, "text": uiScriptLocale.PET_AGE_TEXT, "all_align" : "center"},
 				),	
 			},
-			## ºÎÈ°ÇÒ Æê ÇÏ´Ü Æê ³ªÀÌ ¼ıÀÚ "1000ÀÏ"
+			## ÂºÃÃˆÂ°Ã‡Ã’ Ã†Ãª Ã‡ÃÂ´Ãœ Ã†Ãª Â³ÂªÃ€ÃŒ Â¼Ã½Ã€Ãš "1000Ã€Ã"
 			{ 
 				"name" : "PetReviveAgeNumberTextWindow", "type" : "window", "x" : 53, "y" : 132+16, "width" : 100, "height" : 18, "style" : ("attach",),
 				"children" :
@@ -711,7 +711,7 @@ window["children"] = window["children"] + [
 					{"name":"PetReviveAgeNumberText", "type":"text", "x":0, "y":0, "text": "", "all_align" : "center"},
 				),	
 			},
-			## ºÎÈ°ÇÒ Æê ¿À¸¥ÂÊ "°á°ú" Text
+			## ÂºÃÃˆÂ°Ã‡Ã’ Ã†Ãª Â¿Ã€Â¸Â¥Ã‚ÃŠ "Â°Ã¡Â°Ãº" Text
 			{ 
 				"name" : "PetReviveResultTextWindow", "type" : "window", "x" : 181, "y" : 59, "width" : 135, "height" : 21, "style" : ("attach",),
 				"children" :
@@ -719,7 +719,7 @@ window["children"] = window["children"] + [
 					{"name":"PetReviveResultText", "type":"text", "x":0, "y":0, "text": uiScriptLocale.PET_REVIVE_REUSLT_TEXT, "r":0.8, "g":0.76, "b":0.7, "a":1.0, "all_align" : "center"},
 				),	
 			},
-			## °á°ú Text ÇÏ´Ü "Æê ³ªÀÌ" Text
+			## Â°Ã¡Â°Ãº Text Ã‡ÃÂ´Ãœ "Ã†Ãª Â³ÂªÃ€ÃŒ" Text
 			{ 
 				"name" : "PetReviveResultAgeTextWindow", "type" : "window", "x" : 199, "y" : 132, "width" : 100, "height" : 18, "style" : ("attach",),
 				"children" :
@@ -727,7 +727,7 @@ window["children"] = window["children"] + [
 					{"name":"PetReviveResultAgeText", "type":"text", "x":0, "y":0, "text": uiScriptLocale.PET_AGE_TEXT, "all_align" : "center"},
 				),	
 			},
-			## °á°ú Text ÇÏ´Ü Æê ³ªÀÌ ¼ıÀÚ "800ÀÏ"
+			## Â°Ã¡Â°Ãº Text Ã‡ÃÂ´Ãœ Ã†Ãª Â³ÂªÃ€ÃŒ Â¼Ã½Ã€Ãš "800Ã€Ã"
 			{ 
 				"name" : "PetReviveResultAgeNumerTextWindow", "type" : "window", "x" : 199, "y" : 132+16, "width" : 100, "height" : 18, "style" : ("attach",),
 				"children" :
@@ -735,7 +735,7 @@ window["children"] = window["children"] + [
 					{"name":"PetReviveResultAgeNumerText", "type":"text", "x":0, "y":0, "text": "", "all_align" : "center"},
 				),	
 			},
-			## Àç·á¾ÆÀÌÅÛ
+			## Ã€Ã§Â·Ã¡Â¾Ã†Ã€ÃŒÃ…Ã›
 			{ 
 				"name" : "PetReviveMaterialTextWindow", "type" : "window", "x" : 35, "y" : 175, "width" : 135, "height" : 21, "style" : ("attach",),
 				"children" :
@@ -743,7 +743,7 @@ window["children"] = window["children"] + [
 					{"name":"PetReviveMaterialText", "type":"text", "x":0, "y":0, "text": uiScriptLocale.PET_REVIVE_MATERIAL_TITLE, "r":0.8, "g":0.76, "b":0.7, "a":1.0, "all_align" : "center"},
 				),	
 			},
-			## Àç·á ¾ÆÀÌÅÛ ¿À¸¥ÂÊ Ç¥±â ¼ıÀÚ
+			## Ã€Ã§Â·Ã¡ Â¾Ã†Ã€ÃŒÃ…Ã› Â¿Ã€Â¸Â¥Ã‚ÃŠ Ã‡Â¥Â±Ã¢ Â¼Ã½Ã€Ãš
 			{ 
 				"name" : "PetReviveMaterialCountTextWindow", "type" : "window", "x" : 219, "y" : 177, "width" : 57, "height" : 17, "style" : ("attach",),
 				"children" :
@@ -751,7 +751,7 @@ window["children"] = window["children"] + [
 					{"name":"PetReviveMaterialCountText", "type":"text", "x":0, "y":0, "text": localeInfo.PET_REVIVE_UI_MATERIAL_COUNT % (0,0), "all_align" : "center"},
 				),	
 			},
-			## ºÎÈ°ÇÒ Æê Slot
+			## ÂºÃÃˆÂ°Ã‡Ã’ Ã†Ãª Slot
 			{
 				"name" : "PetReviveSlot",
 				"type" : "slot",
@@ -764,7 +764,7 @@ window["children"] = window["children"] + [
 		
 				"slot" : ({"index":0, "x":0, "y":0, "width":32, "height":32},),
 			},
-			## °á°ú Slot
+			## Â°Ã¡Â°Ãº Slot
 			{
 				"name" : "PetReviveResultSlot",
 				"type" : "slot",
@@ -777,7 +777,7 @@ window["children"] = window["children"] + [
 		
 				"slot" : ({"index":0, "x":0, "y":0, "width":32, "height":32},),
 			},
-			## Àç·á ¾ÆÀÌÅÛ Slot
+			## Ã€Ã§Â·Ã¡ Â¾Ã†Ã€ÃŒÃ…Ã› Slot
 			{
 				"name" : "PetReviveMaterialSlot",
 				"type" : "slot",
@@ -789,13 +789,13 @@ window["children"] = window["children"] + [
 				"image" : BASE_SLOT_FILE,
 		
 				"slot" : (
-							## »ó´Ü 5°³
+							## Â»Ã³Â´Ãœ 5Â°Â³
 							{"index":0, "x":0,			"y":0,		"width":32, "height":32},
 							{"index":1, "x":32+20,		"y":0,		"width":32, "height":32},
 							{"index":2, "x":32*2+20*2,	"y":0,		"width":32, "height":32},
 							{"index":3, "x":32*3+20*3,	"y":0,		"width":32, "height":32},
 							{"index":4, "x":32*4+20*4,	"y":0,		"width":32, "height":32},
-							## ÇÏ´Ü 5°³
+							## Ã‡ÃÂ´Ãœ 5Â°Â³
 							{"index":5, "x":0,			"y":32,		"width":32, "height":32},
 							{"index":6, "x":32+20,		"y":32,		"width":32, "height":32},
 							{"index":7, "x":32*2+20*2,	"y":32,		"width":32, "height":32},
@@ -814,7 +814,7 @@ window["children"] = window["children"] + [
 				"height" : 93,							
 			},
 			
-			## Æê ºÎÈ° ¼³¸í Ã¢ prev button
+			## Ã†Ãª ÂºÃÃˆÂ° Â¼Â³Â¸Ã­ ÃƒÂ¢ prev button
 			{
 				"name" : "PetReviveDescPrevButton", "type" : "button", "x" : 277, "y" : 359,
 				"default_image"	: "d:/ymir work/ui/public/public_intro_btn/prev_btn_01.sub",
@@ -822,7 +822,7 @@ window["children"] = window["children"] + [
 				"down_image"	: "d:/ymir work/ui/public/public_intro_btn/prev_btn_01.sub",
 			},
 			
-			## Æê ºÎÈ° ¼³¸í Ã¢ next button
+			## Ã†Ãª ÂºÃÃˆÂ° Â¼Â³Â¸Ã­ ÃƒÂ¢ next button
 			{
 				"name" : "PetReviveDescNextButton", "type" : "button", "x" : 308, "y" : 359,
 				"default_image"	: "d:/ymir work/ui/public/public_intro_btn/next_btn_01.sub",
@@ -830,7 +830,7 @@ window["children"] = window["children"] + [
 				"down_image"	: "d:/ymir work/ui/public/public_intro_btn/next_btn_01.sub",
 			},
 			
-			### ºÎÈ° ¹öÆ°
+			### ÂºÃÃˆÂ° Â¹Ã¶Ã†Â°
 			{
 				"name" : "PetReviveButton",
 				"type" : "button",
@@ -844,7 +844,7 @@ window["children"] = window["children"] + [
 				"over_image" : "d:/ymir work/ui/public/large_button_02.sub",
 				"down_image" : "d:/ymir work/ui/public/large_button_03.sub",
 			},
-			### Ãë¼Ò ¹öÆ°
+			### ÃƒÃ«Â¼Ã’ Â¹Ã¶Ã†Â°
 			{
 				"name" : "PetReviveCancelButton",
 				"type" : "button",
@@ -862,8 +862,8 @@ window["children"] = window["children"] + [
 	},]
 
 
-# Æê Á¤º¸ Ã¢ ÆäÀÌÁö ºĞ¸®¿¡ µû¶ó
-# Á¦ÀÏ ÇÏ´ÜÀ¸·Î ¿Å±è
+# Ã†Ãª ÃÂ¤ÂºÂ¸ ÃƒÂ¢ Ã†Ã¤Ã€ÃŒÃÃ¶ ÂºÃÂ¸Â®Â¿Â¡ ÂµÃ»Â¶Ã³
+# ÃÂ¦Ã€Ã Ã‡ÃÂ´ÃœÃ€Â¸Â·Ã Â¿Ã…Â±Ã¨
 window["children"] = window["children"] + [
 		## Pet Window Title
 		{ 

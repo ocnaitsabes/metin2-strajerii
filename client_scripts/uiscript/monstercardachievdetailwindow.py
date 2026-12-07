@@ -16,7 +16,7 @@ window = {
 	(
 		## BOARD
 		{ "name" : "board", "type" : "board_with_titlebar", "x" : 0, "y" : 0, "width" : BG_WIDTH, "height" : BG_HEIGHT,  "title" : "", },
-		## ¹é±×¶ó¿îµå
+		## Â¹Ã©Â±Ã—Â¶Ã³Â¿Ã®ÂµÃ¥
 		{ "name" : "achiev_detail_LeftTop", "type" : "image", "style" : ("ltr",), "x" : 10, "y" : 32, "image" : PATTERN_PATH + "border_A_left_top.tga", },
 		{ "name" : "achiev_detail_RightTop", "type" : "image", "style" : ("ltr",), "x" : 470, "y" : 32, "image" : PATTERN_PATH + "border_A_right_top.tga", },
 		{ "name" : "achiev_detail_LeftBottom", "type" : "image", "style" : ("ltr",), "x" : 10, "y" : 350, "image" : PATTERN_PATH + "border_A_left_bottom.tga", },
@@ -26,7 +26,7 @@ window = {
 		{ "name" : "achiev_detail_RightCenterImg", "type" : "expanded_image", "style" : ("ltr",), "x" : 470, "y" : 48, "image" : PATTERN_PATH + "border_A_right.tga", "rect" : (0.0, 0.0, 0, ACHIEV_LEFT_PATTERN_Y_COUNT), },
 		{ "name" : "achiev_detail_BottomCenterImg", "type" : "expanded_image", "style" : ("ltr",), "x" : 26, "y" : 350, "image" : PATTERN_PATH + "border_A_bottom.tga", "rect" : (0.0, 0.0, ACHIEV_LEFT_PATTERN_X_COUNT, 0), },
 		{ "name" : "achiev_detail_CenterImg", "type" : "expanded_image", "style" : ("ltr",), "x" : 26, "y" : 48, "image" : PATTERN_PATH + "border_A_center.tga", "rect" : (0.0, 0.0, ACHIEV_PATTERN_X_COUNT, ACHIEV_PATTERN_Y_COUNT), },
-		## ¾÷Àû ¹Ù
+		## Â¾Ã·Ã€Ã» Â¹Ã™
 		{ 
 			"name" : "achiev_detail_bar", "type" : "image", "x" : 16, "y" : 39, "image" : "d:/ymir work/ui/game/monster_card/achiev/achiev_list_bar_img.sub",
 			"children" :
@@ -40,28 +40,28 @@ window = {
 				{ "name" : "achiev_detail_regist",	"type" : "button",	"x" : 326,	"y" : 4, "default_image" : ACHIEV_BUTTON_PATH + "achiev_regist_default_button.sub", "over_image" : ACHIEV_BUTTON_PATH + "achiev_regist_over_button.sub", "down_image" : ACHIEV_BUTTON_PATH + "achiev_regist_down_button.sub", },
 			),
 		},
-		## ¾÷Àû µî·Ï º° ¹öÆ°
+		## Â¾Ã·Ã€Ã» ÂµÃ®Â·Ã ÂºÂ° Â¹Ã¶Ã†Â°
 		{ "name" : "achiev_star_button_00", "type" : "radio_button", "x" : 29, "y" : 85, "default_image" : ACHIEV_BUTTON_PATH + "achiev_star1_default_button.sub", "over_image" : ACHIEV_BUTTON_PATH + "achiev_star1_over_button.sub", "down_image" : ACHIEV_BUTTON_PATH + "achiev_star1_down_button.sub", },
 		{ "name" : "achiev_star_button_01", "type" : "radio_button", "x" : 29 + 87, "y" : 85, "default_image" : ACHIEV_BUTTON_PATH + "achiev_star2_default_button.sub", "over_image" : ACHIEV_BUTTON_PATH + "achiev_star2_over_button.sub", "down_image" : ACHIEV_BUTTON_PATH + "achiev_star2_down_button.sub", },
 		{ "name" : "achiev_star_button_02", "type" : "radio_button", "x" : 29 + 87 + 87, "y" : 85, "default_image" : ACHIEV_BUTTON_PATH + "achiev_star3_default_button.sub", "over_image" : ACHIEV_BUTTON_PATH + "achiev_star3_over_button.sub", "down_image" : ACHIEV_BUTTON_PATH + "achiev_star3_down_button.sub", },
 		{ "name" : "achiev_star_button_03", "type" : "radio_button", "x" : 29 + 87 + 87 + 87, "y" : 85, "default_image" : ACHIEV_BUTTON_PATH + "achiev_star4_default_button.sub", "over_image" : ACHIEV_BUTTON_PATH + "achiev_star4_over_button.sub", "down_image" 	: ACHIEV_BUTTON_PATH + "achiev_star4_down_button.sub", },
 		{ "name" : "achiev_star_button_04", "type" : "radio_button", "x" : 29 + 87 + 87 + 87 + 87, "y" : 85, "default_image" : ACHIEV_BUTTON_PATH + "achiev_star5_default_button.sub", "over_image" : ACHIEV_BUTTON_PATH + "achiev_star5_over_button.sub", "down_image"	: ACHIEV_BUTTON_PATH + "achiev_star5_down_button.sub", },
 
-		## ¾÷Àû Àû¿ëÁßÀÎ º° ÀÌ¹ÌÁö
+		## Â¾Ã·Ã€Ã» Ã€Ã»Â¿Ã«ÃÃŸÃ€Ã ÂºÂ° Ã€ÃŒÂ¹ÃŒÃÃ¶
 		{ "name" : "achiev_applying_star_img_00", "type" : "image", "x" : 29,	"y" : 85, "image" : "d:/ymir work/ui/game/monster_card/achiev/achiev_apply_star1_img.sub", },
 		{ "name" : "achiev_applying_star_img_01", "type" : "image", "x" : 116,	"y" : 85, "image" : "d:/ymir work/ui/game/monster_card/achiev/achiev_apply_star2_img.sub", },
 		{ "name" : "achiev_applying_star_img_02", "type" : "image", "x" : 203,	"y" : 85, "image" : "d:/ymir work/ui/game/monster_card/achiev/achiev_apply_star3_img.sub", },
 		{ "name" : "achiev_applying_star_img_03", "type" : "image", "x" : 290,	"y" : 85, "image" : "d:/ymir work/ui/game/monster_card/achiev/achiev_apply_star4_img.sub", },
 		{ "name" : "achiev_applying_star_img_04", "type" : "image", "x" : 377,	"y" : 85, "image" : "d:/ymir work/ui/game/monster_card/achiev/achiev_apply_star5_img.sub", },
 
-		## ¾÷Àû µî·ÏµÈ º° ÀÌ¹ÌÁö.
+		## Â¾Ã·Ã€Ã» ÂµÃ®Â·ÃÂµÃˆ ÂºÂ° Ã€ÃŒÂ¹ÃŒÃÃ¶.
 		{ "name" : "achiev_regist_star_img_00", "type" : "image", "x" : 29,		"y" : 85, "image" : "d:/ymir work/ui/game/monster_card/achiev/achiev_regist_star1_img.sub", },
 		{ "name" : "achiev_regist_star_img_01", "type" : "image", "x" : 116,	"y" : 85, "image" : "d:/ymir work/ui/game/monster_card/achiev/achiev_regist_star2_img.sub", },
 		{ "name" : "achiev_regist_star_img_02", "type" : "image", "x" : 203,	"y" : 85, "image" : "d:/ymir work/ui/game/monster_card/achiev/achiev_regist_star3_img.sub", },
 		{ "name" : "achiev_regist_star_img_03", "type" : "image", "x" : 290,	"y" : 85, "image" : "d:/ymir work/ui/game/monster_card/achiev/achiev_regist_star4_img.sub", },
 		{ "name" : "achiev_regist_star_img_04", "type" : "image", "x" : 377,	"y" : 85, "image" : "d:/ymir work/ui/game/monster_card/achiev/achiev_regist_star5_img.sub", },
 
-		## ¾÷Àû ´Ş¼º¿¡ ÇÊ¿äÇÑ Ä«µå ¸ñ·Ï
+		## Â¾Ã·Ã€Ã» Â´ÃÂ¼ÂºÂ¿Â¡ Ã‡ÃŠÂ¿Ã¤Ã‡Ã‘ Ã„Â«ÂµÃ¥ Â¸Ã±Â·Ã
 		{ "name" : "achiev_detail_monster_card_00",			"type" : "image", "x" : 31,		"y" : 120, "image" : "d:/ymir work/ui/game/monster_card/empty_card.sub", },
 		{ "name" : "achiev_detail_monster_card_clear_00",	"type" : "image", "x" : 31,		"y" : 120, "image" : "d:/ymir work/ui/game/monster_card/card_alpha.sub", },
 		{ "name" : "achiev_detail_monster_card_frame_00",	"type" : "image", "x" : 31,		"y" : 120, "image" : "d:/ymir work/ui/game/monster_card/card_view_line.sub", },

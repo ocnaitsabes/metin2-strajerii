@@ -225,14 +225,14 @@ class PartyMemberInfoBoard(ui.ScriptWindow):
 
 		## Warp
 		#if skillLevel >= 35:
-		#	if self.stateButtonDict.has_key(self.MEMBER_BUTTON_WARP):
+		#	if (self.MEMBER_BUTTON_WARP in self.stateButtonDict):
 		#		button = self.stateButtonDict[self.MEMBER_BUTTON_WARP]
 		#		button.SetPosition(xPos, y)
 		#		button.Show()
 		#		xPos += 23
 
 		## Expel
-		if self.stateButtonDict.has_key(self.MEMBER_BUTTON_EXPEL):
+		if (self.MEMBER_BUTTON_EXPEL in self.stateButtonDict):
 			button = self.stateButtonDict[self.MEMBER_BUTTON_EXPEL]
 			button.SetPosition(xPos, y)
 			button.Show()
@@ -281,7 +281,7 @@ class PartyMemberInfoBoard(ui.ScriptWindow):
 		self.stateButton.Show()
 
 		name = self.MEMBER_BUTTON_IMAGE_FILE_NAME_DICT[self.MEMBER_BUTTON_NORMAL]
-		if self.MEMBER_BUTTON_IMAGE_FILE_NAME_DICT.has_key(state):
+		if (state in self.MEMBER_BUTTON_IMAGE_FILE_NAME_DICT):
 			name = self.MEMBER_BUTTON_IMAGE_FILE_NAME_DICT[state]
 
 		self.stateButton.SetUpVisual(self.MEMBER_BUTTON_PATH + name + "_01.sub")
@@ -377,9 +377,9 @@ class PartyMemberInfoBoard(ui.ScriptWindow):
 
 	def OnAffectOverIn(self, index):
 
-		if not self.AFFECT_STRING_DICT.has_key(index):
+		if not (index in self.AFFECT_STRING_DICT):
 			return
-		if not self.affectValueDict.has_key(index):
+		if not (index in self.affectValueDict):
 			return
 
 		(x, y) = self.GetGlobalPosition()
@@ -494,14 +494,14 @@ class PartyMenu(ui.ThinBoard):
 		self.UpdateRect()
 
 	def __ShowButton(self, name):
-		if not self.buttonDict.has_key(name):
+		if not (name in self.buttonDict):
 			return
 
 		self.showingButtonList.append(self.buttonDict[name])
 		self.__ArrangeButtons()
 
 	def __HideButton(self, name):
-		if not self.buttonDict.has_key(name):
+		if not (name in self.buttonDict):
 			return
 
 		searchingButton = self.buttonDict[name]

@@ -8,21 +8,21 @@ WINDOW_HEIGHT	= 404
 MAIN_WIDTH		= 306
 MAIN_HEIGHT		= 309
 
-# °øÅë
+# Â°Ã¸Ã…Ã«
 window = {
 	"name" : "MiniBossDungeonMainUI", "style" : ("movable", "float",),
 	"x" : SCREEN_WIDTH / 2 - WINDOW_WIDTH / 2, "y" : SCREEN_HEIGHT / 2 - WINDOW_HEIGHT / 2,
 	"width" : WINDOW_WIDTH, "height" : WINDOW_HEIGHT,
 	"children" :
 	[
-		# Á¦¸ñÇ¥½ÃÁÙ
+		# ÃÂ¦Â¸Ã±Ã‡Â¥Â½ÃƒÃÃ™
 		{
 			"name" : "board", "type" : "board_with_titlebar",
 			"x" : 0, "y" : 0,
 			"width" : WINDOW_WIDTH, "height" : WINDOW_HEIGHT,
 			"title" : uiScriptLocale.MINI_BOSS_TITLE,
 		},
-		# ¸ŞÀÎ BG : Å×µÎ¸® ¹× °ËÀº¹è°æ
+		# Â¸ÃÃ€Ã BG : Ã…Ã—ÂµÃÂ¸Â® Â¹Ã— Â°Ã‹Ã€ÂºÂ¹Ã¨Â°Ã¦
 		{
 			"name" : "main_bg_window", "type" : "window", "style" : ("ltr",),
 			"x" : 10, "y" : 58,
@@ -81,7 +81,7 @@ window = {
 				},
 			],
 		},
-		# ÅÇ ¸Ş´º
+		# Ã…Ã‡ Â¸ÃÂ´Âº
 		{
 			"name" : "tab_window", "type" : "window",
 			"x" : 37, "y" : 32,
@@ -120,7 +120,7 @@ window = {
 				},
 			],
 		},
-		# µµ¿ò¸» ¹öÆ°
+		# ÂµÂµÂ¿Ã²Â¸Â» Â¹Ã¶Ã†Â°
 		{
 			"name" : "desc_button", "type" : "button",
 			"x" : 10, "y" : 371,
@@ -129,13 +129,13 @@ window = {
 			"over_image"	: PUBLIC_PATH + "large_button_02.sub",
 			"down_image"	: PUBLIC_PATH + "large_button_03.sub",
 		},
-		# ±â¿©µµ ¾ÆÀÌÄÜ
+		# Â±Ã¢Â¿Â©ÂµÂµ Â¾Ã†Ã€ÃŒÃ„Ãœ
 		{
 			"name" : "point_image", "type" : "image",
 			"x" : 13, "y" : 370,
 			"image" : ROOT_PATH + "boss_ranking/point_icon.sub",
 		},
-		# ±â¿©µµ ÅØ½ºÆ®
+		# Â±Ã¢Â¿Â©ÂµÂµ Ã…Ã˜Â½ÂºÃ†Â®
 		{
 			"name" : "point_text_bg", "type" : "image",
 			"x" : 43, "y" : 373,
@@ -149,13 +149,13 @@ window = {
 				},
 			],
 		},
-		# Áª½ºÅæ ¾ÆÀÌÄÜ
+		# ÃÂªÂ½ÂºÃ…Ã¦ Â¾Ã†Ã€ÃŒÃ„Ãœ
 		{
 			"name" : "gem_image", "type" : "image",
 			"x" : 148, "y" : 376,
 			"image" : ROOT_PATH + "boss_ranking/gem_icon.sub",
 		},
-		# Áª½ºÅæ ÅØ½ºÆ®
+		# ÃÂªÂ½ÂºÃ…Ã¦ Ã…Ã˜Â½ÂºÃ†Â®
 		{
 			"name" : "gem_text_bg", "type" : "image",
 			"x" : 170, "y" : 373,
@@ -169,7 +169,7 @@ window = {
 				},
 			],
 		},		
-		# ÀÔÀå ¹öÆ°
+		# Ã€Ã”Ã€Ã¥ Â¹Ã¶Ã†Â°
 		{
 			"name" : "enter_button", "type" : "button",
 			"x" : 228, "y" : 371,
@@ -180,7 +180,7 @@ window = {
 	],
 }
 
-# º¸½ºÁ¤º¸
+# ÂºÂ¸Â½ÂºÃÂ¤ÂºÂ¸
 window["children"] = window["children"] + [
 	{
 		"name" : "boss_info_page", "type" : "window",
@@ -254,7 +254,7 @@ window["children"] = window["children"] + [
 	},
 ]
 
-# ·©Å·
+# Â·Â©Ã…Â·
 window["children"] = window["children"] + [
 	{
 		"name" : "ranking_page", "type" : "window",
@@ -262,7 +262,7 @@ window["children"] = window["children"] + [
 		"width" : MAIN_WIDTH, "height" : MAIN_HEIGHT,
 		"children" :
 		[
-			# Å¸ÀÌÆ²
+			# Ã…Â¸Ã€ÃŒÃ†Â²
 			{
 				"name" : "ranking_title", "type" : "image",
 				"x" : 3, "y" : 3,
@@ -310,13 +310,13 @@ window["children"] = window["children"] + [
 					},
 				],
 			},
-			# °ø¹é
+			# Â°Ã¸Â¹Ã©
 			{
 				"name" : "ranking_space", "type" : "image",
 				"x" : 153, "y" : 273,
 				"image" : ROOT_PATH + "boss_ranking/ranking_space.sub",
 			},
-			# ³ªÀÇ ·©Å·
+			# Â³ÂªÃ€Ã‡ Â·Â©Ã…Â·
 			{
 				"name" : "ranking_list", "type" : "image",
 				"x" : 5, "y" : 280,
@@ -368,11 +368,11 @@ window["children"] = window["children"] + [
 	},
 ]
 
-# ¹İº¹µÇ´Â°Å for¹®À¸·Î
+# Â¹ÃÂºÂ¹ÂµÃ‡Â´Ã‚Â°Ã… forÂ¹Â®Ã€Â¸Â·Ã
 for j in xrange(len(window["children"])):
-	# º¸½ºÁ¤º¸
+	# ÂºÂ¸Â½ÂºÃÂ¤ÂºÂ¸
 	if window["children"][j]["name"] == "boss_info_page":
-		for i in xrange(12):	#º¸½º 12¸¶¸®
+		for i in xrange(12):	#ÂºÂ¸Â½Âº 12Â¸Â¶Â¸Â®
 			window["children"][j]["children"] = window["children"][j]["children"] + [
 				{
 					"name" : "blue_icon_%d" % i, "type" : "image",
@@ -411,9 +411,9 @@ for j in xrange(len(window["children"])):
 					],
 				},
 			]
-	# ·©Å·
+	# Â·Â©Ã…Â·
 	elif window["children"][j]["name"] == "ranking_page":
-		for i in xrange(10):	#1~10À§
+		for i in xrange(10):	#1~10Ã€Â§
 			window["children"][j]["children"] = window["children"][j]["children"] + [
 				{
 					"name" : "ranking_list_%d" % i, "type" : "image",

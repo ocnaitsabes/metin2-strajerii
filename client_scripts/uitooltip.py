@@ -534,7 +534,7 @@ class ItemToolTip(ToolTip):
 
 		race = player.GetRace()
 		job = chr.RaceToJob(race)
-		if not self.ANTI_FLAG_DICT.has_key(job):
+		if not (job in self.ANTI_FLAG_DICT):
 			return False
 
 		if item.IsAntiFlag(self.ANTI_FLAG_DICT[job]):
@@ -1340,7 +1340,7 @@ class ItemToolTip(ToolTip):
 
 		if app.ENABLE_EMOJI_SYSTEM and item.IsFlag(item.ITEM_FLAG_STACKABLE) and window_type in (player.INVENTORY,):
 			if player.GetItemCount(window_type, slotIndex) > 1:
-				self.AppendTextLine(localeInfo.TOOLTIP_TIPS_SPLIT_ITEM.format(Emoji("icon\emoji\key_shift.png"), Emoji("icon\emoji\key_lclick.png")))
+				self.AppendTextLine(localeInfo.TOOLTIP_TIPS_SPLIT_ITEM.format(Emoji(r"icon\emoji\key_shift.png"), Emoji(r"icon\emoji\key_lclick.png")))
 
 		if chr.IsGameMaster(0):
 			self.AppendSpace(5)
@@ -1469,7 +1469,7 @@ class ItemToolTip(ToolTip):
 		for i in xrange(player.ATTRIBUTE_SLOT_MAX_NUM):
 			type = attrSlot[i][0]
 			value = attrSlot[i][1]
-			if self.ATTRIBUTE_NEED_WIDTH.has_key(type):
+			if (type in self.ATTRIBUTE_NEED_WIDTH):
 				if value > 0:
 					maxWidth = max(self.ATTRIBUTE_NEED_WIDTH[type], maxWidth)
 
@@ -2452,7 +2452,7 @@ class SkillToolTip(ToolTip):
 		self.__AppendSkillGradeName(skillIndex, skillGrade)
 
 	def __AppendSkillGradeName(self, skillIndex, skillGrade):
-		if self.SKILL_GRADE_NAME.has_key(skillGrade):
+		if (skillGrade in self.SKILL_GRADE_NAME):
 			self.AppendSpace(5)
 			self.AppendTextLine(self.SKILL_GRADE_NAME[skillGrade] % (skill.GetSkillName(skillIndex, 0)), self.CAN_LEVEL_UP_COLOR)
 
@@ -2604,7 +2604,7 @@ class SkillToolTip(ToolTip):
 			for i in xrange(affectDataCount):
 				type, minValue, maxValue = skill.GetNewAffectData(skillIndex, i, skillPercentage)
 
-				if not self.AFFECT_NAME_DICT.has_key(type):
+				if not (type in self.AFFECT_NAME_DICT):
 					continue
 
 				minValue = int(minValue)
@@ -2684,7 +2684,7 @@ class SkillToolTip(ToolTip):
 
 			for i in xrange(requireStatCount):
 				type, level = skill.GetSkillRequireStatData(skillIndex, i)
-				if self.POINT_NAME_DICT.has_key(type):
+				if (type in self.POINT_NAME_DICT):
 
 					if not isAppendHorizontalLine:
 						isAppendHorizontalLine = True

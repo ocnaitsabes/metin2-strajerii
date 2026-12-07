@@ -43,7 +43,7 @@ if app.ENABLE_WOLFMAN_CHARACTER:
 	FACE_IMAGE_DICT.update({playerSettingModule.RACE_WOLFMAN_M  : "icon/face/wolfman_m.tga",})
 
 def unsigned32(n):
-	return n & 0xFFFFFFFFL
+	return n & 0xFFFFFFFF
 
 class CharacterWindow(ui.ScriptWindow):
 	if app.ENABLE_CONQUEROR_LEVEL:
@@ -459,7 +459,7 @@ class CharacterWindow(ui.ScriptWindow):
 			self.chDetailsWnd.AdjustPosition(x, y)
 
 	def __SetSkillSlotEvent(self):
-		for skillPageValue in self.skillPageDict.itervalues():
+		for skillPageValue in self.skillPageDict.values():
 			skillPageValue.SetSlotStyle(wndMgr.SLOT_STYLE_NONE)
 			skillPageValue.SetSelectItemSlotEvent(ui.__mem_func__(self.SelectSkill))
 			skillPageValue.SetSelectEmptySlotEvent(ui.__mem_func__(self.SelectEmptySlot))
@@ -579,7 +579,7 @@ class CharacterWindow(ui.ScriptWindow):
 			statusMinusButton.SetShowToolTipEvent(ui.__mem_func__(self.__OverInStatMinusButton), statusMinusKey)
 			statusMinusButton.SetHideToolTipEvent(ui.__mem_func__(self.__OverOutStatMinusButton), statusMinusKey)
 
-		for titleBarValue in self.titleBarDict.itervalues():
+		for titleBarValue in self.titleBarDict.values():
 			titleBarValue.SetCloseEvent(ui.__mem_func__(self.Close))
 		self.questSlot.SetSelectItemSlotEvent(ui.__mem_func__(self.__SelectQuest))
 
@@ -652,14 +652,14 @@ class CharacterWindow(ui.ScriptWindow):
 		try:
 			statusPlusCommand=self.statusPlusCommandDict[statusKey]
 			net.SendChatPacket(statusPlusCommand)
-		except KeyError, msg:
+		except KeyError as msg:
 			dbg.TraceError("CharacterWindow.__OnClickStatusPlusButton KeyError: %s", msg)
 
 	def __OnClickStatusMinusButton(self, statusKey):
 		try:
 			statusMinusCommand=self.statusMinusCommandDict[statusKey]
 			net.SendChatPacket(statusMinusCommand)
-		except KeyError, msg:
+		except KeyError as msg:
 			dbg.TraceError("CharacterWindow.__OnClickStatusMinusButton KeyError: %s", msg)
 
 
@@ -678,13 +678,13 @@ class CharacterWindow(ui.ScriptWindow):
 			if stateKey!=tabKey:
 				tabButton.SetUp()
 
-		for tabValue in self.tabDict.itervalues():
+		for tabValue in self.tabDict.values():
 			tabValue.Hide()
 
-		for pageValue in self.pageDict.itervalues():
+		for pageValue in self.pageDict.values():
 			pageValue.Hide()
 
-		for titleBarValue in self.titleBarDict.itervalues():
+		for titleBarValue in self.titleBarDict.values():
 			titleBarValue.Hide()
 
 		self.titleBarDict[stateKey].Show()
@@ -704,7 +704,7 @@ class CharacterWindow(ui.ScriptWindow):
 				if stateSubKey!=tabKey:
 					tabButton.SetUp()
 
-			for pageValue in self.SungmaPageDict.itervalues():
+			for pageValue in self.SungmaPageDict.values():
 				pageValue.Hide()
 
 			self.__RefreshStatusPlusButtonList()
@@ -951,7 +951,7 @@ class CharacterWindow(ui.ScriptWindow):
 			return
 
 		questCount = quest.GetQuestCount()
-		questRange = range(quest.QUEST_MAX_NUM)
+		questRange = list(range(quest.QUEST_MAX_NUM))
 
 		if questCount > quest.QUEST_MAX_NUM:
 			self.questScrollBar.Show()
@@ -1413,7 +1413,7 @@ class CharacterWindow(ui.ScriptWindow):
 
 		job = chr.RaceToJob(race)
 
-		if not self.SKILL_GROUP_NAME_DICT.has_key(job):
+		if not (job in self.SKILL_GROUP_NAME_DICT):
 			return
 
 		nameList = self.SKILL_GROUP_NAME_DICT[job]

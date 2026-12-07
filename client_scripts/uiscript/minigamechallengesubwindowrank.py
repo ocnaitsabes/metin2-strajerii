@@ -30,7 +30,7 @@ window = {
 			"image" : ROOT_PATH + "vertical_line.sub",
 		},
 		
-		## ¼øÀ§, ÀÌ¸§, ·¹º§ bg
+		## Â¼Ã¸Ã€Â§, Ã€ÃŒÂ¸Â§, Â·Â¹ÂºÂ§ bg
 		{
 			"name" : "tab_text_bg",
 			"type" : "image",
@@ -39,7 +39,7 @@ window = {
 			"y" : 35-32,
 			"image" : ROOT_PATH + "rank_tab_text_bg.sub",
 		},
-		## ¼øÀ§ title text
+		## Â¼Ã¸Ã€Â§ title text
 		{
 			"name" : "rank_title_text_window", "type" : "window", "x" : 21-10, "y" : 39-32, "width" : 51, "height" : 13, "style" : ("attach",),
 			"children" :
@@ -47,7 +47,7 @@ window = {
 				{"name":"rank_title_text", "type":"text", "x":0, "y":0, "text": uiScriptLocale.MINI_GAME_CHALLENGE_RANK_TAB_TITLE_RANK, "all_align" : "center", "color" : 0xFFD9D9D9, },
 			),
 		},
-		## ÀÌ¸§ title text
+		## Ã€ÃŒÂ¸Â§ title text
 		{
 			"name" : "name_title_text_window", "type" : "window", "x" : 98-10, "y" : 39-32, "width" : 93, "height" : 13, "style" : ("attach",),
 			"children" :
@@ -55,7 +55,7 @@ window = {
 				{"name":"name_title_text", "type":"text", "x":0, "y":0, "text": uiScriptLocale.MINI_GAME_CHALLENGE_RANK_TAB_TITLE_NAME, "all_align" : "center", "color" : 0xFFD9D9D9, },
 			),
 		},
-		## ·¹º§ title text
+		## Â·Â¹ÂºÂ§ title text
 		{
 			"name" : "level_title_text_window", "type" : "window", "x" : 219-10, "y" : 39-32, "width" : 51, "height" : 13, "style" : ("attach",),
 			"children" :
@@ -64,7 +64,7 @@ window = {
 			),
 		},
 		
-		## ·©Å© º¸»ó È®ÀÎ
+		## Â·Â©Ã…Â© ÂºÂ¸Â»Ã³ ÃˆÂ®Ã€ÃŽ
 		{
 			"name" : "reward_text_window", "type" : "window", "x" : 286-10, "y" : 35-32, "width" : 155, "height" : 21, "style" : ("attach",),
 			"children" :
@@ -129,7 +129,7 @@ window = {
 			"name" : "rank_name_window1", "type" : "window", "x" : 15+71-10, "y" : 58+2-32, "width" : 115, "height" : 18, "style" : ("attach", "not_pick"),
 			"children" :
 			(
-				{ "name" : "rank_name1", "type":"text", "x":0, "y":0, "text": "ÀÌ¸§1", "all_align" : "center", "color" : 0xFFCEC6B5, },
+				{ "name" : "rank_name1", "type":"text", "x":0, "y":0, "text": "Ã€ÃŒÂ¸Â§1", "all_align" : "center", "color" : 0xFFCEC6B5, },
 			),
 		},
 		{ 
@@ -151,7 +151,7 @@ window = {
 			"name" : "rank_name_window2", "type" : "window", "x" : 15+71-10, "y" : 60-32+MENU_RANK_HEIGHT*1 + MENU_RANK_GAP*1, "width" : 115, "height" : 18, "style" : ("attach", "not_pick"),
 			"children" :
 			(
-				{ "name" : "rank_name2", "type":"text", "x":0, "y":0, "text": "ÀÌ¸§2", "all_align" : "center", "color" : 0xFFCEC6B5, },
+				{ "name" : "rank_name2", "type":"text", "x":0, "y":0, "text": "Ã€ÃŒÂ¸Â§2", "all_align" : "center", "color" : 0xFFCEC6B5, },
 			),
 		},
 		{ 
@@ -173,7 +173,7 @@ window = {
 			"name" : "rank_name_window3", "type" : "window", "x" : 15+71-10, "y" : 60-32+MENU_RANK_HEIGHT*2 + MENU_RANK_GAP*2, "width" : 115, "height" : 18, "style" : ("attach", "not_pick"),
 			"children" :
 			(
-				{ "name" : "rank_name3", "type":"text", "x":0, "y":0, "text": "ÀÌ¸§3", "all_align" : "center", "color" : 0xFFCEC6B5, },
+				{ "name" : "rank_name3", "type":"text", "x":0, "y":0, "text": "Ã€ÃŒÂ¸Â§3", "all_align" : "center", "color" : 0xFFCEC6B5, },
 			),
 		},
 		{ 
@@ -195,7 +195,7 @@ window = {
 			"name" : "rank_name_window4", "type" : "window", "x" : 15+71-10, "y" : 60-32+MENU_RANK_HEIGHT*3 + MENU_RANK_GAP*3, "width" : 115, "height" : 18, "style" : ("attach", "not_pick"),
 			"children" :
 			(
-				{ "name" : "rank_name4", "type":"text", "x":0, "y":0, "text": "ÀÌ¸§4", "all_align" : "center", "color" : 0xFFCEC6B5, },
+				{ "name" : "rank_name4", "type":"text", "x":0, "y":0, "text": "Ã€ÃŒÂ¸Â§4", "all_align" : "center", "color" : 0xFFCEC6B5, },
 			),
 		},
 		{ 
@@ -217,7 +217,7 @@ window = {
 			"name" : "rank_name_window5", "type" : "window", "x" : 15+71-10, "y" : 60-32+MENU_RANK_HEIGHT*4 + MENU_RANK_GAP*4, "width" : 115, "height" : 18, "style" : ("attach", "not_pick"),
 			"children" :
 			(
-				{ "name" : "rank_name5", "type":"text", "x":0, "y":0, "text": "ÀÌ¸§5", "all_align" : "center", "color" : 0xFFCEC6B5, },
+				{ "name" : "rank_name5", "type":"text", "x":0, "y":0, "text": "Ã€ÃŒÂ¸Â§5", "all_align" : "center", "color" : 0xFFCEC6B5, },
 			),
 		},
 		{ 
@@ -239,7 +239,7 @@ window = {
 			"name" : "rank_name_window6", "type" : "window", "x" : 15+71-10, "y" : 60-32+MENU_RANK_HEIGHT*5 + MENU_RANK_GAP*5, "width" : 115, "height" : 18, "style" : ("attach", "not_pick"),
 			"children" :
 			(
-				{ "name" : "rank_name6", "type":"text", "x":0, "y":0, "text": "ÀÌ¸§6", "all_align" : "center", "color" : 0xFFCEC6B5, },
+				{ "name" : "rank_name6", "type":"text", "x":0, "y":0, "text": "Ã€ÃŒÂ¸Â§6", "all_align" : "center", "color" : 0xFFCEC6B5, },
 			),
 		},
 		{ 
@@ -261,7 +261,7 @@ window = {
 			"name" : "rank_name_window7", "type" : "window", "x" : 15+71-10, "y" : 60-32+MENU_RANK_HEIGHT*6 + MENU_RANK_GAP*6, "width" : 115, "height" : 18, "style" : ("attach", "not_pick"),
 			"children" :
 			(
-				{ "name" : "rank_name7", "type":"text", "x":0, "y":0, "text": "ÀÌ¸§7", "all_align" : "center", "color" : 0xFFCEC6B5, },
+				{ "name" : "rank_name7", "type":"text", "x":0, "y":0, "text": "Ã€ÃŒÂ¸Â§7", "all_align" : "center", "color" : 0xFFCEC6B5, },
 			),
 		},
 		{ 
@@ -283,7 +283,7 @@ window = {
 			"name" : "rank_name_window8", "type" : "window", "x" : 15+71-10, "y" : 60-32+MENU_RANK_HEIGHT*7 + MENU_RANK_GAP*7, "width" : 115, "height" : 18, "style" : ("attach", "not_pick"),
 			"children" :
 			(
-				{ "name" : "rank_name8", "type":"text", "x":0, "y":0, "text": "ÀÌ¸§8", "all_align" : "center", "color" : 0xFFCEC6B5, },
+				{ "name" : "rank_name8", "type":"text", "x":0, "y":0, "text": "Ã€ÃŒÂ¸Â§8", "all_align" : "center", "color" : 0xFFCEC6B5, },
 			),
 		},
 		{ 
@@ -305,7 +305,7 @@ window = {
 			"name" : "rank_name_window9", "type" : "window", "x" : 15+71-10, "y" : 60-32+MENU_RANK_HEIGHT*8 + MENU_RANK_GAP*8, "width" : 115, "height" : 18, "style" : ("attach", "not_pick"),
 			"children" :
 			(
-				{ "name" : "rank_name9", "type":"text", "x":0, "y":0, "text": "ÀÌ¸§9", "all_align" : "center", "color" : 0xFFCEC6B5, },
+				{ "name" : "rank_name9", "type":"text", "x":0, "y":0, "text": "Ã€ÃŒÂ¸Â§9", "all_align" : "center", "color" : 0xFFCEC6B5, },
 			),
 		},
 		{ 
@@ -327,7 +327,7 @@ window = {
 			"name" : "rank_name_window10", "type" : "window", "x" : 15+71-10, "y" : 60-32+MENU_RANK_HEIGHT*9 + MENU_RANK_GAP*9, "width" : 115, "height" : 18, "style" : ("attach", "not_pick"),
 			"children" :
 			(
-				{ "name" : "rank_name10", "type":"text", "x":0, "y":0, "text": "ÀÌ¸§10", "all_align" : "center", "color" : 0xFFCEC6B5, },
+				{ "name" : "rank_name10", "type":"text", "x":0, "y":0, "text": "Ã€ÃŒÂ¸Â§10", "all_align" : "center", "color" : 0xFFCEC6B5, },
 			),
 		},
 		{ 

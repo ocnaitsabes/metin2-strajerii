@@ -641,48 +641,30 @@ struct FuncUpdateAndResetChatCounter
 void CHARACTER_MANAGER::Update(int iPulse)
 {
 	using namespace std;
-#if defined(__GNUC__) && !defined(__clang__) && !defined(CXX11_ENABLED)
-	using namespace __gnu_cxx;
-#endif
 
 	BeginPendingDestroy();
 
+	if (!m_map_pkPCChr.empty())
 	{
-		if (!m_map_pkPCChr.empty())
-		{
-			CHARACTER_VECTOR v;
-			v.reserve(m_map_pkPCChr.size());
-#if (defined(__GNUC__) && !defined(__clang__)) || defined(CXX11_ENABLED)
-			transform(m_map_pkPCChr.begin(), m_map_pkPCChr.end(), back_inserter(v), select2nd<NAME_MAP::value_type>());
-#else
-			transform(m_map_pkPCChr.begin(), m_map_pkPCChr.end(), back_inserter(v), boost::bind(&NAME_MAP::value_type::second, _1));
-#endif
+		static CHARACTER_VECTOR players;
+		players.clear();
+		players.reserve(m_map_pkPCChr.size());
+		for (const auto& entry : m_map_pkPCChr)
+			players.push_back(entry.second);
 
-			if (0 == (iPulse % PASSES_PER_SEC(5)))
-			{
-				const FuncUpdateAndResetChatCounter f;
-				for_each(v.begin(), v.end(), f);
-			}
-			else
-			{
-				for_each(v.begin(), v.end(), msl::bind2nd(std::mem_fn(&CHARACTER::UpdateCharacter), iPulse));
-			}
-		}
-
+		if (iPulse % PASSES_PER_SEC(5) == 0)
+			for_each(players.begin(), players.end(), FuncUpdateAndResetChatCounter{});
+		else
+			for (LPCHARACTER character : players)
+				character->UpdateCharacter(iPulse);
 	}
 
+	if (!m_set_pkChrState.empty())
 	{
-		if (!m_set_pkChrState.empty())
-		{
-			CHARACTER_VECTOR v;
-			v.reserve(m_set_pkChrState.size());
-#if defined(__GNUC__) && !defined(__clang__) && !defined(CXX11_ENABLED)
-			transform(m_set_pkChrState.begin(), m_set_pkChrState.end(), back_inserter(v), identity<CHARACTER_SET::value_type>());
-#else
-			v.insert(v.end(), m_set_pkChrState.begin(), m_set_pkChrState.end());
-#endif
-			for_each(v.begin(), v.end(), msl::bind2nd(std::mem_fn(&CHARACTER::UpdateStateMachine), iPulse));
-		}
+		static CHARACTER_VECTOR characters;
+		characters.assign(m_set_pkChrState.begin(), m_set_pkChrState.end());
+		for (LPCHARACTER character : characters)
+			character->UpdateStateMachine(iPulse);
 	}
 
 	{

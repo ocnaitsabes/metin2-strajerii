@@ -68,7 +68,7 @@ window = {
 			"width"		: WINDOW_WIDTH,
 			"height"	: WINDOW_HEIGHT,
 			
-			## ´º¿ùµåÄÅ ÀÌº¥Æ®
+			## Â´ÂºÂ¿Ã¹ÂµÃ¥Ã„Ã… Ã€ÃŒÂºÂ¥Ã†Â®
 			"title"		: localeInfo.SPORTS_MATCH_WORLDCUP_EVENT_UI_TITLE,
 
 			"children" :
@@ -189,7 +189,7 @@ window = {
 							"rect" : (0.0, 0.0, MAIN_WINDOW_PATTERN_X_COUNT, MAIN_WINDOW_PATTERN_Y_COUNT),
 						},
 
-						## °¡·Î °æ°è ¶óÀÎ
+						## Â°Â¡Â·Ã Â°Ã¦Â°Ã¨ Â¶Ã³Ã€Ã
 						{
 							"name" : "line_window_horizontal_boundary_left_line",
 							"type" : "image",
@@ -226,7 +226,7 @@ window = {
 					],
 				},
 				# ----------------------------------------------------------------------
-				# º¸À¯ °¹¼ö Å¸ÀÌÆ²
+				# ÂºÂ¸Ã€Â¯ Â°Â¹Â¼Ã¶ Ã…Â¸Ã€ÃŒÃ†Â²
 				{
 					"name"		: "item_flag_title_window",
 					"type"		: "window",
@@ -240,7 +240,7 @@ window = {
 
 					"children" :	
 					[
-						# º¸À¯ °¹¼ö
+						# ÂºÂ¸Ã€Â¯ Â°Â¹Â¼Ã¶
 						{
 							"name"		: "item_flag_info_title_img",
 							"type"		: "image",
@@ -277,7 +277,7 @@ window = {
 					],
 				},
 
-				# º¸À¯ °¹¼ö ¿µ¿ª
+				# ÂºÂ¸Ã€Â¯ Â°Â¹Â¼Ã¶ Â¿ÂµÂ¿Âª
 				{
 					"name"		: "item_flag_window",
 					"type"		: "window",
@@ -291,7 +291,7 @@ window = {
 
 					"children" :
 					[
-						# Æ¼ÄÏ Á¶°¢ ¹è°æ > Ãà±¸°ø Á¶°¢ ÀÌ¹ÌÁö
+						# Ã†Â¼Ã„Ã ÃÂ¶Â°Â¢ Â¹Ã¨Â°Ã¦ > ÃƒÃ Â±Â¸Â°Ã¸ ÃÂ¶Â°Â¢ Ã€ÃŒÂ¹ÃŒÃÃ¶
 						{
 							"name"					: "item_ticket_piece_bg",
 							"type"					: "image",
@@ -321,7 +321,7 @@ window = {
 							],
 						},
 
-						# Æ¼ÄÏ Á¶°¢ °¹¼ö ¹è°æ > Ãà±¸°ø Á¶°¢ °¹¼ö text
+						# Ã†Â¼Ã„Ã ÃÂ¶Â°Â¢ Â°Â¹Â¼Ã¶ Â¹Ã¨Â°Ã¦ > ÃƒÃ Â±Â¸Â°Ã¸ ÃÂ¶Â°Â¢ Â°Â¹Â¼Ã¶ text
 						{
 							"name"					: "item_ticket_piece_count_bg",
 							"type"					: "image",
@@ -354,7 +354,7 @@ window = {
 							],
 						},
 
-						# Æ¼ÄÏ ¹è°æ > Ãà±¸°ø ÀÌ¹ÌÁö
+						# Ã†Â¼Ã„Ã Â¹Ã¨Â°Ã¦ > ÃƒÃ Â±Â¸Â°Ã¸ Ã€ÃŒÂ¹ÃŒÃÃ¶
 						{
 							"name"				: "item_ticket_bg",
 							"type"				: "image",
@@ -385,7 +385,7 @@ window = {
 							],
 						},
 
-						# Æ¼ÄÏ °¹¼ö ¹è°æ > Æ¼ÄÏ °¹¼ö text
+						# Ã†Â¼Ã„Ã Â°Â¹Â¼Ã¶ Â¹Ã¨Â°Ã¦ > Ã†Â¼Ã„Ã Â°Â¹Â¼Ã¶ text
 						{
 							"name"					: "item_ticket_count_bg",
 							"type"					: "image",
@@ -418,14 +418,14 @@ window = {
 							],
 						},
 
-						# »ç¿ëÇÏ±â ¹öÆ°
+						# Â»Ã§Â¿Ã«Ã‡ÃÂ±Ã¢ Â¹Ã¶Ã†Â°
 						{
 							"name"					: "ticket_use_btn",
 							"type"					: "button",
 							"x"						: TICKET_USE_BUTTON_POS_X,
 							"y"						: 0,
 							"vertical_align"		: "center",
-							"text"					: localeInfo.SPORTS_MATCH_UI_ITEM_USE_BUTTON,		# »ç¿ëÇÏ±â
+							"text"					: localeInfo.SPORTS_MATCH_UI_ITEM_USE_BUTTON,		# Â»Ã§Â¿Ã«Ã‡ÃÂ±Ã¢
 							"default_image"			: PUBLIC_PATH + "large_button_01.sub",
 							"over_image"			: PUBLIC_PATH + "large_button_02.sub",
 							"down_image"			: PUBLIC_PATH + "large_button_03.sub",
@@ -434,7 +434,7 @@ window = {
 					],
 				},
 				# ----------------------------------------------------------------------
-				# ±³È¯ ¸ñ·Ï Å¸ÀÌÆ²
+				# Â±Â³ÃˆÂ¯ Â¸Ã±Â·Ã Ã…Â¸Ã€ÃŒÃ†Â²
 				{
 					"name"		: "item_flag_title_window",
 					"type"		: "window",
@@ -482,7 +482,7 @@ window = {
 					],
 				},
 				
-				# ±³È¯Ã¢ ¿µ¿ª
+				# Â±Â³ÃˆÂ¯ÃƒÂ¢ Â¿ÂµÂ¿Âª
 				{
 					"name"		: "item_exchange_window",
 					"type"		: "window",
@@ -496,7 +496,7 @@ window = {
 
 					"children" :
 					[
-						# 0¹øÂ° ±³È¯ ¿µ¿ª
+						# 0Â¹Ã¸Ã‚Â° Â±Â³ÃˆÂ¯ Â¿ÂµÂ¿Âª
 						{
 							"name"					: "item_exchange_bg_0",
 							"type"					: "image",
@@ -512,7 +512,7 @@ window = {
 
 							"children" :
 							[
-								# º¸»ó ¾ÆÀÌÅÛ ½½·Ô 
+								# ÂºÂ¸Â»Ã³ Â¾Ã†Ã€ÃŒÃ…Ã› Â½Â½Â·Ã” 
 								{
 									"name"				: "exchange_reward_slot_0",
 									"type"				: "slot",
@@ -529,7 +529,7 @@ window = {
 									
 								},
 
-								# Æ¼ÄÏ ½½·Ô 
+								# Ã†Â¼Ã„Ã Â½Â½Â·Ã” 
 								{
 									"name"				: "exchange_ticket_icon_0",
 									"type"				: "image",
@@ -540,8 +540,8 @@ window = {
 									"image"				: SPORTS_MATCH_EVENT_PATH + "itemflag_result.sub",
 								},
 
-								# Æ¼ÄÏ °¹¼ö text
-								# Æ¼ÄÏ °¹¼ö ¹è°æ > Æ¼ÄÏ °¹¼ö text
+								# Ã†Â¼Ã„Ã Â°Â¹Â¼Ã¶ text
+								# Ã†Â¼Ã„Ã Â°Â¹Â¼Ã¶ Â¹Ã¨Â°Ã¦ > Ã†Â¼Ã„Ã Â°Â¹Â¼Ã¶ text
 								{
 									"name"					: "exchange_ticket_count_window_0",
 									"type"					: "window",
@@ -574,7 +574,7 @@ window = {
 									],
 								},
 
-								# ±³È¯ÇÏ±â ¹öÆ°
+								# Â±Â³ÃˆÂ¯Ã‡ÃÂ±Ã¢ Â¹Ã¶Ã†Â°
 								{
 									"name"					: "exchange_button_0",
 									"type"					: "button",
@@ -590,7 +590,7 @@ window = {
 							],
 						},
 
-						# 1¹øÂ° ±³È¯ ¿µ¿ª
+						# 1Â¹Ã¸Ã‚Â° Â±Â³ÃˆÂ¯ Â¿ÂµÂ¿Âª
 						{
 							"name"					: "item_exchange_bg_1",
 							"type"					: "image",
@@ -606,7 +606,7 @@ window = {
 
 							"children" :
 							[
-								# º¸»ó ¾ÆÀÌÅÛ ½½·Ô 
+								# ÂºÂ¸Â»Ã³ Â¾Ã†Ã€ÃŒÃ…Ã› Â½Â½Â·Ã” 
 								{
 									"name"				: "exchange_reward_slot_1",
 									"type"				: "slot",
@@ -623,7 +623,7 @@ window = {
 									
 								},
 
-								# Ãà±¸°ø ½½·Ô 
+								# ÃƒÃ Â±Â¸Â°Ã¸ Â½Â½Â·Ã” 
 								{
 									"name"				: "exchange_ticket_icon_1",
 									"type"				: "image",
@@ -635,7 +635,7 @@ window = {
 									
 								},
 
-								# Ãà±¸°ø °¹¼ö text
+								# ÃƒÃ Â±Â¸Â°Ã¸ Â°Â¹Â¼Ã¶ text
 								{
 									"name"					: "exchange_ticket_count_window_1",
 									"type"					: "window",
@@ -668,7 +668,7 @@ window = {
 									],
 								},
 
-								# ±³È¯ÇÏ±â ¹öÆ°
+								# Â±Â³ÃˆÂ¯Ã‡ÃÂ±Ã¢ Â¹Ã¶Ã†Â°
 								{
 									"name"					: "exchange_button_1",
 									"type"					: "button",
@@ -684,7 +684,7 @@ window = {
 							],
 						},
 
-						# 2¹øÂ° ±³È¯ ¿µ¿ª
+						# 2Â¹Ã¸Ã‚Â° Â±Â³ÃˆÂ¯ Â¿ÂµÂ¿Âª
 						{
 							"name"					: "item_exchange_bg_2",
 							"type"					: "image",
@@ -700,7 +700,7 @@ window = {
 
 							"children" :
 							[
-								# º¸»ó ¾ÆÀÌÅÛ ½½·Ô 
+								# ÂºÂ¸Â»Ã³ Â¾Ã†Ã€ÃŒÃ…Ã› Â½Â½Â·Ã” 
 								{
 									"name"				: "exchange_reward_slot_2",
 									"type"				: "slot",
@@ -717,7 +717,7 @@ window = {
 									
 								},
 
-								# Ãà±¸°ø ½½·Ô 
+								# ÃƒÃ Â±Â¸Â°Ã¸ Â½Â½Â·Ã” 
 								{
 									"name"				: "exchange_ticket_icon_2",
 									"type"				: "image",
@@ -729,7 +729,7 @@ window = {
 									
 								},
 
-								# Ãà±¸°ø °¹¼ö text
+								# ÃƒÃ Â±Â¸Â°Ã¸ Â°Â¹Â¼Ã¶ text
 								{
 									"name"					: "exchange_ticket_count_window_2",
 									"type"					: "window",
@@ -762,7 +762,7 @@ window = {
 									],
 								},
 
-								# ±³È¯ÇÏ±â ¹öÆ°
+								# Â±Â³ÃˆÂ¯Ã‡ÃÂ±Ã¢ Â¹Ã¶Ã†Â°
 								{
 									"name"					: "exchange_button_2",
 									"type"					: "button",
@@ -781,13 +781,13 @@ window = {
 					],
 				},
 
-				# ½ÂºÎ¿¹Ãø ¹öÆ°
+				# Â½Ã‚ÂºÃÂ¿Â¹ÃƒÃ¸ Â¹Ã¶Ã†Â°
 				{
 					"name"					: "match_predict_btn",
 					"type"					: "button",
 					"x"						: 184,
 					"y"						: WINDOW_HEIGHT - 35,
-					"text"					: localeInfo.SPORTS_MATCH_UI_MATCH_PREDICT_BUTTON,				# ½ÂºÎ¿¹Ãø
+					"text"					: localeInfo.SPORTS_MATCH_UI_MATCH_PREDICT_BUTTON,				# Â½Ã‚ÂºÃÂ¿Â¹ÃƒÃ¸
 					"default_image"			: PUBLIC_PATH + "large_button_01.sub",
 					"over_image"			: PUBLIC_PATH + "large_button_02.sub",
 					"down_image"			: PUBLIC_PATH + "large_button_03.sub",

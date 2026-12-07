@@ -727,7 +727,7 @@ void CHARACTER::StateMove()
 
 	Move(x, y);
 
-	if (IsPC() && (thecore_pulse() & 15) == 0)
+	if (IsPC() && ((thecore_pulse() + static_cast<DWORD>(GetVID())) & 15) == 0)
 	{
 		UpdateSectree();
 

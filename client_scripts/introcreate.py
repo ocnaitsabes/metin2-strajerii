@@ -685,7 +685,7 @@ class CreateCharacterWindow(ui.Window):
 		return True
 
 	def OverInStatButton(self, stat):
-		if not self.STAT_DESCRIPTION.has_key(stat):
+		if not (stat in self.STAT_DESCRIPTION):
 			return
 
 		self.toolTip.ClearToolTip()

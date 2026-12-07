@@ -78,10 +78,10 @@ class HorseImage(ui.ExpandedImageBox):
 	FILE_PATH = "d:/ymir work/ui/pattern/HorseState/"
 
 	FILE_DICT = {
-		00 : FILE_PATH+"00.dds",
-		01 : FILE_PATH+"00.dds",
-		02 : FILE_PATH+"00.dds",
-		03 : FILE_PATH+"00.dds",
+		0 : FILE_PATH+"00.dds",
+		1 : FILE_PATH+"00.dds",
+		2 : FILE_PATH+"00.dds",
+		3 : FILE_PATH+"00.dds",
 		10 : FILE_PATH+"10.dds",
 		11 : FILE_PATH+"11.dds",
 		12 : FILE_PATH+"12.dds",
@@ -475,10 +475,10 @@ class AffectShower(ui.Window):
 		else:
 			affect = type
 
-		if self.affectImageDict.has_key(affect):
+		if (affect in self.affectImageDict):
 			return
 
-		if not self.AFFECT_DATA_DICT.has_key(affect):
+		if not (affect in self.AFFECT_DATA_DICT):
 			return
 
 		if affect == chr.NEW_AFFECT_NO_DEATH_PENALTY or\
@@ -599,7 +599,7 @@ class AffectShower(ui.Window):
 
 	def __AppendAffect(self, affect):
 
-		if self.affectImageDict.has_key(affect):
+		if (affect in self.affectImageDict):
 			return
 
 		try:
@@ -637,7 +637,7 @@ class AffectShower(ui.Window):
 			self.autoPotionImageHP.Hide()
 		"""
 
-		if not self.affectImageDict.has_key(affect):
+		if not (affect in self.affectImageDict):
 			print("__RemoveAffect %s ( No Affect )" % affect)
 			return
 

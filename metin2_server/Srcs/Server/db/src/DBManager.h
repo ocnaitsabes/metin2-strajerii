@@ -44,6 +44,7 @@ class CDBManager : public singleton<CDBManager>
 	int			Connect(int iSlot, const char * host, int port, const char* dbname, const char* user, const char* pass);
 
 	void			ReturnQuery(const char * c_pszQuery, int iType, DWORD dwIdent, void * pvData, int iSlot = SQL_PLAYER) const;
+	void ReturnQuery(const std::string& query, std::function<void(SQLMsg&)> callback, int slot = SQL_PLAYER) const;
 	void			AsyncQuery(const char * c_pszQuery, int iSlot = SQL_PLAYER) const;
 	std::unique_ptr<SQLMsg>		DirectQuery(const char * c_pszQuery, int iSlot = SQL_PLAYER) const;
 

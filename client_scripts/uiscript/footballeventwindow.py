@@ -59,7 +59,7 @@ window = {
 			"width"		: WINDOW_WIDTH,
 			"height"	: WINDOW_HEIGHT,
 			
-			# ¿ùµåÄÅ ÀÌº¥Æ®
+			# Â¿Ã¹ÂµÃ¥Ã„Ã… Ã€ÃŒÂºÂ¥Ã†Â®
 			"title"		: uiScriptLocale.FOOTBALL_EVENT_TITLE,
 
 			"children" :
@@ -87,7 +87,7 @@ window = {
 							"height"	: MAIN_WINDOW_HEIGHT,
 						},
 
-						## °¡·Î °æ°è ¶óÀÎ
+						## Â°Â¡Â·Ã Â°Ã¦Â°Ã¨ Â¶Ã³Ã€Ã
 						{
 							"name" : "line_window_horizontal_boundary_left_line",
 							"type" : "image",
@@ -218,7 +218,7 @@ window = {
 					"x"				: MAIN_WINDOW_WIDTH - 122,
 					"y"				: 56,
 
-					# »ç¿ëÇÏ±â
+					# Â»Ã§Â¿Ã«Ã‡ÃÂ±Ã¢
 					"text"			: uiScriptLocale.FOOTBALL_USE_BUTTON,
 					"default_image" : PUBLIC_PATH + "large_button_01.sub",
 					"over_image"	: PUBLIC_PATH + "large_button_02.sub",

@@ -2,24 +2,24 @@ import uiScriptLocale
 import localeInfo
 import app
 
-# ¸®¼Ò½º °æ·Î Æú´õ
+# Â¸Â®Â¼Ã’Â½Âº Â°Ã¦Â·Ã Ã†ÃºÂ´Ãµ
 PUBLIC_PATH										= "d:/ymir work/ui/public/"
 PATTERN_PATH									= "d:/ymir work/ui/pattern/"
 ROOT_PATH										= "d:/ymir work/ui/minigame/snowflake_stick/"
 
-# ÀüÃ¼ UI À©µµ¿ì Å©±â
+# Ã€Ã¼ÃƒÂ¼ UI Ã€Â©ÂµÂµÂ¿Ã¬ Ã…Â©Â±Ã¢
 WINDOW_WIDTH									= 296
 WINDOW_HEIGHT									= 290
 
-# ¼³¸í ÆäÀÌÁöÀÇ ¼³¸í ¹è°æ Å©±â
+# Â¼Â³Â¸Ã­ Ã†Ã¤Ã€ÃŒÃÃ¶Ã€Ã‡ Â¼Â³Â¸Ã­ Â¹Ã¨Â°Ã¦ Ã…Â©Â±Ã¢
 PAGE_DESCRIPTION_WINDOW_BACKGROUND_WIDTH		= 274
 PAGE_DESCRIPTION_WINDOW_BACKGROUND_HEIGHT		= 220
 
-# º¸»ó±³È¯ ÆäÀÌÁöÀÇ ¹è°æ Å©±â
+# ÂºÂ¸Â»Ã³Â±Â³ÃˆÂ¯ Ã†Ã¤Ã€ÃŒÃÃ¶Ã€Ã‡ Â¹Ã¨Â°Ã¦ Ã…Â©Â±Ã¢
 PAGE_EXCHANGE_REWARD_WINDOW_BACKGROUND_WIDTH	= 274
 PAGE_EXCHANGE_REWARD_WINDOW_BACKGROUND_HEIGHT	= 246
 
-# ½½·Ô Å©±â
+# Â½Â½Â·Ã” Ã…Â©Â±Ã¢
 SLOT_WIDTH										= 32
 SLOT_HEIGHT										= 32
 
@@ -45,12 +45,12 @@ window = {
 			"width"		: WINDOW_WIDTH,
 			"height"	: WINDOW_HEIGHT,
 			
-			# ·ÎÄ« : ´«²É ¸·´ë ÀÌº¥Æ®
+			# Â·ÃÃ„Â« : Â´Â«Â²Ã‰ Â¸Â·Â´Ã« Ã€ÃŒÂºÂ¥Ã†Â®
 			"title"		: uiScriptLocale.SNOWFLAKE_STICK_EVENT_TITLE,
 
 			"children" :
 			(
-				# (page1) ¼³¸í ÆäÀÌÁö À©µµ¿ì
+				# (page1) Â¼Â³Â¸Ã­ Ã†Ã¤Ã€ÃŒÃÃ¶ Ã€Â©ÂµÂµÂ¿Ã¬
 				{
 					"name"		: "page_desc_window",
 					"type"		: "window",
@@ -76,7 +76,7 @@ window = {
 							"type"			: "button",
 							"x"				: 103,
 							"y"				: 257,
-							# ·ÎÄ« : º¸»ó±³È¯
+							# Â·ÃÃ„Â« : ÂºÂ¸Â»Ã³Â±Â³ÃˆÂ¯
 							"text"			: uiScriptLocale.SNOWFLAKE_STICK_EVENT_EXCHANGE_REWARD_BUTTON_TEXT,
 							"default_image" : PUBLIC_PATH + "large_button_01.sub",
 							"over_image"	: PUBLIC_PATH + "large_button_02.sub",
@@ -85,7 +85,7 @@ window = {
 					),
 				},
 
-				# (page2) º¸»ó ±³È¯ ÆäÀÌÁö À©µµ¿ì
+				# (page2) ÂºÂ¸Â»Ã³ Â±Â³ÃˆÂ¯ Ã†Ã¤Ã€ÃŒÃÃ¶ Ã€Â©ÂµÂµÂ¿Ã¬
 				{
 					"name"		: "page_exchange_reward_window",
 					"type"		: "window",
@@ -97,7 +97,7 @@ window = {
 
 					"children"	:
 					(
-						# ¹è°æ
+						# Â¹Ã¨Â°Ã¦
 						{
 							"name"		: "exchange_reward_window_background",
 							"type"		: "outline_window",
@@ -107,7 +107,7 @@ window = {
 							"height"	: PAGE_EXCHANGE_REWARD_WINDOW_BACKGROUND_HEIGHT,
 						},
 
-						# ÇÏÀ§ Á¦¸ñÁÙ 1
+						# Ã‡ÃÃ€Â§ ÃÂ¦Â¸Ã±ÃÃ™ 1
 						{
 							"name"	: "exchange_sub_title_background_1",
 							"type"	: "image",
@@ -123,13 +123,13 @@ window = {
 									"x"			: 0,
 									"y"			: 0,
 									"all_align"	: "center",
-									# ·ÎÄ« : ´«²É ¸·´ë ±³È¯
+									# Â·ÃÃ„Â« : Â´Â«Â²Ã‰ Â¸Â·Â´Ã« Â±Â³ÃˆÂ¯
 									"text"		: uiScriptLocale.SNOWFLAKE_STICK_EVENT_EXCHANGE_PAGE_SUBTITLE_1,
 								},
 							),
 						},
 
-						# ÇÏÀ§ Á¦¸ñÁÙ 2
+						# Ã‡ÃÃ€Â§ ÃÂ¦Â¸Ã±ÃÃ™ 2
 						{
 							"name"	: "exchange_sub_title_background_2",
 							"type"	: "image",
@@ -145,13 +145,13 @@ window = {
 									"x"			: 0,
 									"y"			: 0,
 									"all_align"	: "center",
-									# ·ÎÄ« : ÀÌº¥Æ® ±â°£ ³» 3È¸ ±³È¯ °¡´É!
+									# Â·ÃÃ„Â« : Ã€ÃŒÂºÂ¥Ã†Â® Â±Ã¢Â°Â£ Â³Â» 3ÃˆÂ¸ Â±Â³ÃˆÂ¯ Â°Â¡Â´Ã‰!
 									"text"		: uiScriptLocale.SNOWFLAKE_STICK_EVENT_EXCHANGE_PAGE_SUBTITLE_2,
 								},
 							),
 						},
 
-						# ´«²É ¸·´ë ±³È¯ À©µµ¿ì
+						# Â´Â«Â²Ã‰ Â¸Â·Â´Ã« Â±Â³ÃˆÂ¯ Ã€Â©ÂµÂµÂ¿Ã¬
 						{
 							"name"		: "exchange_stick_window",
 							"type"		: "window",
@@ -162,7 +162,7 @@ window = {
 
 							"children"	:
 							(
-								# 2Ä­Â¥¸® ºó½½·Ô
+								# 2Ã„Â­Ã‚Â¥Â¸Â® ÂºÃ³Â½Â½Â·Ã”
 								{
 									"name"		: "2slot_background_img",
 									"type"		: "image",
@@ -173,7 +173,7 @@ window = {
 									"image"		: ROOT_PATH + "empty_2slot_img.sub",
 								},
 
-								# ´«µ¢ÀÌ Á¶°¢ ¾ÆÀÌÄÜ ÀÌ¹ÌÁö
+								# Â´Â«ÂµÂ¢Ã€ÃŒ ÃÂ¶Â°Â¢ Â¾Ã†Ã€ÃŒÃ„Ãœ Ã€ÃŒÂ¹ÃŒÃÃ¶
 								{
 									"name"		: "snow_ball_img",
 									"type"		: "image",
@@ -184,7 +184,7 @@ window = {
 									"image"		: ROOT_PATH + "snow_ball_img.sub",
 								},
 
-								# ´«µ¢ÀÌ Á¶°¢ °³¼ö
+								# Â´Â«ÂµÂ¢Ã€ÃŒ ÃÂ¶Â°Â¢ Â°Â³Â¼Ã¶
 								{
 									"name"		: "snow_ball_count_bg_img",
 									"type"		: "image",
@@ -207,7 +207,7 @@ window = {
 									),
 								},
 
-								# ³ª¹«°¡Áö Á¶°¢ ¾ÆÀÌÄÜ ÀÌ¹ÌÁö
+								# Â³ÂªÂ¹Â«Â°Â¡ÃÃ¶ ÃÂ¶Â°Â¢ Â¾Ã†Ã€ÃŒÃ„Ãœ Ã€ÃŒÂ¹ÃŒÃÃ¶
 								{
 									"name"		: "tree_branch_img",
 									"type"		: "image",
@@ -218,7 +218,7 @@ window = {
 									"image"		: ROOT_PATH + "tree_branch_img.sub",
 								},
 
-								# ³ª¹«°¡Áö Á¶°¢ °³¼ö
+								# Â³ÂªÂ¹Â«Â°Â¡ÃÃ¶ ÃÂ¶Â°Â¢ Â°Â³Â¼Ã¶
 								{
 									"name"		: "tree_branch_count_bg_img",
 									"type"		: "image",
@@ -241,7 +241,7 @@ window = {
 									),
 								},
 
-								# ¿À¸¥ÂÊ ¹æÇâ È­»ìÇ¥ ÀÌ¹ÌÁö
+								# Â¿Ã€Â¸Â¥Ã‚ÃŠ Â¹Ã¦Ã‡Ã¢ ÃˆÂ­Â»Ã¬Ã‡Â¥ Ã€ÃŒÂ¹ÃŒÃÃ¶
 								{
 									"name"		: "right_arrow_img",
 									"type"		: "image",
@@ -252,7 +252,7 @@ window = {
 									"image"		: ROOT_PATH + "right_arrow_img.sub",
 								},
 
-								# ´«²É¸·´ë ½½·Ô
+								# Â´Â«Â²Ã‰Â¸Â·Â´Ã« Â½Â½Â·Ã”
 								{
 									"name"		: "snowflake_stick_slot_bg_img",
 									"type"		: "image",
@@ -277,7 +277,7 @@ window = {
 									),
 								},
 
-								# ´«²É¸·´ë ±³È¯°¡´É °³¼ö
+								# Â´Â«Â²Ã‰Â¸Â·Â´Ã« Â±Â³ÃˆÂ¯Â°Â¡Â´Ã‰ Â°Â³Â¼Ã¶
 								{
 									"name"		: "snowflake_stick_exchange_count_bg_img",
 									"type"		: "image",
@@ -300,20 +300,20 @@ window = {
 									),
 								},
 
-								# ´«²É ¸·´ë ±³È¯¹öÆ°
+								# Â´Â«Â²Ã‰ Â¸Â·Â´Ã« Â±Â³ÃˆÂ¯Â¹Ã¶Ã†Â°
 								{
 									"name"			: "snowflake_stick_exchange_button",
 									"type"			: "button",
 									"x"				: 184 - 12,
 									"y"				: 106 - 54,
-									# ·ÎÄ« : ±³È¯ÇÏ±â
+									# Â·ÃÃ„Â« : Â±Â³ÃˆÂ¯Ã‡ÃÂ±Ã¢
 									"text"			: uiScriptLocale.SNOWFLAKE_STICK_EVENT_EXCHANGE_BUTTON_TEXT,
 									"default_image" : PUBLIC_PATH + "large_button_01.sub",
 									"over_image"	: PUBLIC_PATH + "large_button_02.sub",
 									"down_image"	: PUBLIC_PATH + "large_button_03.sub",
 								},
 
-								# ¹°À½Ç¥
+								# Â¹Â°Ã€Â½Ã‡Â¥
 								{
 									"name"			: "help_button",
 									"type"			: "button",
@@ -327,7 +327,7 @@ window = {
 							),
 						},
 
-						# Æê ±³È¯ À©µµ¿ì
+						# Ã†Ãª Â±Â³ÃˆÂ¯ Ã€Â©ÂµÂµÂ¿Ã¬
 						{
 							"name"		: "exchange_pet_bg_img",
 							"type"		: "image",
@@ -339,7 +339,7 @@ window = {
 
 							"children"	:
 							(
-								# Æê ¾ÆÀÌÅÛ ½½·Ô
+								# Ã†Ãª Â¾Ã†Ã€ÃŒÃ…Ã› Â½Â½Â·Ã”
 								{
 									"name"		: "reward_pet_slot",
 									"type"		: "slot",
@@ -351,7 +351,7 @@ window = {
 									"slot" : ( { "index":0, "x":0, "y":0, "width":SLOT_WIDTH, "height":SLOT_HEIGHT, }, ),
 								},
 
-								# Æê ±³È¯½Ã ÇÊ¿äÇÑ ´«²É¸·´ë ¾ÆÀÌÅÛ ½½·Ô
+								# Ã†Ãª Â±Â³ÃˆÂ¯Â½Ãƒ Ã‡ÃŠÂ¿Ã¤Ã‡Ã‘ Â´Â«Â²Ã‰Â¸Â·Â´Ã« Â¾Ã†Ã€ÃŒÃ…Ã› Â½Â½Â·Ã”
 								{
 									"name"		: "reward_pet_stick_slot",
 									"type"		: "slot",
@@ -363,7 +363,7 @@ window = {
 									"slot" : ( { "index":0, "x":0, "y":0, "width":SLOT_WIDTH, "height":SLOT_HEIGHT, }, ),
 								},
 
-								# Æê ±³È¯ À©µµ¿ì ¿À¸¥ÂÊ È­»ìÇ¥
+								# Ã†Ãª Â±Â³ÃˆÂ¯ Ã€Â©ÂµÂµÂ¿Ã¬ Â¿Ã€Â¸Â¥Ã‚ÃŠ ÃˆÂ­Â»Ã¬Ã‡Â¥
 								{
 									"name"		: "reward_pet_right_arrow",
 									"type"		: "window",
@@ -373,7 +373,7 @@ window = {
 									"height"	: 30,
 								},
 
-								# Æê ±³È¯ °¡´É È½¼ö
+								# Ã†Ãª Â±Â³ÃˆÂ¯ Â°Â¡Â´Ã‰ ÃˆÂ½Â¼Ã¶
 								{
 									"name"		: "reward_pet_exchange_count_window",
 									"type"		: "window",
@@ -395,13 +395,13 @@ window = {
 									),
 								},
 
-								# Æê ±³È¯¹öÆ°
+								# Ã†Ãª Â±Â³ÃˆÂ¯Â¹Ã¶Ã†Â°
 								{
 									"name"			: "reward_pet_exchange_button",
 									"type"			: "button",
 									"x"				: 168,
 									"y"				: 27,
-									# ·ÎÄ« : ±³È¯ÇÏ±â
+									# Â·ÃÃ„Â« : Â±Â³ÃˆÂ¯Ã‡ÃÂ±Ã¢
 									"text"			: uiScriptLocale.SNOWFLAKE_STICK_EVENT_EXCHANGE_BUTTON_TEXT,
 									"default_image" : PUBLIC_PATH + "large_button_01.sub",
 									"over_image"	: PUBLIC_PATH + "large_button_02.sub",
@@ -410,7 +410,7 @@ window = {
 							),
 						},
 
-						# ¸¶¿îÆ® ±³È¯ À©µµ¿ì
+						# Â¸Â¶Â¿Ã®Ã†Â® Â±Â³ÃˆÂ¯ Ã€Â©ÂµÂµÂ¿Ã¬
 						{
 							"name"		: "exchange_mount_bg_img",
 							"type"		: "image",
@@ -422,7 +422,7 @@ window = {
 
 							"children"	:
 							(
-								# ¸¶¿îÆ® ¾ÆÀÌÅÛ ½½·Ô
+								# Â¸Â¶Â¿Ã®Ã†Â® Â¾Ã†Ã€ÃŒÃ…Ã› Â½Â½Â·Ã”
 								{
 									"name"		: "reward_mount_slot",
 									"type"		: "slot",
@@ -434,7 +434,7 @@ window = {
 									"slot" : ( { "index":0, "x":0, "y":0, "width":SLOT_WIDTH, "height":SLOT_HEIGHT, }, ),
 								},
 
-								# ¸¶¿îÆ® ±³È¯½Ã ÇÊ¿äÇÑ ´«²É¸·´ë ¾ÆÀÌÅÛ ½½·Ô
+								# Â¸Â¶Â¿Ã®Ã†Â® Â±Â³ÃˆÂ¯Â½Ãƒ Ã‡ÃŠÂ¿Ã¤Ã‡Ã‘ Â´Â«Â²Ã‰Â¸Â·Â´Ã« Â¾Ã†Ã€ÃŒÃ…Ã› Â½Â½Â·Ã”
 								{
 									"name"		: "reward_mount_stick_slot",
 									"type"		: "slot",
@@ -446,7 +446,7 @@ window = {
 									"slot" : ( { "index":0, "x":0, "y":0, "width":SLOT_WIDTH, "height":SLOT_HEIGHT, }, ),
 								},
 
-								# ¸¶¿îÆ® ±³È¯ À©µµ¿ì ¿À¸¥ÂÊ È­»ìÇ¥
+								# Â¸Â¶Â¿Ã®Ã†Â® Â±Â³ÃˆÂ¯ Ã€Â©ÂµÂµÂ¿Ã¬ Â¿Ã€Â¸Â¥Ã‚ÃŠ ÃˆÂ­Â»Ã¬Ã‡Â¥
 								{
 									"name"		: "reward_mount_right_arrow",
 									"type"		: "window",
@@ -456,7 +456,7 @@ window = {
 									"height"	: 30,
 								},
 
-								# ¸¶¿îÆ® ±³È¯ °¡´É È½¼ö
+								# Â¸Â¶Â¿Ã®Ã†Â® Â±Â³ÃˆÂ¯ Â°Â¡Â´Ã‰ ÃˆÂ½Â¼Ã¶
 								{
 									"name"		: "reward_mount_exchange_count_window",
 									"type"		: "window",
@@ -478,13 +478,13 @@ window = {
 									),
 								},
 
-								# ¸¶¿îÆ® ±³È¯¹öÆ°
+								# Â¸Â¶Â¿Ã®Ã†Â® Â±Â³ÃˆÂ¯Â¹Ã¶Ã†Â°
 								{
 									"name"			: "reward_mount_exchange_button",
 									"type"			: "button",
 									"x"				: 168,
 									"y"				: 27,
-									# ·ÎÄ« : ±³È¯ÇÏ±â
+									# Â·ÃÃ„Â« : Â±Â³ÃˆÂ¯Ã‡ÃÂ±Ã¢
 									"text"			: uiScriptLocale.SNOWFLAKE_STICK_EVENT_EXCHANGE_BUTTON_TEXT,
 									"default_image" : PUBLIC_PATH + "large_button_01.sub",
 									"over_image"	: PUBLIC_PATH + "large_button_02.sub",

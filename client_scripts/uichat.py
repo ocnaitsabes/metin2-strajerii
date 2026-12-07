@@ -101,7 +101,7 @@ class ChatModeButton(ui.Window):
 		grp.SetColor(self.OUTLINE_COLOR)
 		grp.RenderRoundBox(x, y, self.width, self.height)
 
-		if self.state >= self.BUTTON_STATE_OVER:
+		if self.state is not None and self.state >= self.BUTTON_STATE_OVER:
 			grp.RenderRoundBox(x+1, y, self.width-2, self.height)
 			grp.RenderRoundBox(x, y+1, self.width, self.height-2)
 

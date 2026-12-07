@@ -152,7 +152,7 @@ window = {
 					],
 				},
 				
-				## ÄÃ·³ ÀÌ¸§
+				## Ã„ÃƒÂ·Â³ Ã€ÃŒÂ¸Â§
 				{
 					"name" : "ranking_menu_img",
 					"type" : "expanded_image",
@@ -220,7 +220,7 @@ window = {
 					"height"	: 265,
 				},
 				
-				# ÆäÀÌÁö ¹öÆ°
+				# Ã†Ã¤Ã€ÃŒÃÃ¶ Â¹Ã¶Ã†Â°
 				{
 					"name" : "first_prev_button", "type" : "button",
 					"x" : 71 - 10, "y" : 302,
@@ -313,7 +313,7 @@ window = {
 					"image" : ROOT_PATH + "ranking_dotdotdot.sub",
 				},
 				
-				### ³ªÀÇ·©Å·
+				### Â³ÂªÃ€Ã‡Â·Â©Ã…Â·
 				{
 					"name" : "my_ranking_item",
 					"type" : "expanded_image",

@@ -1409,10 +1409,6 @@ class RadioButtonGroup(NoWindow):
 		self.buttonGroup = []
 		self.selectedBtnIdx = -1
 
-	def __del__(self):
-		for button, ue, de in self.buttonGroup:
-			button.__del__()
-
 	def Show(self):
 		for (button, selectEvent, unselectEvent) in self.buttonGroup:
 			button.Show()
@@ -1444,9 +1440,15 @@ class RadioButtonGroup(NoWindow):
 
 	def AddButton(self, button, selectEvent, unselectEvent):
 		i = len(self.buttonGroup)
-		button.SetEvent(lambda : self.OnClick(i))
+		button.SetEvent(__mem_func__(self.OnClick), i)
 		self.buttonGroup.append([button, selectEvent, unselectEvent])
 		button.SetUp()
+
+	def Destroy(self):
+		for button, selectEvent, unselectEvent in self.buttonGroup:
+			button.SetEvent(None)
+		self.buttonGroup = []
+		self.selectedBtnIdx = -1
 
 	def Create(rawButtonGroup):
 		radioGroup = RadioButtonGroup()
@@ -2630,7 +2632,8 @@ class ScrollBar(Window):
 		(xLocal, yLocal) = self.middleBar.GetLocalPosition()
 		self.curPos = float(yLocal - self.SCROLLBAR_BUTTON_HEIGHT - self.MIDDLE_BAR_UPPER_PLACE) / float(self.pageSize)
 
-		self.eventScroll()
+		if self.eventScroll:
+			self.eventScroll()
 
 	def OnMouseLeftButtonDown(self):
 		(xMouseLocalPosition, yMouseLocalPosition) = self.GetMouseLocalPosition()

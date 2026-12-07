@@ -243,9 +243,8 @@ class CClientManager : public CNetBase, public singleton<CClientManager>
 
 	void		QUERY_PLAYER_SAVE(CPeer * peer, DWORD dwHandle, TPlayerTable*);
 
-	void		__QUERY_PLAYER_CREATE(CPeer * peer, DWORD dwHandle, TPlayerCreatePacket *) const;
+	void		__QUERY_PLAYER_CREATE(CPeer * peer, DWORD dwHandle, TPlayerCreatePacket *);
 	void		__QUERY_PLAYER_DELETE(CPeer * peer, DWORD dwHandle, TPlayerDeletePacket *);
-	void		__RESULT_PLAYER_DELETE(CPeer * peer, SQLMsg* msg);
 
 	void		QUERY_PLAYER_COUNT(CPeer * pkPeer, TPlayerCountPacket *) const;
 
@@ -378,6 +377,7 @@ class CClientManager : public CNetBase, public singleton<CClientManager>
 	bool					m_bShutdowned;
 
 	TPlayerTableCacheMap			m_map_playerCache;
+	std::set<DWORD> m_deletingPlayers;
 
 	TItemCacheMap				m_map_itemCache;
 	TItemCacheSetPtrMap			m_map_pkItemCacheSetPtr;

@@ -3,7 +3,7 @@ import app
 
 RUMI_ROOT = "d:/ymir work/ui/minigame/rumi/"
 
-FIXED_VALUE_X = 2	#ȭ��ǥ �� �������� ���� ������
+FIXED_VALUE_X = 2	#È­»ìÇ¥ °¡ »ý±èÀ¸·Î »ý±ä º¸Á¤°©
 FIXED_VALUE_Y = 15
 
 window = {

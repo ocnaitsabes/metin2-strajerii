@@ -22,7 +22,7 @@ window = {
 			"width" : 376,
 			"height" : 370,
 
-			"title" : "¸Å¸Å µî·Ï",
+			"title" : "Â¸Ã…Â¸Ã… ÂµÃ®Â·Ã",
 
 			"children" :
 			(

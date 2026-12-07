@@ -74,8 +74,8 @@ window = {
 							"height" : 200,
 					
 							"slot" : (
-								{"index":0, "x":46, "y":28, "width":31, "height":31},  # ¸ÞÀÎ
-								{"index":1, "x":138, "y":28, "width":31, "height":31},  # ¼­ºê
+								{"index":0, "x":46, "y":28, "width":31, "height":31},  # Â¸ÃžÃ€ÃŽ
+								{"index":1, "x":138, "y":28, "width":31, "height":31},  # Â¼Â­ÂºÃª
 							),
 						},
 					),

@@ -39,7 +39,7 @@ def LoadMouseButtonSettings():
 	MOUSE_SETTINGS[1] = int(tokens[1])
 
 def unsigned32(n):
-	return n & 0xFFFFFFFFL
+	return n & 0xFFFFFFFF
 
 #-------------------Giftbox Begin------------------------------
 
@@ -710,11 +710,11 @@ class TaskBar(ui.ScriptWindow):
 		curPoint = max(curPoint, 0)
 		maxPoint = max(maxPoint, 0)
 
-		quarterPoint = maxPoint / 4
+		quarterPoint = maxPoint // 4
 		FullCount = 0
 
 		if 0 != quarterPoint:
-			FullCount = min(4, curPoint / quarterPoint)
+			FullCount = min(4, curPoint // quarterPoint)
 
 		for i in xrange(4):
 			self.expGauge[i].Hide()

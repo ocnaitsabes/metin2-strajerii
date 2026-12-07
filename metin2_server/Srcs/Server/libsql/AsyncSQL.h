@@ -12,8 +12,12 @@
 #include <mysql/errmsg.h>
 #include <mysql/mysqld_error.h>
 #include <memory>
-
-#include "Semaphore.h"
+#include <atomic>
+#include <chrono>
+#include <condition_variable>
+#include <functional>
+#include <mutex>
+#include <thread>
 
 #define QUERY_MAX_LEN 8192
 
@@ -56,11 +60,12 @@ typedef struct _SQLMsg
 		vec_pkResult.clear();
 	}
 
-	void Store()
+	void Store(bool keepResults)
 	{
+		int nextResult;
 		do
 		{
-			auto pRes = new SQLResult;
+			auto pRes = std::make_unique<SQLResult>();
 
 			pRes->pSQLResult = mysql_store_result(m_pkSQL);
 			pRes->uiInsertID = mysql_insert_id(m_pkSQL);
@@ -75,8 +80,18 @@ typedef struct _SQLMsg
 				pRes->uiNumRows = 0;
 			}
 
-			vec_pkResult.push_back(pRes);
-		} while (!mysql_next_result(m_pkSQL));
+			if (!pRes->pSQLResult && mysql_field_count(m_pkSQL) != 0 && mysql_errno(m_pkSQL))
+				uiSQLErrno = mysql_errno(m_pkSQL);
+			if (keepResults)
+				vec_pkResult.push_back(pRes.release());
+
+			if (uiSQLErrno)
+				return;
+			nextResult = mysql_next_result(m_pkSQL);
+		} while (nextResult == 0);
+
+		if (nextResult > 0)
+			uiSQLErrno = mysql_errno(m_pkSQL);
 	}
 
 	SQLResult * Get() const
@@ -103,6 +118,7 @@ typedef struct _SQLMsg
 	std::vector<SQLResult *>	vec_pkResult;
 	unsigned int		uiResultPos;
 
+	std::function<void(_SQLMsg&)> resultCallback;
 	void *			pvUserData;
 	bool			bReturn;
 
@@ -121,12 +137,12 @@ class CAsyncSQL
 			bool bNoThread = false, int iPort = 0);
 		bool		Setup(CAsyncSQL * sql, bool bNoThread = false);
 
-		bool		Connect();
 		bool		IsConnected() const { return m_bConnected; }
 		bool		QueryLocaleSet();
 
 		void		AsyncQuery(const char * c_pszQuery);
 		void		ReturnQuery(const char * c_pszQuery, void * pvUserData);
+		void		ReturnQuery(const std::string& query, std::function<void(SQLMsg&)> callback);
 		std::unique_ptr<SQLMsg>	DirectQuery(const char * c_pszQuery);
 
 		DWORD		CountQuery() const;
@@ -135,8 +151,6 @@ class CAsyncSQL
 		void		PushResult(SQLMsg * p);
 		bool		PopResult(SQLMsg ** pp);
 
-		void		ChildLoop();
-
 		MYSQL *		GetSQLHandle();
 
 		int			CountQueryFinished() const;
@@ -144,64 +158,43 @@ class CAsyncSQL
 
 		size_t		EscapeString(char* dst, size_t dstSize, const char *src, size_t srcSize);
 
+		int GetCopiedQueryCount() const;
+		void ResetCopiedQueryCount();
+
 	protected:
-		void		Destroy();
+		bool ApplyLocale();
+		std::string m_stLocale;
+		std::mutex m_mtxSession;
 
-		void		PushQuery(SQLMsg * p);
+	private:
+		bool Connect();
+		void Disconnect();
+		void ExecuteQuery(SQLMsg& message, bool keepResults);
+		void PushQuery(SQLMsg* message);
+		void ChildLoop();
 
-		bool		PeekQuery(SQLMsg ** pp) const;
-		bool		PopQuery(int iID);
-
-		bool		PeekQueryFromCopyQueue(SQLMsg ** pp ) const;
-		INT			CopyQuery();
-		bool		PopQueryFromCopyQueue();
-
-		bool		ResendQuery(SQLMsg * p);
-
-	public:
-		int			GetCopiedQueryCount() const;
-		void		ResetCopiedQueryCount();
-		void		AddCopiedQueryCount( int iCopiedQuery );
-
-		//private:
-	protected:
 		MYSQL m_hDB;
 
 		std::string	m_stHost;
 		std::string	m_stUser;
 		std::string	m_stPassword;
 		std::string	m_stDB;
-		std::string	m_stLocale;
 
-		int	m_iMsgCount;
-		int	m_aiPipe[2];
-		int m_iPort;
+		int m_iPort = 0;
+		std::atomic<int> m_iMsgCount{0};
+		std::atomic<int> m_iQueryFinished{0};
+		std::atomic<int> m_iCopiedQuery{0};
+		std::atomic<bool> m_bConnected{false};
+		bool m_handleInitialized = false;
+		std::chrono::steady_clock::time_point m_nextConnectAttempt = std::chrono::steady_clock::time_point::min();
 
-		std::queue<SQLMsg *> m_queue_query;
-		std::queue<SQLMsg *> m_queue_query_copy;
-		//std::map<int, SQLMsg *>	m_map_kSQLMsgUnfinished;
-
-		std::queue<SQLMsg *> m_queue_result;
-
-		volatile bool m_bEnd;
-
-#ifndef __WIN32__
-		pthread_t m_hThread;
-		std::unique_ptr<pthread_mutex_t> m_mtxQuery;
-		std::unique_ptr<pthread_mutex_t> m_mtxResult;
-#else
-		HANDLE m_hThread;
-		std::unique_ptr<CRITICAL_SECTION> m_mtxQuery;
-		std::unique_ptr<CRITICAL_SECTION> m_mtxResult;
-#endif
-
-		CSemaphore m_sem;
-
-		int	m_iQueryFinished;
-
-		unsigned long m_ulThreadID;
-		bool m_bConnected;
-		int	m_iCopiedQuery;
+		std::queue<SQLMsg*> m_queue_query;
+		std::queue<SQLMsg*> m_queue_result;
+		mutable std::mutex m_mtxQuery;
+		mutable std::mutex m_mtxResult;
+		std::condition_variable m_cvQuery;
+		bool m_bEnd = false;
+		std::thread m_thread;
 };
 
 class CAsyncSQL2 : public CAsyncSQL

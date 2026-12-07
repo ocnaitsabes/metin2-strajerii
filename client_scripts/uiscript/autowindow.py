@@ -2,11 +2,11 @@ import uiScriptLocale
 import app
 
 if app.ENABLE_IMPROVED_AUTOMATIC_HUNTING_SYSTEM:
-	# ฟภลไ UI
+	# ยฟร€ร…รค UI
 	AUTO_UI_BOARD_WIDTH					= 254
 	AUTO_UI_BOARD_HIGHT					= 490
 	
-	# พืฦผบ๊ ฝบลณ ผยฦร
+	# ยพร—รยผยบรช ยฝยบร…ยณ ยผรรร
 	ACTIVE_SKILL_SETTING_BAR_X			= 14
 	ACTIVE_SKILL_SETTING_BAR_Y			= 34
 	ACTIVE_SKILL_SETTING_BAR_WIDTH		= 223
@@ -23,7 +23,7 @@ if app.ENABLE_IMPROVED_AUTOMATIC_HUNTING_SYSTEM:
 	ACTIVE_SKILL_SETTING_SLOT_WIDTH		= 221
 	ACTIVE_SKILL_SETTING_SLOT_HEIGHT	= 241
 	
-	# พืฦผบ๊ ฝฝทิ ภฮตฆฝบ
+	# ยพร—รยผยบรช ยฝยฝยทร” ร€รยตยฆยฝยบ
 	SLOT_INDEX_INTERVAL_X				= 38
 	SLOT_INDEX_INTERVAL_Y				= 54
 	SLOT_INTERVAL_Y						= 29
@@ -31,7 +31,7 @@ if app.ENABLE_IMPROVED_AUTOMATIC_HUNTING_SYSTEM:
 	SLOT_INDEX_WIDTH					= 32
 	SLOT_INDEX_HEIGHT					= 32
 	
-	# ฤ๐ลธภำ
+	# รรฐร…ยธร€ร“
 	SLOT_COOL_TIME_BASE_X				= 15
 	SLOT_COOL_TIME_INTERVAL_X			= 38
 	
@@ -39,7 +39,7 @@ if app.ENABLE_IMPROVED_AUTOMATIC_HUNTING_SYSTEM:
 	SLOT_COOL_TIME_INTERVAL_Y			= 54
 	SLOT_COOL_TIME_LINE_INTERVAL_Y		= 83
 	
-	# ฟกต๐ฦฎ ถ๓ภฮ
+	# ยฟยกยตรฐรยฎ ยถรณร€ร
 	SLOT_EDIT_LINE_X					= 3
 	SLOT_EDIT_LINE_Y					= 3
 	SLOT_EDIT_LINE_INPUT_LIMIT			= 4
@@ -47,21 +47,21 @@ if app.ENABLE_IMPROVED_AUTOMATIC_HUNTING_SYSTEM:
 	SLOT_EDIT_LINE_WIDTH				= 90
 	SLOT_EDIT_LINE_HEIGHT				= 20
 	
-	# นฐพเ ผยฦร นู
+	# ยนยฐยพร  ยผรรร ยนร
 	POTION_SETTING_BAR_X				= 14
 	POTION_SETTING_BAR_Y				= 171
 	POTION_SETTING_BAR_WIDTH			= 223
 	
-	# นฐพเ ผยฦร ลุฝบฦฎ
+	# ยนยฐยพร  ยผรรร ร…รยฝยบรยฎ
 	POTION_SETTING_TEXT_X				= 9
 	POTION_SETTING_TEXT_Y				= 2
 	
-	# ผณมค นู
+	# ยผยณรยค ยนร
 	SETTING_BAR_X						= 14
 	SETTING_BAR_Y						= 308
 	SETTING_BAR_WIDTH					= 223
 	
-	# ผณมค ลุฝบฦฎ
+	# ยผยณรยค ร…รยฝยบรยฎ
 	SETTING_AUTO_SETTING_TEXT_X			= 9
 	SETTING_AUTO_SETTING_TEXT_Y			= 2
 	
@@ -73,24 +73,24 @@ if app.ENABLE_IMPROVED_AUTOMATIC_HUNTING_SYSTEM:
 	SETTING_AUTO_SKILL_BAR_Y			= 101
 	SETTING_AUTO_RESTART_BAR_Y			= 128
 	
-	# น๖ฦฐ (ภฺตฟ ฐ๘ฐÝ, ภฺตฟ ฝบลณ, ภฺตฟ นฐพเ, ป็ณษ นüภง, ภฺตฟ บฮศฐ)
+	# ยนรถรยฐ (ร€รยตยฟ ยฐรธยฐร, ร€รยตยฟ ยฝยบร…ยณ, ร€รยตยฟ ยนยฐยพร , ยปรงยณร ยนรผร€ยง, ร€รยตยฟ ยบรรยฐ)
 	AUTO_BUTTON_X						= 194
 	AUTO_BUTTON_BASE_Y					= 327
 	AUTO_BUTTON_ADD_Y					= 27
 	
-	# ภ๚ภๅ น๖ฦฐ
+	# ร€รบร€รฅ ยนรถรยฐ
 	AUTO_SAVE_BUTTON_X					= 10
 	AUTO_SAVE_BUTTON_Y					= 459
 	
-	# ฝรภÛ น๖ฦฐ
+	# ยฝรร€ร ยนรถรยฐ
 	AUTO_START_BUTTON_X					= 88
 	AUTO_START_BUTTON_Y					= 459
 	
-	# มพทแ น๖ฦฐ
+	# รยพยทรก ยนรถรยฐ
 	AUTO_END_BUTTON_X					= 166
 	AUTO_END_BUTTON_Y					= 459
 	
-	# ล๘ฦม น๖ฦฐ
+	# ร…รธรร ยนรถรยฐ
 	AUTO_TOOLTIP_BUTTON_X				= 155
 	AUTO_TOOLTIP_BUTTON_Y				= 8
 	
@@ -121,7 +121,7 @@ if app.ENABLE_IMPROVED_AUTOMATIC_HUNTING_SYSTEM:
 				
 				"children" :
 				(
-					## พืฦผบ๊ ฝบลณผยฦร.Bar
+					## ยพร—รยผยบรช ยฝยบร…ยณยผรรร.Bar
 					{
 						"name" : "HorizontalBar1",
 						"type" : "horizontalbar",
@@ -133,7 +133,7 @@ if app.ENABLE_IMPROVED_AUTOMATIC_HUNTING_SYSTEM:
 						
 						"children":
 						(
-							## พืฦผบ๊ ฝบลณผยฦร Text
+							## ยพร—รยผยบรช ยฝยบร…ยณยผรรร Text
 							{
 								"name" : "BaseInfo", "type" : "text", "x" : ACTIVE_SKILL_SETTING_TEXT_X, "y" : ACTIVE_SKILL_SETTING_TEXT_Y, "text" : uiScriptLocale.AUTO_SKILL_SETTING,
 							},
@@ -153,7 +153,7 @@ if app.ENABLE_IMPROVED_AUTOMATIC_HUNTING_SYSTEM:
 						),
 					},
 					
-					## พืฦผบ๊ ฝบลณ ผยฦร Slot
+					## ยพร—รยผยบรช ยฝยบร…ยณ ยผรรร Slot
 					{
 						"name" : "Auto_Active_Skill_Slot_Table",
 						"type" : "slot",
@@ -197,7 +197,7 @@ if app.ENABLE_IMPROVED_AUTOMATIC_HUNTING_SYSTEM:
 					
 					},
 					
-					# editline ร฿ฐก.
+					# editline รรยฐยก.
 					# Line1
 					{
 						"name"	: "cool_time_Image0", "type" : "image", "x" : SLOT_COOL_TIME_BASE_X, "y" : SLOT_COOL_TIME_BASE_Y,
@@ -470,7 +470,7 @@ if app.ENABLE_IMPROVED_AUTOMATIC_HUNTING_SYSTEM:
 						),
 					},
 					
-					## นฐพเ ผยฦร.Bar
+					## ยนยฐยพร  ยผรรร.Bar
 					{
 						"name" : "HorizontalBar1",
 						"type" : "horizontalbar",
@@ -482,7 +482,7 @@ if app.ENABLE_IMPROVED_AUTOMATIC_HUNTING_SYSTEM:
 						
 						"children":
 						(
-							## นฐพเ ผยฦร Text
+							## ยนยฐยพร  ยผรรร Text
 							{
 								"name" : "BaseInfo", "type" : "text", "x" : POTION_SETTING_TEXT_X, "y" : POTION_SETTING_TEXT_Y, "text" : uiScriptLocale.AUTO_POTION_SETTING,
 							},
@@ -502,7 +502,7 @@ if app.ENABLE_IMPROVED_AUTOMATIC_HUNTING_SYSTEM:
 						),
 					},
 					
-					## ผณมค Bar
+					## ยผยณรยค Bar
 					{
 						"name" : "HorizontalBar1",
 						"type" : "horizontalbar",
@@ -514,10 +514,10 @@ if app.ENABLE_IMPROVED_AUTOMATIC_HUNTING_SYSTEM:
 					
 						"children":
 						(
-							## ผยฦร Text
+							## ยผรรร Text
 							{ "name" : "BaseInfo", "type" : "text", "x" : SETTING_AUTO_SETTING_TEXT_X,	"y" : SETTING_AUTO_SETTING_TEXT_Y,	"text" : uiScriptLocale.AUTO_SETTING, },
 							
-							# ภฺตฟ ฐ๘ฐÝ
+							# ร€รยตยฟ ยฐรธยฐร
 							{
 								"name"	: "attack_text_bar", "type" : "image", "x" : SETTING_AUTO_BAR_X, "y" : SETTING_AUTO_ATTACK_BAR_Y,
 								"image" : "d:/ymir work/ui/game/windows/auto_system_text_bar_01.sub",
@@ -526,7 +526,7 @@ if app.ENABLE_IMPROVED_AUTOMATIC_HUNTING_SYSTEM:
 									{ "name" : "BaseInfo", "type" : "text", "x" : 2, "y" : 0, "all_align" : "center", "text" : uiScriptLocale.AUTO_AUTO_ATTACK, },
 								),
 							},
-							# ป็ณษ นüภง
+							# ยปรงยณร ยนรผร€ยง
 							{
 								"name"	: "range_text_bar", "type" : "image", "x" : SETTING_AUTO_BAR_X, "y" : SETTING_AUTO_RANGE_BAR_Y,
 								"image" : "d:/ymir work/ui/game/windows/auto_system_text_bar_01.sub",
@@ -535,7 +535,7 @@ if app.ENABLE_IMPROVED_AUTOMATIC_HUNTING_SYSTEM:
 									{ "name" : "BaseInfo", "type" : "text", "x" : 2, "y" : 0, "all_align" : "center", "text" : uiScriptLocale.AUTO_AUTO_RANGE, },
 								),
 							},
-							# ภฺตฟ นฐพเ
+							# ร€รยตยฟ ยนยฐยพร 
 							{
 								"name"	: "potion_text_bar", "type" : "image", "x" : SETTING_AUTO_BAR_X, "y" : SETTING_AUTO_POTION_BAR_Y,
 								"image" : "d:/ymir work/ui/game/windows/auto_system_text_bar_02.sub",
@@ -544,7 +544,7 @@ if app.ENABLE_IMPROVED_AUTOMATIC_HUNTING_SYSTEM:
 									{ "name" : "BaseInfo", "type" : "text", "x" : 2, "y" : 0, "all_align" : "center", "text" : uiScriptLocale.AUTO_AUTO_POTION, },
 								), 
 							},
-							# ภฺตฟ ฝบลณ
+							# ร€รยตยฟ ยฝยบร…ยณ
 							{
 								"name"	: "skill_text_bar", "type" : "image", "x" : SETTING_AUTO_BAR_X, "y" : SETTING_AUTO_SKILL_BAR_Y,
 								"image" : "d:/ymir work/ui/game/windows/auto_system_text_bar_02.sub",
@@ -553,7 +553,7 @@ if app.ENABLE_IMPROVED_AUTOMATIC_HUNTING_SYSTEM:
 									{ "name" : "BaseInfo", "type" : "text", "x" : 2, "y" : 0, "all_align" : "center", "text" : uiScriptLocale.AUTO_AUTO_SKILL, },
 								),
 							},
-							# ภฺตฟ บฮศฐ
+							# ร€รยตยฟ ยบรรยฐ
 							{
 								"name"	: "restart_text_bar", "type" : "image", "x" : SETTING_AUTO_BAR_X, "y" : SETTING_AUTO_RESTART_BAR_Y,
 								"image" : "d:/ymir work/ui/game/windows/auto_system_text_bar_02.sub",
@@ -747,7 +747,7 @@ else:
 			
 				"children" :
 				(
-					## พืฦผบ๊ ฝบลณผยฦร.Bar
+					## ยพร—รยผยบรช ยฝยบร…ยณยผรรร.Bar
 					{
 						"name" : "HorizontalBar1",
 						"type" : "horizontalbar",
@@ -757,7 +757,7 @@ else:
 
 						"children":
 						(
-							## พืฦผบ๊ ฝบลณผยฦร Text
+							## ยพร—รยผยบรช ยฝยบร…ยณยผรรร Text
 							{
 								"name" : "BaseInfo", "type" : "text", "x" : 8, "y" : 2, "text" : uiScriptLocale.AUTO_SKILL_SETTING,
 							},
@@ -777,7 +777,7 @@ else:
 							},
 						),
 					},
-					## พืฦผบ๊ ฝบลณ ผยฦร Slot
+					## ยพร—รยผยบรช ยฝยบร…ยณ ยผรรร Slot
 					{
 						"name" : "Auto_Active_Skill_Slot_Table",
 						"type" : "slot",
@@ -811,7 +811,7 @@ else:
 									),
 
 					},
-					# editline ร฿ฐก.
+					# editline รรยฐยก.
 					# Line1
 					{
 						"name" : "cool_time_Image0", "type" : "image", "x" : 22, "y" : 108,
@@ -995,7 +995,7 @@ else:
 					},
 
 					
-					## นฐพเ ผยฦร.Bar
+					## ยนยฐยพร  ยผรรร.Bar
 					{
 						"name" : "HorizontalBar1",
 						"type" : "horizontalbar",
@@ -1005,7 +1005,7 @@ else:
 
 						"children":
 						(
-							## พืฦผบ๊ ฝบลณผยฦร Text
+							## ยพร—รยผยบรช ยฝยบร…ยณยผรรร Text
 							{
 								"name" : "BaseInfo", "type" : "text", "x" : 8, "y" : 2, "text" : uiScriptLocale.AUTO_POSITION_SETTING,
 							},				
@@ -1026,7 +1026,7 @@ else:
 						),
 					},
 			
-					## ผณมค Bar
+					## ยผยณรยค Bar
 					{
 						"name" : "HorizontalBar1",
 						"type" : "horizontalbar",
@@ -1036,7 +1036,7 @@ else:
 					
 						"children":
 						(
-							## ผยฦร Text
+							## ยผรรร Text
 							{ "name" : "BaseInfo", "type" : "text", "x" : 8, "y" : 2, "text" : uiScriptLocale.AUTO_SETTING, },
 							{ "name" : "BaseInfo", "type" : "text", "x" : 1, "y" : 25, "text" : uiScriptLocale.AUTO_AUTO_ATTACK, },
 							{ "name" : "BaseInfo", "type" : "text", "x" : 1, "y" : 45, "text" : uiScriptLocale.AUTO_AUTO_SKILL, },

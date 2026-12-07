@@ -51,7 +51,7 @@ window = {
 						{ "name":"TitleName", "type":"text", "x":BOARD_WIDTH/2, "y":3, "text":uiScriptLocale.GUILD_DRAGONLAIR_RANKING, "text_horizontal_align":"center" },
 					),
 				},
-				## ╪╬ем ╧И╠в╤С©Н╣Е ╫цюш
+				## б╪б╬ц┘ц█ б╧ц╘б╠ц≈б╤цЁб©ц╝б╣ц╔ б╫ц┐ц─ц⌡
 				## LeftTop
 				{
 					"name" : "LeftTop",
@@ -129,7 +129,7 @@ window = {
 					"image" : BACK_IMG_PATH+"boardback_centerImg.tga",
 					"rect" : (0.0, 0.0, 16, 13),
 				},
-				## ╪╬ем ╧И╠в╤С©Н╣Е Ё║
+				## б╪б╬ц┘ц█ б╧ц╘б╠ц≈б╤цЁб©ц╝б╣ц╔ бЁб║
 				
 				## GuildTiTleImg
 				{
@@ -148,7 +148,7 @@ window = {
 					),
 				},
 				
-				## ╫╨е╘╥я ╧ы.
+				## б╫б╨ц┘б╘б╥ц▒ б╧ц≥.
 				##{
 				##	"name" : "GuildDragonLairScrollBar",
 				##	"type" : "scrollbar",
@@ -157,7 +157,7 @@ window = {
 				##	"size" : 180,
 				##},
 				
-				## ╪╬ем ╧И╠в╤С©Н╣Е ╫цюш (юз╫е╠Ф╣Е)
+				## б╪б╬ц┘ц█ б╧ц╘б╠ц≈б╤цЁб©ц╝б╣ц╔ б╫ц┐ц─ц⌡ (ц─ц б╫ц┘б╠ц╕б╣ц╔)
 				## LeftTop
 				{
 					"name" : "LeftTopSelf",

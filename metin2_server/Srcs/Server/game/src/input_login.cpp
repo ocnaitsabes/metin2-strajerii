@@ -591,24 +591,15 @@ void CInputLogin::Entergame(LPDESC d, const char * data) const
 		return;
 	}
 
-	PIXEL_POSITION pos = ch->GetXYZ();
+	const PIXEL_POSITION pos = ch->GetXYZ();
 
-	if (!SECTREE_MANAGER::instance().GetMovablePosition(ch->GetMapIndex(), pos.x, pos.y, pos))
+	if (!ch->Show(ch->GetMapIndex(), pos.x, pos.y, pos.z))
 	{
-		PIXEL_POSITION pos2;
-		SECTREE_MANAGER::instance().GetRecallPositionByEmpire(ch->GetMapIndex(), ch->GetEmpire(), pos2);
-
-		sys_err("!GetMovablePosition (name %s %dx%d map %d changed to %dx%d)",
-				ch->GetName(),
-				pos.x, pos.y,
-				ch->GetMapIndex(),
-				pos2.x, pos2.y);
-		pos = pos2;
+		d->SetPhase(PHASE_CLOSE);
+		return;
 	}
 
 	CGuildManager::instance().LoginMember(ch);
-
-	ch->Show(ch->GetMapIndex(), pos.x, pos.y, pos.z);
 
 	SECTREE_MANAGER::instance().SendNPCPosition(ch);
 	ch->ReviveInvisible(5);

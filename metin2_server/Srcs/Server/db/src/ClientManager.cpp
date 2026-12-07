@@ -198,6 +198,23 @@ static bool __UpdateDefaultPriv(const char* priv_type, DWORD id, BYTE type, int 
 }
 #endif
 
+namespace
+{
+bool IsInnoDB(const std::string& table)
+{
+	const auto query = fmt::format("SELECT ENGINE FROM information_schema.TABLES "
+		"WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='{}'", table);
+	const auto message = CDBManager::instance().DirectQuery(query.c_str());
+	const auto* result = message->Get();
+	const auto row = !message->uiSQLErrno && result && result->pSQLResult ? mysql_fetch_row(result->pSQLResult) : nullptr;
+	if (row && row[0] && strcmp(row[0], "InnoDB") == 0)
+		return true;
+
+	sys_err("Cannot use transactional character/guild queries: table %s must exist and use InnoDB", table.c_str());
+	return false;
+}
+}
+
 bool CClientManager::Initialize()
 {
 	int tmpValue;
@@ -238,6 +255,13 @@ bool CClientManager::Initialize()
 		fprintf(stdout, "MIRROR2DB: %s\n", (g_bMirror2DB)?"Enabled":"Disabled");
 	}
 #endif
+	for (const auto* table : {"player", "player_index", "player_deleted", "item", "guild", "guild_member"})
+		if (!IsInnoDB(std::string(table) + GetTablePostfix()))
+			return false;
+
+	if (!IsInnoDB("guild_war_reservation") || !IsInnoDB("guild_war_bet"))
+		return false;
+
 	if (!InitializeTables())
 	{
 		sys_err("Table Initialize FAILED");
@@ -1400,6 +1424,8 @@ void CClientManager::QUERY_ITEM_FLUSH(CPeer * pkPeer, const char * c_pData)
 void CClientManager::QUERY_ITEM_SAVE(CPeer * pkPeer, const char * c_pData)
 {
 	const auto p = (TPlayerItem *) c_pData;
+	if (p->window != SAFEBOX && p->window != MALL && m_deletingPlayers.count(p->owner))
+		return;
 
 	if (p->window == SAFEBOX || p->window == MALL)
 	{
@@ -2627,6 +2653,12 @@ CPeer * CClientManager::GetAnyPeer() const
 //
 int CClientManager::AnalyzeQueryResult(SQLMsg * msg)
 {
+	if (msg->resultCallback)
+	{
+		msg->resultCallback(*msg);
+		return true;
+	}
+
 	auto qi = (CQueryInfo *) msg->pvUserData;
 	CPeer * peer = GetPeer(qi->dwIdent);
 
@@ -2705,10 +2737,6 @@ int CClientManager::AnalyzeQueryResult(SQLMsg * msg)
 			RESULT_PLAYER_INDEX_CREATE(peer, msg);
 			break;
 			// END_PLAYER_INDEX_CREATE_BUG_FIX
-
-		case QID_PLAYER_DELETE:
-			__RESULT_PLAYER_DELETE(peer, msg);
-			break;
 
 		case QID_LOGIN_BY_KEY:
 			RESULT_LOGIN_BY_KEY(peer, msg);

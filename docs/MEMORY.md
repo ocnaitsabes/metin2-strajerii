@@ -1,5 +1,85 @@
 # Stare tehnică ServerMT2
 
+## Deploy MartySama x64 (2026-12-08)
+
+- Instalată versiunea Release x64 standard cu fixul ownership texturi și sursele anterioare documentate. SHA-256 instalat: 938262194D823839F21CC10A45DEE75883D5144CF9EA98DE126B69DCB437C344. Backup rollback și limita verificării procesului sunt consemnate în CHANGELOG.md.
+
+## Ownership texturi teren x64 (2026-12-08)
+
+- Sursele M2Dev, MartySama x64 și diagnosticul eliberează o singură referință proprie per mască, curăță toată capacitatea și păstrează textura validă dacă upload-ul înlocuitoarei eșuează. Minimap și shadow își eliberează referințele la cleanup-ul terenului. Cele trei build-uri Release x64 și probele COM au trecut. MartySama standard și diagnosticul au trecut fiecare patru transferuri în instanța izolată. Detalii și rollback în `CHANGELOG.md`.
+
+- În proba izolată de referințe D3D, 675 de eliberări observate ale măștilor de teren au returnat 0 la primul `Release()`. Nu a fost observată o referință COM rămasă în aceste cazuri; asocierea fiecărei alocări WPR cu un obiect D3D rămâne neidentificată. Codul are bucle `Release()` până la zero care necesită analiză separată a ownership-ului. Detalii în `BENCHMARKS.md`.
+
+- Capturile A8 au fost acceptate vizual de utilizator, cu unghiuri diferite ale camerei. După două ture, controlul a păstrat 83 măști de teren și a crescut pool-ul Granny liber de la 110 la 159 buffere. Referințele managerului de resurse cresc, iar cauza tuturor alocărilor grafice WPR rămâne neidentificată. Detalii în `BENCHMARKS.md`.
+
+- Experimentul de diagnostic A8 pentru măștile de teren a scăzut dimensiunea logică cu 20,73 MiB. În comparația celor două curse, la checkpointul final A8 a folosit cu 14,67 MiB mai puțini Private Bytes și cu 14,58 MiB mai puțini din GPU dedicat. Creșterea după teleportări persistă. Rezultatele și verificările vizuale încă necesare sunt în `BENCHMARKS.md`.
+
+## Heap și GPU MartySama (2026-12-07)
+
+- Captura WPR GPU pornită și salvată de utilizator a identificat net +97 alocări grafice / +21,895 MiB declarate între checkpointurile estimate; 901 alocări create în interval și fără stop până la final au adrese în regiuni private write-combined. Aceasta leagă o parte a retenției de alocările grafice, fără a dovedi rezidența VRAM sau ownership-ul resurselor. Vezi `BENCHMARKS.md` pentru metodă, sincronizare și limite.
+- Într-o probă izolată cu două ture, Private Bytes a crescut cu 52,070 MiB; `HeapWalk` a arătat +15,482 MiB în blocuri ocupate, dintre care +9,432 MiB în clasa 8–16 KiB. Snapshotul nu are stackuri și nu identifică proprietarii. DXGI local a scăzut, în timp ce contorul GPU dedicat Windows a crescut; diferența rămâne neexplicată. Codex rulează cu token Medium și grupul Administrators `deny only`. Metoda și limitele sunt în `BENCHMARKS.md`.
+- Repetarea a confirmat aceeași creștere de 821 blocuri / 9,432 MiB pentru clasa 8–16 KiB. Din creșterea regiunilor private committed de 49,668 MiB, 22,582 MiB au protecție `PAGE_READWRITE | PAGE_WRITECOMBINE`, indiciu pentru investigarea componentelor care folosesc dispozitive, fără atribuire confirmată driverului sau VRAM-ului.
+
+## Audio și UI MartySama la teleportări (2026-12-07)
+
+- În proba izolată cu două ture, cache-ul fișierelor audio a crescut cu doar 0,149 MiB (4,090 → 4,238 MiB); BGM era încărcat în cache și cu volum zero. Nu este măsurată memoria internă a decodoarelor. În aceeași probă, `CharacterWindow` a crescut 2 → 8 și a scăzut la 1 după GC forțat, iar referințele UI au scăzut 7.599 → 5.321; Private Bytes a rămas practic neschimbat după 40 s. Cauza principală a celor aproximativ 50 MiB RAM suplimentari rămâne neatribuită.
+- Cu fereastra de detalii deschisă, legătura către fereastra veche a persistat după warp și a dispărut după GC; proba este exploratorie din cauza unui `RecursionError` și a limitării contorului clasei. Detalii, date, hash și limitări în `BENCHMARKS.md` și `CHANGELOG.md`.
+
+## Profilare MartySama x64: buffere generale și Granny (2026-12-07)
+
+- Într-un test izolat cu două ture, la 70 s după revenirea pe aceeași hartă s-au observat +45,787 MiB Private Bytes și +2,660 MiB GPU dedicat. Bufferele fixe Granny aveau descriptori identici, iar registrul wrapperelor arăta 61 buffere vertex suplimentare de 32.000 octeți fiecare. Aceste dimensiuni sunt logice, nu măsuri directe ale VRAM fizice. Restul creșterii rămâne neatribuit; WPR GPU a eșuat cu `0xc5585011`. Vezi `BENCHMARKS.md` pentru metodă, contoare și limite.
+- În repetarea instrumentată, pool-ul liber de buffere deformabile Granny a crescut de la 111 / 5,34 MiB la 181 / 7,48 MiB logic; retenția pentru reutilizare este explicită în cod și nu dovedește singură un leak. Pool-ul este inclus în bufferele generale urmărite, nu se adună la acestea. Diferența de Private Bytes în repetare a fost +50,685 MiB, iar cea de GPU dedicat +8,207 MiB.
+
+## Deploy MartySama live (2026-12-07)
+
+- Binarele FreeBSD portate `db_r41023` și `game_r41023` rulează live, cu 11 procese verificate după restart. Clienții locali Win32 și x64 includ fixul SpeedTree. Loginul live Win32 a intrat în joc pe CH1. Cele două curse repetate de warp per client au fost validate anterior în instanța izolată. Backupurile, hashurile și starea verificărilor sunt în `CHANGELOG.md`.
+
+## Crash la revenirea din core2 în MartySama (2026-12-07)
+
+- Corectat local în `SpeedTreeLib/SpeedTreeWrapper.cpp` pentru Win32 și x64. Dump-urile identifică accesul invalid la un slot neinițializat pentru LOD fără frunze la distrugerea pădurii. Aceleași binare de server portate au trecut două ture Joan ↔ core2 pe fiecare client recompilat. Warp-urile blocate au returnat poziția accesibilă în pachetul inițial. Detalii și rollback în `CHANGELOG.md`. Binarele instalate nu au fost înlocuite.
+
+## Build FreeBSD și validare spawn MartySama (2026-12-07)
+
+- SSH la `127.0.0.1:10022` funcționează cu cheia furnizată în workspace. Build-ul FreeBSD i386 `db_r41023` și `game_r41023` a trecut. În instanța izolată au trecut autentificarea, loginul de la coordonate blocate și warp-ul unic Win32 A1 → Joan. Clientul a primit `(55700, 157900)` pentru cererea `(8000, 162500)` și a stat la înălțimea terenului fără mișcare. Traseul Joan → core2 → Joan s-a închis la al doilea transfer în Win32 și x64. Instanța live a continuat să ruleze cu binarele precedente. Locația build-ului, hashurile și dovezile sunt în `CHANGELOG.md`.
+
+## Portare stabilitate MartySama (2026-12-07)
+
+- Portarea locală acoperă AsyncSQL, căile SQL de personaje și războaie de breaslă, snapshot-urile și distribuirea `StateMove`, rezolvarea poziției înainte de loading, precum și callback-urile Python din shop și cube. LensFlare avea deja fixul în Win32 și x64. DB verifică InnoDB pentru tabelele folosite în tranzacțiile noi. MSVC, o instanță izolată MariaDB și probele Python au trecut verificările descrise în `CHANGELOG.md`. Portarea așteaptă build-ul FreeBSD și playtest-ul de server. Binarele jocului nu au fost instalate, iar pack-ul nu a fost reconstruit.
+
+## Inventar runtime D3D MartySama x64 (2026-12-07)
+
+- În copia de diagnostic au fost măsurate bufferele SpeedTree, patch-urile de teren și apă, texturile alfa și umbrele pe ruta A1–B1–C1. La 70 s pe A1 inițial și final, descriptorii obiectelor active instrumentate au fost identici. RAM privată a rămas cu 49,28 MiB mai mare, iar GPU dedicat cu 7,90 MiB. Cauza diferențelor nu este identificată. Inventarul omite buffere generale, alocări interne ale bibliotecilor și driverului și obiecte care nu mai sunt accesibile prin proprietarii instrumentați. Detalii și dovezi în `BENCHMARKS.md`.
+
+## Resurse UI și GC MartySama x64 (2026-12-07)
+
+- Buildul de diagnostic bazat pe clientul x64 curent a arătat același set de 1.744 resurse active pe A1 inițial și final, dar 7.831 → 12.309 referințe totale în `CResourceManager`. Ferestrele Python `CharacterWindow` au crescut 2 → 5 → 8. Un GC forțat exclusiv în proba izolată a colectat 4.334 obiecte și a redus ferestrele la 1; după 40 s, referințele resurselor au scăzut 12.173 → 9.275. O probă de referințe a identificat closure-uri lambda din `uicharacternew.py` liniile 555, 569 și 570 care păstrează `self` în ferestrele vechi. Diferențele reziduale RAM/VRAM rămân de identificat; măsurătorile nu au demonstrat o economie atribuită GC. Vezi `BENCHMARKS.md`.
+
+## Etape RAM și CPU MartySama x64 (2026-12-07)
+
+- Două rulări cu 70 s de repaus pe A1 inițial și final au păstrat +42,73 / +46,36 MiB RAM privată și +11,16 / +11,30 MiB VRAM după două ture. Memoria a scăzut între 10 și 70 s. A doua rulare a folosit trei scripturi UI actualizate. Un al doilea client a apărut la ultimul eșantion, exclus din sinteză. Cauza retenției rămâne neidentificată.
+- Probele CPU fără focus și minimizat sunt invalide deoarece starea ferestrei nu a fost confirmată. Alte instanțe de client sunt active, iar la ultima verificare VM-ul avea o sesiune SSH activă cu origine necunoscută. VM-ul de test rămâne pornit cu porturile legate la loopback până se poate verifica închiderea sigură. Rezultate și limite în `BENCHMARKS.md`.
+
+## Profilare memorie MartySama x64 (2026-12-07)
+
+- Handle-ul clientului lansat de script a permis `VirtualQueryEx`. Regiunile private committed au crescut cu 47,20 MiB pe traseul cu două ture. Obiectele urmărite de GC Python au crescut superficial cu aproximativ 0,52 MiB într-o rulare separată, cu limitele descrise în `BENCHMARKS.md`. Alocările native responsabile rămân de identificat. Codul sare deja peste randare pentru fereastra minimizată; CPU multi-client nu a fost încă măsurat.
+
+## Ținta de producție și alegerea bazei (2026-12-07)
+
+- Utilizatorul a stabilit că serverul public va rula pe FreeBSD sau Linux. Alegerea finală dintre ele și dintre M2Dev și MartySama rămâne deschisă. Analiza și criteriile sunt în `ANALIZA_M2DEV_MARTYSAMA.md`.
+
+## OpenHands local pe Windows (2026-12-07)
+
+- Profilul activ `Codex` pornește adaptorul ACP 2.13.0 prin `node.exe`. O conversație nouă a confirmat răspunsul de la `gpt-6.2-sol`. Conversația „salut” a fost creată cu configurația veche și are eroarea de pornire în istoric. Vezi `CHANGELOG.md`.
+
+## MartySama — cache SpeedTree și profilarea CPU în repaus (2026-12-06)
+
+- Cache-ul modelelor de bază inactive este în sursele locale ale clientului și are build Release Win32 în copia de lucru. Executabilul instalat este încă buildul anterior. A/B în ordine inversată la 1280×720 windowed și `IMMEDIATE` a confirmat mai puține încărcări și vârfuri mai mici după warp. Diferența CPU de proces din repaus nu a fost reproductibilă. Datele și rollback-ul sunt în `BENCHMARKS.md` și `CHANGELOG.md`.
+- Pentru repaus, reperul M2Dev disponibil este 3,697 ms CPU/frame. Controlul MartySama cu `IMMEDIATE` a măsurat 4,012 ms. Profilul nativ a găsit 0,85 ms/frame în `OnUIUpdate` după excluderea `UpdateGame`, 0,22 ms în `UpdateGame`, 0,07 ms în apelurile de rețea și 2,06 ms cumulat pe alte fire. Următoarele ipoteze de verificat sunt callback-urile UI și atribuirea consumului celorlalte fire. Reperul M2Dev are doar CPU total. Vezi `BENCHMARKS.md`. Acordul pentru următoarea intervenție se cere înainte de modificări.
+- Profilul detaliat ulterior a separat automatizarea traseului și a exclus ferestrele de tranziție. `MiniMap.OnUpdate` a costat aproximativ 0,05 ms/frame, dintre care 0,017 ms pentru textul coordonatelor în proba țintită. Traversarea și căutările fără callback au cost mic. Prima optimizare candidată la HUD este actualizarea textului coordonatelor la schimbare. Diferența în CPU total rămâne o pistă separată, în special consumul pe celelalte fire.
+- Profilul pe fire a atribuit 1,65 din 1,85 ms CPU/frame auxiliare unui singur fir din driverul NVIDIA `nvd3dum.dll`. DirectSound și Miles au consumat aproximativ 0,10 ms/frame fiecare. Pentru cazul de repaus, următoarea ipoteză este costul comenzilor D3D emise de trecerile de randare. Atribuirea la o trecere anume cere măsurători suplimentare, cu `IMMEDIATE` păstrat.
+- În profilul D3D pe A1, B1 și C1, terenul a fost singura trecere care a redus CPU-ul firului NVIDIA în toate scenele când a fost omisă. Proba țintită a redus consumul cu 0,264 ms/frame prin omiterea `DrawIndexedPrimitive` al terenului, cu stările și legările de textură păstrate. Prima candidată pentru optimizare este reducerea draw-urilor indexate per strat de teren, cu verificare vizuală și la același FPS. Dezactivările au fost folosite doar în buildurile de profilare.
+- Prototipul de grupare conservatoare a patch-urilor îndepărtate a scăzut de la aproximativ 114 la 112 draw-uri indexate de teren per cadru. Capturile nu au arătat regresii de aspect, dar proba cu un singur client nu a demonstrat economie CPU. Cost de memorie măsurat pentru datele de vârf păstrate, aproximativ 3,81 MiB. Prototipul a rămas în copia de diagnostic. Vezi `BENCHMARKS.md`.
+
 ## MartySama 5.9 DX9Ex — Deploy LIVE optimizat (Client + Server FreeBSD, 2026-12-06)
 
 - **Client Windows (`Client_MartySama/S3llMetin2-v24.0.0.0/`):**
@@ -300,7 +380,7 @@
 
 ## Mediul curent și migrarea pe VPS
 
-- Serverul rulează momentan pe calculatorul personal, pe Windows. Ținta este migrarea pe un VPS. Sistemul de operare al VPS-ului rămâne de stabilit.
+- Serverul rulează momentan pe calculatorul personal, pe Windows. Ținta este migrarea pe un VPS FreeBSD sau Linux; alegerea dintre aceste două sisteme rămâne de stabilit.
 - Proiectează măsurile de securitate, stabilitate și operare astfel încât să poată fi aplicate și după migrare. Ține adresele, porturile și căile de fișiere în configurație. Dacă testarea locală cere o adaptare specifică Windows, limiteaz-o la mediul de dezvoltare și consemnează ce trebuie verificat pe VPS.
 
 ## Teste cu clientul Windows
@@ -317,3 +397,9 @@
 - **Condiții de test.** Buildul de test a folosit o copie a implementării socketului care respectă adresa loopback pe Windows. Binarele instalate și patchul Git nu includ această adaptare. Pentru shop a fost scos din calea de încărcare, doar în copia de test, directorul de questuri al negustorului 9001, astfel încât clickul să ajungă direct la handlerul de magazin. Scripturile de redare a scenariului au fost împachetate numai în copia clientului.
 - **Risc de integrare.** Un expeditor care folosește dimensiuni diferite față de registrul serverului va fi respins. Fluxurile de guild și alte subtipuri de pachete din afara scenariului rămân de verificat.
 - **Rollback.** În branchul separat, revino asupra commitului `05f232e` pentru a păstra configurația CMake. Serverul instalat folosește încă binarele anterioare.
+
+
+## Arhivare și GitHub (2026-12-08)
+
+- Clientul MartySama x32 are un snapshot local `#MartySama 5.9 DX9Ex/MartySama_x32-client-20261208.zip` (fișiere de executabil/config/locale/UI; resursele comune `pack`, `data` și celelalte junction-uri au rămas în locația folosită de clientul x64).
+- Scriptul de sync MartySama a fost adaptat pentru sursa x64 și arhiva x32. Push-ul repo-ului MartySama și sync-ul documentației către repo-ul M2Dev sunt încă în așteptare; nu șterge arhiva x32 până la confirmarea upload-ului.

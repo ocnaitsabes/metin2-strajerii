@@ -1,4 +1,7 @@
 #include "stdafx.h"
+#include <algorithm>
+#include <limits>
+#include <fmt/fmt.h>
 #include "GuildManager.h"
 #include "Main.h"
 #include "ClientManager.h"
@@ -50,6 +53,28 @@ DWORD GetGuildWarReserveSeconds()
 
 namespace
 {
+	MYSQL_ROW FirstQueryRow(SQLMsg& result)
+	{
+		auto* data = result.Get();
+		return !result.uiSQLErrno && data && data->pSQLResult ? mysql_fetch_row(data->pSQLResult) : nullptr;
+	}
+
+	bool LostQueryReply(unsigned int error)
+	{
+		return error == CR_SERVER_LOST || error == CR_SERVER_GONE_ERROR;
+	}
+
+	void RefundWarBet(const std::string& login, DWORD gold)
+	{
+		auto& db = CDBManager::instance();
+		char escaped[LOGIN_MAX_LEN * 2 + 1];
+		db.EscapeString(escaped, login.data(), static_cast<unsigned long>(login.size()));
+		const auto query = fmt::format(
+			"INSERT INTO item_award(login,vnum,count,socket0,given_time) VALUES('{}',{},1,{},NOW())",
+			escaped, static_cast<int>(ITEM_ELK_VNUM), gold);
+		db.AsyncQuery(query.c_str());
+	}
+
 	struct FSendPeerWar
 	{
 		FSendPeerWar(BYTE bType, BYTE bWar, DWORD GID1, DWORD GID2)
@@ -185,14 +210,18 @@ void CGuildManager::Initialize()
 	QueryRanking();
 }
 
-void CGuildManager::Load(DWORD dwGuildID)
+void CGuildManager::Load(DWORD guildId)
 {
-	char szQuery[1024];
-	snprintf(szQuery, sizeof(szQuery), "SELECT id, name, ladder_point, win, draw, loss, gold, level FROM guild%s WHERE id=%u", GetTablePostfix(), dwGuildID);
+	char query[1024];
+	snprintf(query, sizeof(query), "SELECT id, name, ladder_point, win, draw, loss, gold, level FROM guild%s WHERE id=%u",
+		GetTablePostfix(), guildId);
 
-	const auto pmsg(CDBManager::instance().DirectQuery(szQuery));
-	if (pmsg->Get()->uiNumRows)
-		ParseResult(pmsg->Get());
+	CDBManager::instance().ReturnQuery(query, [this](SQLMsg& message)
+	{
+		auto* result = message.Get();
+		if (!message.uiSQLErrno && result && result->pSQLResult)
+			ParseResult(result);
+	});
 }
 
 void CGuildManager::QueryRanking() const
@@ -663,7 +692,8 @@ bool CGuildManager::TakeBetPrice(DWORD dwGuildTo, DWORD dwGuildFrom, long lWarPr
 		return false;
 	}
 
-	if (it_from->second.gold < lWarPrice || it_to->second.gold < lWarPrice)
+	if (lWarPrice < 0 || it_from->second.gold - ReservedGold(dwGuildFrom) < lWarPrice ||
+		it_to->second.gold - ReservedGold(dwGuildTo) < lWarPrice)
 	{
 		sys_log(0, "TakeBetPrice: not enough gold %u %d to %u %d",
 				dwGuildFrom, it_from->second.gold, dwGuildTo, it_to->second.gold);
@@ -673,8 +703,8 @@ bool CGuildManager::TakeBetPrice(DWORD dwGuildTo, DWORD dwGuildFrom, long lWarPr
 	it_from->second.gold -= lWarPrice;
 	it_to->second.gold -= lWarPrice;
 
-	MoneyChange(dwGuildFrom, it_from->second.gold);
-	MoneyChange(dwGuildTo, it_to->second.gold);
+	MoneyChange(dwGuildFrom, it_from->second.gold, -lWarPrice);
+	MoneyChange(dwGuildTo, it_to->second.gold, -lWarPrice);
 	return true;
 }
 
@@ -749,7 +779,7 @@ void CGuildManager::UseSkill(DWORD GID, DWORD dwSkillVnum, DWORD dwCooltime)
 	// END_OF_GUILD_SKILL_COOLTIME_BUG_FIX
 }
 
-void CGuildManager::MoneyChange(DWORD dwGuild, DWORD dwGold) const
+void CGuildManager::MoneyChange(DWORD dwGuild, DWORD dwGold, int delta)
 {
 	sys_log(0, "GuildManager::MoneyChange %d %d", dwGuild, dwGold);
 
@@ -758,9 +788,15 @@ void CGuildManager::MoneyChange(DWORD dwGuild, DWORD dwGold) const
 	p.iTotalGold = dwGold;
 	CClientManager::instance().ForwardPacket(HEADER_DG_GUILD_MONEY_CHANGE, &p, sizeof(p));
 
-	char buf[1024];
-	snprintf(buf, sizeof(buf), "UPDATE guild%s SET gold=%u WHERE id = %u", GetTablePostfix(), dwGold, dwGuild);
-	CDBManager::instance().AsyncQuery(buf);
+	if (delta)
+	{
+		const auto query = fmt::format("UPDATE guild{} SET gold=gold+({}) WHERE id={}", GetTablePostfix(), delta, dwGuild);
+		CDBManager::instance().ReturnQuery(query, [dwGuild](SQLMsg& result)
+		{
+			if (result.uiSQLErrno)
+				sys_err("Cannot persist gold change for guild %u", dwGuild);
+		});
+	}
 }
 
 void CGuildManager::DepositMoney(DWORD dwGuild, INT iGold)
@@ -776,10 +812,13 @@ void CGuildManager::DepositMoney(DWORD dwGuild, INT iGold)
 		return;
 	}
 
+	if (it->second.gold > std::numeric_limits<int>::max() - iGold)
+		return;
+
 	it->second.gold += iGold;
 	sys_log(0, "GUILD: %u Deposit %u Total %d", dwGuild, iGold, it->second.gold);
 
-	MoneyChange(dwGuild, it->second.gold);
+	MoneyChange(dwGuild, it->second.gold, iGold);
 }
 
 void CGuildManager::WithdrawMoney(CPeer* peer, DWORD dwGuild, INT iGold)
@@ -792,7 +831,7 @@ void CGuildManager::WithdrawMoney(CPeer* peer, DWORD dwGuild, INT iGold)
 		return;
 	}
 
-	if (it->second.gold >= iGold)
+	if (iGold > 0 && it->second.gold - ReservedGold(dwGuild) >= iGold)
 	{
 		it->second.gold -= iGold;
 		sys_log(0, "GUILD: %u Withdraw %d Total %d", dwGuild, iGold, it->second.gold);
@@ -818,7 +857,7 @@ void CGuildManager::WithdrawMoneyReply(DWORD dwGuild, BYTE bGiveSuccess, INT iGo
 	if (!bGiveSuccess)
 		it->second.gold += iGold;
 	else
-		MoneyChange(dwGuild, it->second.gold);
+		MoneyChange(dwGuild, it->second.gold, -iGold);
 }
 
 //
@@ -912,6 +951,7 @@ void CGuildManager::BootReserveWar()
 			t.bStarted = 0;
 
 			auto pkReserve = new CGuildWarReserve(t);
+			pkReserve->LoadBetsAtStartup();
 
 			char buf[512];
 			snprintf(buf, sizeof(buf), "GuildWar: BootReserveWar : step %d id %u GID1 %u GID2 %u", i, t.dwID, t.dwGuildFrom, t.dwGuildTo);
@@ -936,127 +976,169 @@ void CGuildManager::BootReserveWar()
 	}
 }
 
-int GetAverageGuildMemberLevel(DWORD dwGID)
+int CGuildManager::ReservedGold(DWORD guildId) const
 {
-	char szQuery[QUERY_MAX_LEN];
-
-	snprintf(szQuery, sizeof(szQuery),
-			"SELECT AVG(level) FROM guild_member%s, player%s AS p WHERE guild_id=%u AND guild_member%s.pid=p.id",
-			GetTablePostfix(), GetTablePostfix(), dwGID, GetTablePostfix());
-
-	const auto msg(CDBManager::instance().DirectQuery(szQuery));
-
-	MYSQL_ROW row;
-	row = mysql_fetch_row(msg->Get()->pSQLResult);
-
-	int nAverageLevel = 0; str_to_number(nAverageLevel, row[0]);
-	return nAverageLevel;
+	const auto found = m_pendingWarGold.find(guildId);
+	return found == m_pendingWarGold.end() ? 0 : found->second;
 }
 
-int GetGuildMemberCount(DWORD dwGID)
+void CGuildManager::ReserveWar(const TPacketGuildWar& request)
 {
-	char szQuery[QUERY_MAX_LEN];
+	const DWORD from = std::min(request.dwGuildFrom, request.dwGuildTo);
+	const DWORD to = std::max(request.dwGuildFrom, request.dwGuildTo);
+	const auto first = m_map_kGuild.find(from);
+	const auto second = m_map_kGuild.find(to);
+	if (!from || from == to || request.bType >= GUILD_WAR_TYPE_MAX_NUM || request.lWarPrice < 0 ||
+		request.lInitialScore < 0 || first == m_map_kGuild.end() || second == m_map_kGuild.end() ||
+		first->second.gold < request.lWarPrice || second->second.gold < request.lWarPrice ||
+		m_pendingWarGold.size() >= 128 || m_pendingWarGold.count(from) || m_pendingWarGold.count(to))
+	{
+		auto rejected = request;
+		rejected.bWar = GUILD_WAR_CANCEL;
+		CClientManager::instance().ForwardPacket(HEADER_DG_GUILD_WAR, &rejected, sizeof(rejected));
+		return;
+	}
 
-	snprintf(szQuery, sizeof(szQuery), "SELECT COUNT(*) FROM guild_member%s WHERE guild_id=%u", GetTablePostfix(), dwGID);
+	m_pendingWarGold.emplace(from, request.lWarPrice);
+	m_pendingWarGold.emplace(to, request.lWarPrice);
+	const auto stats = fmt::format(
+		"SELECT guild_id,COALESCE(AVG(p.level),0),COUNT(*) FROM guild_member{0} m "
+		"LEFT JOIN player{0} p ON p.id=m.pid WHERE guild_id IN ({1},{2}) GROUP BY guild_id",
+		GetTablePostfix(), from, to);
+	CDBManager::instance().ReturnQuery(stats, [this, request, from, to](SQLMsg& result)
+	{
+		TGuildWarReserve data{};
+		data.dwGuildFrom = from;
+		data.dwGuildTo = to;
+		data.bType = request.bType;
+		data.lWarPrice = request.lWarPrice;
+		data.lInitialScore = request.lInitialScore;
+		auto* rows = result.Get();
+		if (result.uiSQLErrno || !rows || !rows->pSQLResult)
+		{
+			FinishReservedWar(request, data);
+			return;
+		}
 
-	const auto msg(CDBManager::instance().DirectQuery(szQuery));
+		int fromAverage = 0, toAverage = 0;
+		int fromCount = 0, toCount = 0;
+		while (const auto row = mysql_fetch_row(rows->pSQLResult))
+		{
+			DWORD id = 0;
+			str_to_number(id, row[0]);
+			if (id == from)
+			{
+				str_to_number(fromAverage, row[1]);
+				str_to_number(fromCount, row[2]);
+			}
+			else
+			{
+				str_to_number(toAverage, row[1]);
+				str_to_number(toCount, row[2]);
+			}
+		}
 
-	MYSQL_ROW row;
-	row = mysql_fetch_row(msg->Get()->pSQLResult);
-
-	DWORD dwCount = 0; str_to_number(dwCount, row[0]);
-	return dwCount;
+		const auto power = [this](DWORD id, int average, int members)
+		{
+			const auto& guild = m_map_kGuild.at(id);
+			polyPower.SetVar("lvp", c_aiScoreByLevel[std::clamp(guild.level, 0, static_cast<int>(GUILD_MAX_LEVEL))]);
+			polyPower.SetVar("rkp", c_aiScoreByRanking[std::clamp(GetRanking(id), 0, GUILD_RANK_MAX_NUM)]);
+			polyPower.SetVar("alv", average);
+			polyPower.SetVar("mc", members);
+			return static_cast<long>(polyPower.Eval());
+		};
+		data.lPowerFrom = power(from, fromAverage, fromCount);
+		data.lPowerTo = power(to, toAverage, toCount);
+		polyHandicap.SetVar("pA", std::max(data.lPowerFrom, data.lPowerTo));
+		polyHandicap.SetVar("pB", std::min(data.lPowerFrom, data.lPowerTo));
+		data.lHandicap = static_cast<long>(polyHandicap.Eval());
+		data.dwTime = CClientManager::instance().GetCurrentTime() + GetGuildWarReserveSeconds();
+		InsertReservedWar(request, data);
+	});
 }
 
-bool CGuildManager::ReserveWar(TPacketGuildWar * p)
+void CGuildManager::InsertReservedWar(TPacketGuildWar request, TGuildWarReserve data)
 {
-	DWORD GID1 = p->dwGuildFrom;
-	DWORD GID2 = p->dwGuildTo;
-
-	if (GID1 > GID2)
-		std::swap(GID1, GID2);
-
-	if (p->lWarPrice > 0)
-		if (!TakeBetPrice(GID1, GID2, p->lWarPrice))
-			return false;
-
-	TGuildWarReserve t;
-	memset(&t, 0, sizeof(TGuildWarReserve));
-
-	t.dwGuildFrom = GID1;
-	t.dwGuildTo = GID2;
-	t.dwTime = CClientManager::instance().GetCurrentTime() + GetGuildWarReserveSeconds();
-	t.bType = p->bType;
-	t.lWarPrice = p->lWarPrice;
-	t.lInitialScore = p->lInitialScore;
-
-	int lvp, rkp, alv, mc;
-
-	const TGuild & k1 = TouchGuild(GID1);
-
-	lvp = c_aiScoreByLevel[MIN(GUILD_MAX_LEVEL, k1.level)];
-	rkp = c_aiScoreByRanking[GetRanking(GID1)];
-	alv = GetAverageGuildMemberLevel(GID1);
-	mc = GetGuildMemberCount(GID1);
-
-	polyPower.SetVar("lvp", lvp);
-	polyPower.SetVar("rkp", rkp);
-	polyPower.SetVar("alv", alv);
-	polyPower.SetVar("mc", mc);
-
-	t.lPowerFrom = (long) polyPower.Eval();
-	sys_log(0, "GuildWar: %u lvp %d rkp %d alv %d mc %d power %d", GID1, lvp, rkp, alv, mc, t.lPowerFrom);
-
-	const TGuild & k2 = TouchGuild(GID2);
-
-	lvp = c_aiScoreByLevel[MIN(GUILD_MAX_LEVEL, k2.level)];
-	rkp = c_aiScoreByRanking[GetRanking(GID2)];
-	alv = GetAverageGuildMemberLevel(GID2);
-	mc = GetGuildMemberCount(GID2);
-
-	polyPower.SetVar("lvp", lvp);
-	polyPower.SetVar("rkp", rkp);
-	polyPower.SetVar("alv", alv);
-	polyPower.SetVar("mc", mc);
-
-	t.lPowerTo = (long) polyPower.Eval();
-	sys_log(0, "GuildWar: %u lvp %d rkp %d alv %d mc %d power %d", GID2, lvp, rkp, alv, mc, t.lPowerTo);
-
-	if (t.lPowerTo > t.lPowerFrom)
+	const auto query = fmt::format(R"sql(
+BEGIN NOT ATOMIC
+    DECLARE first_gold BIGINT DEFAULT NULL;
+    DECLARE second_gold BIGINT DEFAULT NULL;
+    DECLARE war_id INT UNSIGNED DEFAULT 0;
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+    START TRANSACTION;
+    SELECT gold INTO first_gold FROM guild{0} WHERE id={1} FOR UPDATE;
+    SELECT gold INTO second_gold FROM guild{0} WHERE id={2} FOR UPDATE;
+    IF first_gold >= {3} AND second_gold >= {3} AND NOT EXISTS (
+        SELECT 1 FROM guild_war_reservation WHERE started=0
+        AND (guild1 IN ({1},{2}) OR guild2 IN ({1},{2}))
+    ) THEN
+        IF {3} > 0 THEN
+            UPDATE guild{0} SET gold=gold-{3} WHERE id IN ({1},{2});
+        END IF;
+        INSERT INTO guild_war_reservation(guild1,guild2,time,type,warprice,initscore,power1,power2,handicap)
+        VALUES({1},{2},FROM_UNIXTIME({4}),{5},{3},{6},{7},{8},{9});
+        SET war_id=LAST_INSERT_ID();
+    END IF;
+    COMMIT;
+    SELECT war_id;
+END)sql", GetTablePostfix(), data.dwGuildFrom, data.dwGuildTo, data.lWarPrice, data.dwTime,
+		static_cast<unsigned int>(data.bType), data.lInitialScore, data.lPowerFrom, data.lPowerTo, data.lHandicap);
+	CDBManager::instance().ReturnQuery(query, [this, request, data](SQLMsg& result)
 	{
-		polyHandicap.SetVar("pA", t.lPowerTo);
-		polyHandicap.SetVar("pB", t.lPowerFrom);
-	}
-	else
+		CompleteReservedWar(request, data, result);
+	});
+}
+
+void CGuildManager::CompleteReservedWar(TPacketGuildWar request, TGuildWarReserve data, SQLMsg& result)
+{
+	if (LostQueryReply(result.uiSQLErrno))
 	{
-		polyHandicap.SetVar("pA", t.lPowerFrom);
-		polyHandicap.SetVar("pB", t.lPowerTo);
+		const auto verify = fmt::format(
+			"SELECT id FROM guild_war_reservation WHERE guild1={} AND guild2={} AND time=FROM_UNIXTIME({}) "
+			"AND type={} AND warprice={} AND initscore={} ORDER BY id DESC LIMIT 1",
+			data.dwGuildFrom, data.dwGuildTo, data.dwTime, static_cast<unsigned int>(data.bType),
+			data.lWarPrice, data.lInitialScore);
+		CDBManager::instance().ReturnQuery(verify, [this, request, data](SQLMsg& recovered) mutable
+		{
+			if (recovered.uiSQLErrno)
+			{
+				sys_err("Cannot confirm reserved war for guilds %u and %u after SQL connection loss",
+					data.dwGuildFrom, data.dwGuildTo);
+				return;
+			}
+			if (const auto row = FirstQueryRow(recovered))
+				str_to_number(data.dwID, row[0]);
+			FinishReservedWar(request, data);
+		});
+		return;
 	}
+	if (const auto row = FirstQueryRow(result))
+		str_to_number(data.dwID, row[0]);
+	FinishReservedWar(request, data);
+}
 
-	t.lHandicap = (long) polyHandicap.Eval();
-	sys_log(0, "GuildWar: handicap %d", t.lHandicap);
+void CGuildManager::FinishReservedWar(TPacketGuildWar request, TGuildWarReserve data)
+{
+	m_pendingWarGold.erase(data.dwGuildFrom);
+	m_pendingWarGold.erase(data.dwGuildTo);
 
-	char szQuery[512];
-
-	snprintf(szQuery, sizeof(szQuery),
-			"INSERT INTO guild_war_reservation (guild1, guild2, time, type, warprice, initscore, power1, power2, handicap) "
-			"VALUES(%u, %u, DATE_ADD(NOW(), INTERVAL 180 SECOND), %u, %ld, %ld, %ld, %ld, %ld)",
-			GID1, GID2, p->bType, p->lWarPrice, p->lInitialScore, t.lPowerFrom, t.lPowerTo, t.lHandicap);
-
-	const auto pmsg(CDBManager::instance().DirectQuery(szQuery));
-
-	if (pmsg->Get()->uiAffectedRows == 0 || pmsg->Get()->uiInsertID == 0 || pmsg->Get()->uiAffectedRows == (uint32_t)-1)
+	auto& manager = CClientManager::instance();
+	request.bWar = data.dwID ? GUILD_WAR_RESERVE : GUILD_WAR_CANCEL;
+	if (data.dwID)
 	{
-		sys_err("GuildWar: Cannot insert row");
-		return false;
+		for (DWORD guildId : {data.dwGuildFrom, data.dwGuildTo})
+		{
+			auto& guild = m_map_kGuild.at(guildId);
+			guild.gold -= data.lWarPrice;
+			if (data.lWarPrice > 0)
+				MoneyChange(guildId, guild.gold);
+		}
+		auto reserve = std::make_unique<CGuildWarReserve>(data);
+		if (m_map_kWarReserve.emplace(data.dwID, reserve.get()).second)
+			reserve.release();
+		manager.ForwardPacket(HEADER_DG_GUILD_WAR_RESERVE_ADD, &data, sizeof(data));
 	}
-
-	t.dwID = pmsg->Get()->uiInsertID;
-
-	m_map_kWarReserve.emplace(t.dwID, new CGuildWarReserve(t));
-
-	CClientManager::instance().ForwardPacket(HEADER_DG_GUILD_WAR_RESERVE_ADD, &t, sizeof(TGuildWarReserve));
-	return true;
+	manager.ForwardPacket(HEADER_DG_GUILD_WAR, &request, sizeof(request));
 }
 
 void CGuildManager::ProcessReserveWar()
@@ -1083,28 +1165,43 @@ void CGuildManager::ProcessReserveWar()
 
 			if (iMin <= 0)
 			{
-				char szQuery[128];
-				snprintf(szQuery, sizeof(szQuery), "UPDATE guild_war_reservation SET started=1 WHERE id=%u", r.dwID);
-				CDBManager::instance().AsyncQuery(szQuery);
+				if (pk->StartPending() || pk->HasPendingBets())
+					continue;
 
-				CClientManager::instance().ForwardPacket(HEADER_DG_GUILD_WAR_RESERVE_DEL, &r.dwID, sizeof(DWORD));
+				pk->SetStartPending(true);
+				const auto query = fmt::format(
+					"UPDATE guild_war_reservation SET started=1 WHERE id={0} AND winner=-1 AND started=0;"
+					"SELECT started,winner FROM guild_war_reservation WHERE id={0}", r.dwID);
+				CDBManager::instance().ReturnQuery(query, [this, id = r.dwID](SQLMsg& result)
+				{
+					const auto entry = m_map_kWarReserve.find(id);
+					if (entry == m_map_kWarReserve.end())
+						return;
 
-				r.bStarted = true;
+					auto* reserve = entry->second;
+					reserve->SetStartPending(false);
+					const auto row = result.Next() ? FirstQueryRow(result) : nullptr;
+					if (!row || row[0][0] != '1' || strcmp(row[1], "-1") != 0)
+						return;
 
-				TGuildWaitStartInfo info(r.bType, r.dwGuildFrom, r.dwGuildTo, r.lWarPrice, r.lInitialScore, pk);
-				m_pqWaitStart.push(std::make_pair(dwCurTime + GetGuildWarWaitStartDuration(), info));
+					auto& data = reserve->GetDataRef();
+					data.bStarted = true;
+					auto& manager = CClientManager::instance();
+					manager.ForwardPacket(HEADER_DG_GUILD_WAR_RESERVE_DEL, &id, sizeof(id));
 
-				TPacketGuildWar pck;
+					TGuildWaitStartInfo start(data.bType, data.dwGuildFrom, data.dwGuildTo,
+						data.lWarPrice, data.lInitialScore, reserve);
+					m_pqWaitStart.emplace(manager.GetCurrentTime() + GetGuildWarWaitStartDuration(), start);
 
-				pck.bType = r.bType;
-				pck.bWar = GUILD_WAR_WAIT_START;
-				pck.dwGuildFrom = r.dwGuildFrom;
-				pck.dwGuildTo = r.dwGuildTo;
-				pck.lWarPrice = r.lWarPrice;
-				pck.lInitialScore = r.lInitialScore;
-
-				CClientManager::instance().ForwardPacket(HEADER_DG_GUILD_WAR, &pck, sizeof(TPacketGuildWar));
-				//m_map_kWarReserve.erase(it2);
+					TPacketGuildWar packet{};
+					packet.bType = data.bType;
+					packet.bWar = GUILD_WAR_WAIT_START;
+					packet.dwGuildFrom = data.dwGuildFrom;
+					packet.dwGuildTo = data.dwGuildTo;
+					packet.lWarPrice = data.lWarPrice;
+					packet.lInitialScore = data.lInitialScore;
+					manager.ForwardPacket(HEADER_DG_GUILD_WAR, &packet, sizeof(packet));
+				});
 			}
 			else
 			{
@@ -1119,31 +1216,17 @@ void CGuildManager::ProcessReserveWar()
 	}
 }
 
-bool CGuildManager::Bet(DWORD dwID, const char * c_pszLogin, DWORD dwGold, DWORD dwGuild)
+bool CGuildManager::Bet(DWORD id, const char* login, DWORD gold, DWORD guild)
 {
-	itertype(m_map_kWarReserve) it = m_map_kWarReserve.find(dwID);
-
-	char szQuery[1024];
-
-	if (it == m_map_kWarReserve.end())
-	{
-		sys_log(0, "WAR_RESERVE: Bet: cannot find reserve war by id %u", dwID);
-		snprintf(szQuery, sizeof(szQuery), "INSERT INTO item_award (login, vnum, socket0, given_time) VALUES('%s', %d, %u, NOW())",
-				c_pszLogin, ITEM_ELK_VNUM, dwGold);
-		CDBManager::instance().AsyncQuery(szQuery);
+	if (!login[0] || !memchr(login, '\0', LOGIN_MAX_LEN + 1) || !gold || gold > static_cast<DWORD>(std::numeric_limits<int>::max()))
 		return false;
-	}
 
-	if (!it->second->Bet(c_pszLogin, dwGold, dwGuild))
-	{
-		sys_log(0, "WAR_RESERVE: Bet: cannot bet id %u, login %s, gold %u, guild %u", dwID, c_pszLogin, dwGold, dwGuild);
-		snprintf(szQuery, sizeof(szQuery), "INSERT INTO item_award (login, vnum, socket0, given_time) VALUES('%s', %d, %u, NOW())",
-				c_pszLogin, ITEM_ELK_VNUM, dwGold);
-		CDBManager::instance().AsyncQuery(szQuery);
-		return false;
-	}
+	const auto reserve = m_map_kWarReserve.find(id);
+	if (reserve != m_map_kWarReserve.end() && reserve->second->Bet(login, gold, guild))
+		return true;
 
-	return true;
+	RefundWarBet(login, gold);
+	return false;
 }
 
 void CGuildManager::CancelWar(DWORD GID1, DWORD GID2)
@@ -1152,25 +1235,63 @@ void CGuildManager::CancelWar(DWORD GID1, DWORD GID2)
 	RemoveWar(GID1, GID2);
 }
 
-bool CGuildManager::ChangeMaster(DWORD dwGID, DWORD dwFrom, DWORD dwTo)
+void CGuildManager::ChangeMaster(const TPacketChangeGuildMaster& request)
 {
-	itertype(m_map_kGuild) iter = m_map_kGuild.find(dwGID);
+	const DWORD guildId = request.dwGuildID;
+	const DWORD oldMaster = request.idFrom;
+	const DWORD newMaster = request.idTo;
+	if (!guildId || !oldMaster || !newMaster || oldMaster == newMaster)
+		return;
 
-	if (iter == m_map_kGuild.end())
-		return false;
+	const auto query = fmt::format(R"sql(
+BEGIN NOT ATOMIC
+    DECLARE current_master INT UNSIGNED DEFAULT NULL;
+    DECLARE old_member INT UNSIGNED DEFAULT NULL;
+    DECLARE new_member INT UNSIGNED DEFAULT NULL;
+    DECLARE changed INT DEFAULT 0;
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+    START TRANSACTION;
+    SELECT master INTO current_master FROM guild{0} WHERE id={1} FOR UPDATE;
+    IF current_master={2} THEN
+        SELECT pid INTO old_member FROM guild_member{0} WHERE guild_id={1} AND pid={2} FOR UPDATE;
+        SELECT pid INTO new_member FROM guild_member{0} WHERE guild_id={1} AND pid={3} FOR UPDATE;
+        IF old_member IS NOT NULL AND new_member IS NOT NULL THEN
+            UPDATE guild{0} SET master={3} WHERE id={1};
+            UPDATE guild_member{0} SET grade=CASE pid WHEN {3} THEN 1 ELSE 15 END
+                WHERE guild_id={1} AND pid IN ({2},{3});
+            SET changed=1;
+        END IF;
+    END IF;
+    COMMIT;
+    SELECT changed;
+END)sql", GetTablePostfix(), guildId, oldMaster, newMaster);
+	const auto acknowledge = [guildId](SQLMsg& result)
+	{
+		if (const auto row = FirstQueryRow(result); row && row[0] && row[0][0] == '1')
+		{
+			TPacketChangeGuildMaster response{};
+			response.dwGuildID = guildId;
+			CClientManager::instance().ForwardPacket(HEADER_DG_ACK_CHANGE_GUILD_MASTER, &response, sizeof(response));
+		}
+		else if (result.uiSQLErrno)
+			sys_err("Cannot confirm leadership update for guild %u", guildId);
+	};
+	CDBManager::instance().ReturnQuery(query, [acknowledge, guildId, oldMaster, newMaster](SQLMsg& result)
+	{
+		if (!LostQueryReply(result.uiSQLErrno))
+		{
+			acknowledge(result);
+			return;
+		}
 
-	char szQuery[1024];
-
-	snprintf(szQuery, sizeof(szQuery), "UPDATE guild%s SET master=%u WHERE id=%u", GetTablePostfix(), dwTo, dwGID);
-	CDBManager::instance().DirectQuery(szQuery);
-
-	snprintf(szQuery, sizeof(szQuery), "UPDATE guild_member%s SET grade=1 WHERE pid=%u", GetTablePostfix(), dwTo);
-	CDBManager::instance().DirectQuery(szQuery);
-
-	snprintf(szQuery, sizeof(szQuery), "UPDATE guild_member%s SET grade=15 WHERE pid=%u", GetTablePostfix(), dwFrom);
-	CDBManager::instance().DirectQuery(szQuery);
-
-	return true;
+		const auto verify = fmt::format(
+			"SELECT EXISTS(SELECT 1 FROM guild{0} g "
+			"JOIN guild_member{0} m1 ON m1.guild_id=g.id AND m1.pid={2} AND m1.grade=15 "
+			"JOIN guild_member{0} m2 ON m2.guild_id=g.id AND m2.pid={3} AND m2.grade=1 "
+			"WHERE g.id={1} AND g.master={3})",
+			GetTablePostfix(), guildId, oldMaster, newMaster);
+		CDBManager::instance().ReturnQuery(verify, acknowledge);
+	});
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////
@@ -1180,11 +1301,9 @@ CGuildWarReserve::CGuildWarReserve(const TGuildWarReserve & rTable)
 {
 	thecore_memcpy(&m_data, &rTable, sizeof(TGuildWarReserve));
 	m_iLastNoticeMin = -1;
-
-	Initialize();
 }
 
-void CGuildWarReserve::Initialize()
+void CGuildWarReserve::LoadBetsAtStartup()
 {
 	char szQuery[256];
 	snprintf(szQuery, sizeof(szQuery), "SELECT login, guild, gold FROM guild_war_bet WHERE war_id=%u", m_data.dwID);
@@ -1239,62 +1358,101 @@ void CGuildWarReserve::OnSetup(CPeer * peer)
 	}
 }
 
-bool CGuildWarReserve::Bet(const char * pszLogin, DWORD dwGold, DWORD dwGuild)
+bool CGuildWarReserve::Bet(const char* login, DWORD gold, DWORD guildId)
 {
-	char szQuery[1024];
-
-	if (m_data.dwGuildFrom != dwGuild && m_data.dwGuildTo != dwGuild)
-	{
-		sys_log(0, "GuildWarReserve::Bet: invalid guild id");
+	if ((guildId != m_data.dwGuildFrom && guildId != m_data.dwGuildTo) || m_data.bStarted ||
+		m_startPending || m_data.dwTime <= CClientManager::instance().GetCurrentTime() ||
+		mapBet.count(login) || m_pendingBets.size() >= 64 || !m_pendingBets.insert(login).second)
 		return false;
-	}
 
-	if (m_data.bStarted)
+	auto& db = CDBManager::instance();
+	char escaped[LOGIN_MAX_LEN * 2 + 1];
+	db.EscapeString(escaped, login, static_cast<unsigned long>(strlen(login)));
+	const auto query = fmt::format(R"sql(
+BEGIN NOT ATOMIC
+    DECLARE first_guild INT UNSIGNED DEFAULT NULL;
+    DECLARE second_guild INT UNSIGNED DEFAULT NULL;
+    DECLARE war_started INT DEFAULT NULL;
+    DECLARE war_end DATETIME DEFAULT NULL;
+    DECLARE total_from BIGINT UNSIGNED DEFAULT 0;
+    DECLARE total_to BIGINT UNSIGNED DEFAULT 0;
+    DECLARE accepted INT DEFAULT 0;
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+    START TRANSACTION;
+    SELECT guild1,guild2,started,time,bet_from,bet_to
+        INTO first_guild,second_guild,war_started,war_end,total_from,total_to
+        FROM guild_war_reservation WHERE id={0} AND winner=-1 FOR UPDATE;
+    IF war_started=0 AND war_end>NOW() AND {2} IN(first_guild,second_guild)
+        AND total_from+total_to+{3} <= 2147483647
+        AND NOT EXISTS (SELECT 1 FROM guild_war_bet WHERE war_id={0} AND login='{1}') THEN
+        INSERT INTO guild_war_bet(war_id,login,guild,gold) VALUES({0},'{1}',{2},{3});
+        SET total_from=total_from+IF(first_guild={2},{3},0);
+        SET total_to=total_to+IF(second_guild={2},{3},0);
+        UPDATE guild_war_reservation SET bet_from=total_from,bet_to=total_to WHERE id={0};
+        SET accepted=1;
+    END IF;
+    COMMIT;
+    SELECT accepted,total_from,total_to;
+END)sql", m_data.dwID, escaped, guildId, gold);
+	db.ReturnQuery(query, [this, name = std::string(login), guildId, gold](SQLMsg& result)
 	{
-		sys_log(0, "GuildWarReserve::Bet: war is already started");
-		return false;
-	}
-
-	if (mapBet.contains(pszLogin))
-	{
-		sys_log(0, "GuildWarReserve::Bet: failed. already bet");
-		return false;
-	}
-
-	snprintf(szQuery, sizeof(szQuery),
-			"INSERT INTO guild_war_bet (war_id, login, gold, guild) VALUES(%u, '%s', %u, %u)",
-			m_data.dwID, pszLogin, dwGold, dwGuild);
-
-	const auto pmsg(CDBManager::instance().DirectQuery(szQuery));
-	if (pmsg->Get()->uiAffectedRows == 0 || pmsg->Get()->uiAffectedRows == (uint32_t)-1)
-	{
-		sys_log(0, "GuildWarReserve::Bet: failed. cannot insert row to guild_war_bet table");
-		return false;
-	}
-
-	if (m_data.dwGuildFrom == dwGuild)
-		m_data.dwBetFrom += dwGold;
-	else
-		m_data.dwBetTo += dwGold;
-
-	CClientManager::instance().ForwardPacket(HEADER_DG_GUILD_WAR_RESERVE_ADD, &m_data, sizeof(TGuildWarReserve));
-
-	snprintf(szQuery, sizeof(szQuery), "UPDATE guild_war_reservation SET bet_from=%u,bet_to=%u WHERE id=%u",
-			m_data.dwBetFrom, m_data.dwBetTo, m_data.dwID);
-
-	CDBManager::instance().AsyncQuery(szQuery);
-
-	sys_log(0, "GuildWarReserve::Bet: success. %s %u war_id %u bet %u : %u", pszLogin, dwGuild, m_data.dwID, m_data.dwBetFrom, m_data.dwBetTo);
-	mapBet.emplace(pszLogin, std::make_pair(dwGuild, dwGold));
-
-	TPacketGDGuildWarBet pckBet;
-	pckBet.dwWarID = m_data.dwID;
-	strlcpy(pckBet.szLogin, pszLogin, sizeof(pckBet.szLogin));
-	pckBet.dwGuild = dwGuild;
-	pckBet.dwGold = dwGold;
-
-	CClientManager::instance().ForwardPacket(HEADER_DG_GUILD_WAR_BET, &pckBet, sizeof(TPacketGDGuildWarBet));
+		CompleteBet(name, guildId, gold, result);
+	});
 	return true;
+}
+
+void CGuildWarReserve::CompleteBet(const std::string& login, DWORD guildId, DWORD gold, SQLMsg& result)
+{
+	if (LostQueryReply(result.uiSQLErrno))
+	{
+		auto& db = CDBManager::instance();
+		char escaped[LOGIN_MAX_LEN * 2 + 1];
+		db.EscapeString(escaped, login.data(), static_cast<unsigned long>(login.size()));
+		const auto verify = fmt::format(
+			"SELECT 1,r.bet_from,r.bet_to FROM guild_war_bet b JOIN guild_war_reservation r ON r.id=b.war_id "
+			"WHERE b.war_id={} AND b.login='{}' AND b.guild={} AND b.gold={}",
+			m_data.dwID, escaped, guildId, gold);
+		db.ReturnQuery(verify, [this, login, guildId, gold](SQLMsg& recovered)
+		{
+			if (recovered.uiSQLErrno)
+			{
+				sys_err("Cannot confirm bet for war %u after SQL connection loss", m_data.dwID);
+				return;
+			}
+			CompleteBet(login, guildId, gold, recovered);
+		});
+		return;
+	}
+
+	m_pendingBets.erase(login);
+	const auto row = FirstQueryRow(result);
+	if (!row || row[0][0] != '1')
+	{
+		RefundWarBet(login, gold);
+		return;
+	}
+
+	DWORD from = 0, to = 0;
+	str_to_number(from, row[1]);
+	str_to_number(to, row[2]);
+	PublishBet(login, guildId, gold, from, to);
+}
+
+void CGuildWarReserve::PublishBet(const std::string& login, DWORD guildId, DWORD gold, DWORD totalFrom, DWORD totalTo)
+{
+	m_data.dwBetFrom = std::max(m_data.dwBetFrom, static_cast<decltype(m_data.dwBetFrom)>(totalFrom));
+	m_data.dwBetTo = std::max(m_data.dwBetTo, static_cast<decltype(m_data.dwBetTo)>(totalTo));
+	mapBet.emplace(login, std::make_pair(guildId, gold));
+
+	auto& manager = CClientManager::instance();
+	manager.ForwardPacket(HEADER_DG_GUILD_WAR_RESERVE_ADD, &m_data, sizeof(m_data));
+
+	TPacketGDGuildWarBet bet{};
+	bet.dwWarID = m_data.dwID;
+	strlcpy(bet.szLogin, login.c_str(), sizeof(bet.szLogin));
+	bet.dwGuild = guildId;
+	bet.dwGold = gold;
+	manager.ForwardPacket(HEADER_DG_GUILD_WAR_BET, &bet, sizeof(bet));
 }
 
 //

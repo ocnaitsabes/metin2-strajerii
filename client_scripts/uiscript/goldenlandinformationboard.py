@@ -61,7 +61,7 @@ window = {
 			"x" : 54,
 			"y" : 99,
 			
-			## ³ª°¡±â
+			## Â³ÂªÂ°Â¡Â±Ã¢
 			"tooltip_text"	: uiScriptLocale.GOLDEN_LAND_STAGE_EXIT_BUTTON,
 			"tooltip_x"		: 0,
 			"tooltip_y"		: 32,

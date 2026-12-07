@@ -133,7 +133,10 @@ class CGuildWarReserve
     public:
 	CGuildWarReserve(const TGuildWarReserve& rTable);
 
-	void Initialize();
+	void LoadBetsAtStartup();
+	bool HasPendingBets() const { return !m_pendingBets.empty(); }
+	bool StartPending() const { return m_startPending; }
+	void SetStartPending(bool pending) { m_startPending = pending; }
 
 	TGuildWarReserve & GetDataRef()
 	{
@@ -149,7 +152,10 @@ class CGuildWarReserve
 	void	SetLastNoticeMin(int iMin) { m_iLastNoticeMin = iMin; }
 
     private:
-	CGuildWarReserve();
+	void CompleteBet(const std::string& login, DWORD guildId, DWORD gold, SQLMsg& result);
+	void PublishBet(const std::string& login, DWORD guildId, DWORD gold, DWORD totalFrom, DWORD totalTo);
+	std::set<std::string> m_pendingBets;
+	bool m_startPending = false;
 
 	TGuildWarReserve				m_data;
 	// <login, <guild, gold>>
@@ -195,7 +201,7 @@ class CGuildManager : public singleton<CGuildManager>
 	void	WithdrawMoney(CPeer* peer, DWORD dwGuild, INT lGold);
 	void	WithdrawMoneyReply(DWORD dwGuild, BYTE bGiveSuccess, INT lGold);
 
-	void	MoneyChange(DWORD dwGuild, DWORD dwGold) const;
+	void	MoneyChange(DWORD dwGuild, DWORD dwGold, int delta = 0);
 
 	void	QueryRanking() const;
 	void	ResultRanking(MYSQL_RES * pRes);
@@ -204,16 +210,21 @@ class CGuildManager : public singleton<CGuildManager>
 	// Reserve War
 
 	void	BootReserveWar();
-	bool	ReserveWar(TPacketGuildWar * p);
+	void	ReserveWar(const TPacketGuildWar& request);
 	void	ProcessReserveWar();
 	bool	Bet(DWORD dwID, const char * c_pszLogin, DWORD dwGold, DWORD dwGuild);
 
 	void	CancelWar(DWORD GID1, DWORD GID2);
 
-	bool	ChangeMaster(DWORD dwGID, DWORD dwFrom, DWORD dwTo);
+	void	ChangeMaster(const TPacketChangeGuildMaster& request);
 
     private:
 	void ParseResult(SQLResult * pRes);
+	int ReservedGold(DWORD guildId) const;
+	void InsertReservedWar(TPacketGuildWar request, TGuildWarReserve data);
+	void CompleteReservedWar(TPacketGuildWar request, TGuildWarReserve data, SQLMsg& result);
+	void FinishReservedWar(TPacketGuildWar request, TGuildWarReserve data);
+	std::map<DWORD, int> m_pendingWarGold;
 
 	void RemoveWar(DWORD GID1, DWORD GID2);	// erase war from m_WarMap and set end on priority queue
 

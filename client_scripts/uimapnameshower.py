@@ -156,7 +156,7 @@ class MapNameShower(ui.ExpandedImageBox):
 			return 7
 		return	0
 	def ShowMapName(self, mapName, x, y):
-		if not self.MAP_NAME_IMAGE.has_key(mapName):
+		if not (mapName in self.MAP_NAME_IMAGE):
 			print(" [ERROR] - There is no map name image", mapName)
 			return
 

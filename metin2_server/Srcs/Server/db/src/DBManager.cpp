@@ -135,6 +135,13 @@ void CDBManager::ReturnQuery(const char * c_pszQuery, int iType, IDENT dwIdent, 
 	++g_query_count[0];
 }
 
+void CDBManager::ReturnQuery(const std::string& query, std::function<void(SQLMsg&)> callback, int slot) const
+{
+	assert(slot >= 0 && slot < SQL_MAX_NUM);
+	m_mainSQL[slot]->ReturnQuery(query, std::move(callback));
+	++g_query_count[0];
+}
+
 void CDBManager::AsyncQuery(const char * c_pszQuery, int iSlot) const
 {
 	assert(iSlot < SQL_MAX_NUM);

@@ -52,7 +52,7 @@ def GetGVGKey(srcGuildID, dstGuildID):
 	maxID = max(srcGuildID, dstGuildID)
 	return minID*1000 + maxID
 def unsigned32(n):
-	return n & 0xFFFFFFFFL
+	return n & 0xFFFFFFFF
 
 class DeclareGuildWarDialog(ui.ScriptWindow):
 
@@ -2188,7 +2188,7 @@ class BuildGuildBuildingWindow(ui.ScriptWindow):
 		self.__CreateWallBlock(lineBlock, line_startX+line_width*3, eyPos)
 		for i in xrange(X_SIZE_STEP):
 			self.__CreateWallBlock(lineBlock, line_startX+line_width*(3+i+1), eyPos)
-		for i in xrange(X_SIZE_STEP/2):
+		for i in range(X_SIZE_STEP // 2):
 			self.__CreateWallBlock(lineBlock, door_minX - line_maxX - line_width*i, syPos)
 			self.__CreateWallBlock(lineBlock, door_maxX - line_minX + line_width*i, syPos)
 		for i in xrange(Y_SIZE_STEP):

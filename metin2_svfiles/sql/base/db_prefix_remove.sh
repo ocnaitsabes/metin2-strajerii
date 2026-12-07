@@ -1,10 +1,10 @@
 #!/bin/sh
 
 # MySQL connection details
-DB_USER="root"
-DB_PASSWORD="password"
-DB_OLD_PREFIX="srv1_"
-DB_NEW_PREFIX=""
+DB_USER="${DB_USER:-root}"
+: "${DB_PASSWORD:?Set DB_PASSWORD in the environment before running this script}"
+DB_OLD_PREFIX="${DB_OLD_PREFIX:-srv1_}"
+DB_NEW_PREFIX="${DB_NEW_PREFIX:-}"
 
 echo "### duplicating the ${DB_OLD_PREFIX}XXX databases to ${DB_NEW_PREFIX}XXX"
 mysql -u"$DB_USER" -p"$DB_PASSWORD" -e "CREATE DATABASE IF NOT EXISTS ${DB_NEW_PREFIX}account;"

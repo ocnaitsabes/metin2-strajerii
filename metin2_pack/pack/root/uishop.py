@@ -142,6 +142,13 @@ class ShopDialog(ui.ScriptWindow):
 
 	@ui.WindowDestroy
 	def Destroy(self):
+		if getattr(self, "smallRadioButtonGroup", None):
+			self.smallRadioButtonGroup.Destroy()
+		if getattr(self, "middleRadioButtonGroup", None):
+			self.middleRadioButtonGroup.Destroy()
+		self.smallRadioButtonGroup = None
+		self.middleRadioButtonGroup = None
+
 		self.ClearDictionary()
 
 		self.tooltipItem = 0
@@ -154,8 +161,6 @@ class ShopDialog(ui.ScriptWindow):
 		self.popup = None
 		self.xShopStart = 0
 		self.yShopStart = 0
-		self.smallRadioButtonGroup = None
-		self.middleRadioButtonGroup = None
 
 	def Open(self, vid):
 		isPrivateShop = False

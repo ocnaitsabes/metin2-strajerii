@@ -1,11 +1,16 @@
+import importlib.util
+import os
 import sys
+
 libpath = '..\\..\\Extern\\Py2Lib\\lib'
 sys.path.append(libpath)
 
 #import utils
-import imp
-fp, pathname, description = imp.find_module('utils', [libpath])
-utils = imp.load_module('utils', fp, pathname, description)
+utils_spec = importlib.util.spec_from_file_location('utils', os.path.join(libpath, 'utils.py'))
+if utils_spec is None or utils_spec.loader is None:
+	raise ImportError('Cannot locate utils.py in ' + libpath)
+utils = importlib.util.module_from_spec(utils_spec)
+utils_spec.loader.exec_module(utils)
 import cythonizer
 
 pys = utils.findMatchedFiles(".", "*.py")

@@ -92,7 +92,7 @@ window = {
 						},
 					),
 				},
-				# ֱ¦±¹ ְּ¸§
+				# ֳֲ¦ֲ±ֲ¹ ֳ€ֳֲ¸ֲ§
 				{
 					"name" : "empire_window", "type" : "window",
 					"x" : 0, "y" : 0,

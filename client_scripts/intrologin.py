@@ -895,8 +895,8 @@ class LoginWindow(ui.ScriptWindow):
 
 		self.loginInfo = True
 
-		from xml.dom.minidom import parse
 		try:
+			from xml.dom.minidom import parse
 			f = old_open(loginInfoFileName, "r")
 			dom = parse(f)
 		except:
@@ -916,7 +916,7 @@ class LoginWindow(ui.ScriptWindow):
 		try:
 			matched = False
 
-			for k, v in serverInfo.REGION_DICT[0].iteritems():
+			for k, v in serverInfo.REGION_DICT[0].items():
 				if v["name"] == server_name:
 					account_addr = serverInfo.REGION_AUTH_SERVER_DICT[0][k]["ip"]
 					account_port = serverInfo.REGION_AUTH_SERVER_DICT[0][k]["port"]
@@ -1120,7 +1120,7 @@ class LoginWindow(ui.ScriptWindow):
 	def __RefreshServerList(self):
 		regionID = self.__GetRegionID()
 
-		if not serverInfo.REGION_DICT.has_key(regionID):
+		if not (regionID in serverInfo.REGION_DICT):
 			return
 
 		self.serverList.ClearItem()
@@ -1227,11 +1227,11 @@ class LoginWindow(ui.ScriptWindow):
 		regionID = self.__GetRegionID()
 		serverID = self.__GetServerID()
 
-		if (not serverInfo.REGION_DICT.has_key(regionID)):
+		if (not (regionID in serverInfo.REGION_DICT)):
 			self.PopupNotifyMessage(localeInfo.CHANNEL_SELECT_REGION)
 			return
 
-		if (not serverInfo.REGION_DICT[regionID].has_key(serverID)):
+		if (not (serverID in serverInfo.REGION_DICT[regionID])):
 			self.PopupNotifyMessage(localeInfo.CHANNEL_SELECT_SERVER)
 			return
 
@@ -1252,11 +1252,11 @@ class LoginWindow(ui.ScriptWindow):
 		serverID = self.__GetServerID()
 		channelID = self.__GetChannelID()
 
-		if (not serverInfo.REGION_DICT.has_key(regionID)):
+		if (not (regionID in serverInfo.REGION_DICT)):
 			self.PopupNotifyMessage(localeInfo.CHANNEL_SELECT_REGION)
 			return
 
-		if (not serverInfo.REGION_DICT[regionID].has_key(serverID)):
+		if (not (serverID in serverInfo.REGION_DICT[regionID])):
 			self.PopupNotifyMessage(localeInfo.CHANNEL_SELECT_SERVER)
 			return
 

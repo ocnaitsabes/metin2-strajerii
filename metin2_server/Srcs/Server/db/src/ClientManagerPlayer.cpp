@@ -1,4 +1,8 @@
 #include "stdafx.h"
+#include <chrono>
+#include <deque>
+#include <unordered_set>
+#include <fmt/fmt.h>
 
 #include "ClientManager.h"
 
@@ -210,6 +214,12 @@ void CClientManager::PutPlayerCache(TPlayerTable * pNew)
  */
 void CClientManager::QUERY_PLAYER_LOAD(CPeer * peer, DWORD dwHandle, TPlayerLoadPacket * packet)
 {
+	if (m_deletingPlayers.count(packet->player_id))
+	{
+		peer->EncodeHeader(HEADER_DG_PLAYER_LOAD_FAILED, dwHandle, 0);
+		return;
+	}
+
 	CPlayerTableCache * c;
 	TPlayerTable * pTab;
 
@@ -763,386 +773,249 @@ void CClientManager::QUERY_PLAYER_SAVE(CPeer * peer, DWORD dwHandle, TPlayerTabl
 	if (g_test_server)
 		sys_log(0, "PLAYER_SAVE: %s", pkTab->name);
 
-	PutPlayerCache(pkTab);
+	if (!m_deletingPlayers.count(pkTab->id))
+		PutPlayerCache(pkTab);
 }
 
-typedef std::map<DWORD, time_t> time_by_id_map_t;
-static time_by_id_map_t s_createTimeByAccountID;
-
-/*
- * PLAYER CREATE
- */
-void CClientManager::__QUERY_PLAYER_CREATE(CPeer *peer, DWORD dwHandle, TPlayerCreatePacket* packet) const
+namespace
 {
-	char	queryStr[QUERY_MAX_LEN];
-	int		queryLen;
-	int		player_id;
+using CreateClock = std::chrono::steady_clock;
+constexpr size_t MaxPendingCharacterCreates = 64;
+constexpr auto CharacterCreateCooldown = std::chrono::seconds(30);
+std::unordered_set<DWORD> pendingCharacterCreates;
+std::unordered_set<DWORD> accountsOnCreateCooldown;
+std::deque<std::pair<CreateClock::time_point, DWORD>> createCooldowns;
+}
 
-	const auto it = s_createTimeByAccountID.find(packet->account_id);
-
-	if (it != s_createTimeByAccountID.end())
+void CClientManager::__QUERY_PLAYER_CREATE(CPeer* peer, DWORD handle, TPlayerCreatePacket* packet)
+{
+	const auto now = CreateClock::now();
+	while (!createCooldowns.empty() && createCooldowns.front().first <= now)
 	{
-		const time_t curtime = time(nullptr);
-
-		if (curtime - it->second < 30)
-		{
-			peer->EncodeHeader(HEADER_DG_PLAYER_CREATE_FAILED, dwHandle, 0);
-			return;
-		}
+		accountsOnCreateCooldown.erase(createCooldowns.front().second);
+		createCooldowns.pop_front();
 	}
 
-	queryLen = snprintf(queryStr, sizeof(queryStr),
-			"SELECT pid%u FROM player_index%s WHERE id=%d", packet->account_index + 1, GetTablePostfix(), packet->account_id);
-
-	const auto pMsg0(CDBManager::instance().DirectQuery(queryStr));
-	if (pMsg0->Get()->uiNumRows != 0)
+	const DWORD accountId = packet->account_id;
+	const auto& player = packet->player_table;
+	const auto* nameEnd = static_cast<const char*>(memchr(player.name, '\0', sizeof(player.name)));
+	if (packet->account_index >= PLAYER_PER_ACCOUNT || !nameEnd || nameEnd == player.name ||
+		pendingCharacterCreates.size() >= MaxPendingCharacterCreates ||
+		accountsOnCreateCooldown.count(accountId) || !pendingCharacterCreates.insert(accountId).second)
 	{
-		if (!pMsg0->Get()->pSQLResult)
-		{
-			peer->EncodeHeader(HEADER_DG_PLAYER_CREATE_FAILED, dwHandle, 0);
-			return;
-		}
-
-		const MYSQL_ROW row = mysql_fetch_row(pMsg0->Get()->pSQLResult);
-
-		DWORD dwPID = 0; str_to_number(dwPID, row[0]);
-		if (row[0] && dwPID > 0)
-		{
-			peer->EncodeHeader(HEADER_DG_PLAYER_CREATE_ALREADY, dwHandle, 0);
-			sys_log(0, "ALREADY EXIST AccountChrIdx %d ID %d", packet->account_index, dwPID);
-			return;
-		}
-	}
-	else
-	{
-		peer->EncodeHeader(HEADER_DG_PLAYER_CREATE_FAILED, dwHandle, 0);
+		peer->EncodeHeader(HEADER_DG_PLAYER_CREATE_FAILED, handle, 0);
 		return;
 	}
 
-	if (g_stLocale == "sjis")
-		snprintf(queryStr, sizeof(queryStr),
-			"SELECT COUNT(*) as count FROM player%s WHERE name='%s' collate sjis_japanese_ci",
-			GetTablePostfix(), packet->player_table.name);
-	else
-	snprintf(queryStr, sizeof(queryStr),
-			"SELECT COUNT(*) as count FROM player%s WHERE name='%s'", GetTablePostfix(), packet->player_table.name);
+	auto& db = CDBManager::instance();
+	char name[sizeof(player.name) * 2 + 1];
+	char skills[sizeof(player.skills) * 2 + 1];
+	char quickslot[sizeof(player.quickslot) * 2 + 1];
+	db.EscapeString(name, player.name, static_cast<unsigned long>(nameEnd - player.name));
+	db.EscapeString(skills, player.skills, sizeof(player.skills));
+	db.EscapeString(quickslot, player.quickslot, sizeof(player.quickslot));
 
-	const auto pMsg1(CDBManager::instance().DirectQuery(queryStr));
-	if (pMsg1->Get()->uiNumRows)
+	const std::string playerTable = std::string("player") + GetTablePostfix();
+	const std::string indexTable = std::string("player_index") + GetTablePostfix();
+	const auto slot = fmt::format("pid{}", packet->account_index + 1);
+	const auto nameValue = fmt::format("'{}'{}", name, g_stLocale == "sjis" ? " COLLATE sjis_japanese_ci" : "");
+	const auto values = fmt::format(
+		"{}, '{}', {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, 0, {}, 0, '{}', '{}'",
+		accountId, name, player.level, player.st, player.ht, player.dx, player.iq,
+		player.job, player.voice, player.dir, player.x, player.y, player.z,
+		player.hp, player.sp, player.sRandomHP, player.sRandomSP, player.stat_point,
+		player.stamina, player.part_base, player.part_base, player.gold, skills, quickslot);
+
+	// Under REPEATABLE READ the name lookup also locks the index gap for a free name.
+	// Keep the slot lock, insertion and slot update on one connection and in one transaction.
+	const auto query = fmt::format(R"sql(
+BEGIN NOT ATOMIC
+    DECLARE slot_pid INT UNSIGNED DEFAULT NULL;
+    DECLARE existing_name INT UNSIGNED DEFAULT NULL;
+    DECLARE new_pid INT UNSIGNED DEFAULT 0;
+    DECLARE create_status INT DEFAULT 0;
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+    SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+    START TRANSACTION;
+    SELECT {0} INTO slot_pid FROM {1} WHERE id={2} FOR UPDATE;
+    IF slot_pid = 0 THEN
+        SELECT id INTO existing_name FROM {3} WHERE name={4} LIMIT 1 FOR UPDATE;
+        IF existing_name IS NULL THEN
+            INSERT INTO {3}
+                (account_id,name,level,st,ht,dx,iq,job,voice,dir,x,y,z,hp,mp,random_hp,random_sp,
+                 stat_point,stamina,part_base,part_main,part_hair,gold,playtime,skill_level,quickslot)
+                VALUES ({5});
+            SET new_pid=LAST_INSERT_ID();
+            UPDATE {1} SET {0}=new_pid WHERE id={2} AND {0}=0;
+            IF ROW_COUNT() <> 1 THEN
+                SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Character slot update failed';
+            END IF;
+            SET create_status=2;
+        ELSE
+            SET create_status=1;
+        END IF;
+    ELSEIF slot_pid IS NOT NULL THEN
+        SET create_status=1;
+    END IF;
+    COMMIT;
+    SELECT create_status, new_pid;
+END)sql", slot, indexTable, accountId, playerTable, nameValue, values);
+
+	TPacketDGCreateSuccess response{};
+	response.bAccountCharacterIndex = packet->account_index;
+	strlcpy(response.player.szName, player.name, sizeof(response.player.szName));
+	response.player.byJob = player.job;
+	response.player.byLevel = 1;
+	response.player.byST = player.st;
+	response.player.byHT = player.ht;
+	response.player.byDX = player.dx;
+	response.player.byIQ = player.iq;
+	response.player.wMainPart = player.part_base;
+	response.player.x = player.x;
+	response.player.y = player.y;
+
+	db.ReturnQuery(query, [this, handle, accountId, peerId = peer->GetHandle(), response](SQLMsg& message) mutable
 	{
-		if (!pMsg1->Get()->pSQLResult)
+		pendingCharacterCreates.erase(accountId);
+		auto* result = message.Get();
+		MYSQL_ROW row = !message.uiSQLErrno && result && result->pSQLResult ? mysql_fetch_row(result->pSQLResult) : nullptr;
+		unsigned int status = 0;
+		if (row && row[0] && row[1])
 		{
-			peer->EncodeHeader(HEADER_DG_PLAYER_CREATE_FAILED, dwHandle, 0);
+			str_to_number(status, row[0]);
+			str_to_number(response.player.dwID, row[1]);
+		}
+
+		const bool created = status == 2 && response.player.dwID != 0;
+		if (created)
+		{
+			accountsOnCreateCooldown.insert(accountId);
+			createCooldowns.emplace_back(CreateClock::now() + CharacterCreateCooldown, accountId);
+		}
+
+		auto* target = GetPeer(peerId);
+		if (!target)
+			return;
+
+		if (!created)
+		{
+			target->EncodeHeader(status == 1 ? HEADER_DG_PLAYER_CREATE_ALREADY : HEADER_DG_PLAYER_CREATE_FAILED, handle, 0);
 			return;
 		}
 
-		const MYSQL_ROW row = mysql_fetch_row(pMsg1->Get()->pSQLResult);
-
-		if (*row[0] != '0')
-		{
-			sys_log(0, "ALREADY EXIST name %s, row[0] %s query %s", packet->player_table.name, row[0], queryStr);
-			peer->EncodeHeader(HEADER_DG_PLAYER_CREATE_ALREADY, dwHandle, 0);
-			return;
-		}
-	}
-	else
-	{
-		peer->EncodeHeader(HEADER_DG_PLAYER_CREATE_FAILED, dwHandle, 0);
-		return;
-	}
-
-	queryLen = snprintf(queryStr, sizeof(queryStr),
-			"INSERT INTO player%s "
-			"(id, account_id, name, level, st, ht, dx, iq, "
-			"job, voice, dir, x, y, z, "
-			"hp, mp, random_hp, random_sp, stat_point, stamina, part_base, part_main, part_hair,"
-			#ifdef ENABLE_ACCE_COSTUME_SYSTEM
-			"part_acce, "
-			#endif
-			" gold, playtime, "
-			"skill_level, quickslot) "
-			"VALUES(0, %u, '%s', %d, %d, %d, %d, %d, "
-			"%d, %d, %d, %d, %d, %d, %d, "
-			"%d, %d, %d, %d, %d, %d, %d, 0, "
-			#ifdef ENABLE_ACCE_COSTUME_SYSTEM
-			"0, "
-			#endif
-			"%d, 0, ",
-			GetTablePostfix(),
-			packet->account_id, packet->player_table.name, packet->player_table.level, packet->player_table.st, packet->player_table.ht, packet->player_table.dx, packet->player_table.iq,
-			packet->player_table.job, packet->player_table.voice, packet->player_table.dir, packet->player_table.x, packet->player_table.y, packet->player_table.z,
-			packet->player_table.hp, packet->player_table.sp, packet->player_table.sRandomHP, packet->player_table.sRandomSP, packet->player_table.stat_point, packet->player_table.stamina, packet->player_table.part_base, packet->player_table.part_base, packet->player_table.gold);
-
-	sys_log(0, "PlayerCreate accountid %d name %s level %d gold %d, st %d ht %d job %d",
-			packet->account_id,
-			packet->player_table.name,
-			packet->player_table.level,
-			packet->player_table.gold,
-			packet->player_table.st,
-			packet->player_table.ht,
-			packet->player_table.job);
-
-	static char text[4096 + 1];
-
-	CDBManager::instance().EscapeString(text, packet->player_table.skills, sizeof(packet->player_table.skills));
-	queryLen += snprintf(queryStr + queryLen, sizeof(queryStr) - queryLen, "'%s', ", text);
-	if (g_test_server)
-		sys_log(0, "Create_Player queryLen[%d] TEXT[%s]", queryLen, text);
-
-	CDBManager::instance().EscapeString(text, packet->player_table.quickslot, sizeof(packet->player_table.quickslot));
-	queryLen += snprintf(queryStr + queryLen, sizeof(queryStr) - queryLen, "'%s')", text);
-
-	const auto pMsg2(CDBManager::instance().DirectQuery(queryStr));
-	if (g_test_server)
-		sys_log(0, "Create_Player queryLen[%d] TEXT[%s]", queryLen, text);
-
-	if (pMsg2->Get()->uiAffectedRows <= 0)
-	{
-		peer->EncodeHeader(HEADER_DG_PLAYER_CREATE_ALREADY, dwHandle, 0);
-		sys_log(0, "ALREADY EXIST3 query: %s AffectedRows %lu", queryStr, pMsg2->Get()->uiAffectedRows);
-		return;
-	}
-
-	player_id = pMsg2->Get()->uiInsertID;
-
-	snprintf(queryStr, sizeof(queryStr), "UPDATE player_index%s SET pid%d=%d WHERE id=%d",
-			GetTablePostfix(), packet->account_index + 1, player_id, packet->account_id);
-
-	const auto pMsg3(CDBManager::instance().DirectQuery(queryStr));
-	if (pMsg3->Get()->uiAffectedRows <= 0)
-	{
-		sys_err("QUERY_ERROR: %s", queryStr);
-
-		snprintf(queryStr, sizeof(queryStr), "DELETE FROM player%s WHERE id=%d", GetTablePostfix(), player_id);
-		CDBManager::instance().DirectQuery(queryStr);
-
-		peer->EncodeHeader(HEADER_DG_PLAYER_CREATE_FAILED, dwHandle, 0);
-		return;
-	}
-
-	TPacketDGCreateSuccess pack{};
-
-	pack.bAccountCharacterIndex = packet->account_index;
-
-	pack.player.dwID			= player_id;
-	strlcpy(pack.player.szName, packet->player_table.name, sizeof(pack.player.szName));
-	pack.player.byJob			= packet->player_table.job;
-	pack.player.byLevel			= 1;
-	pack.player.dwPlayMinutes	= 0;
-	pack.player.byST			= packet->player_table.st;
-	pack.player.byHT			= packet->player_table.ht;
-	pack.player.byDX 			= packet->player_table.dx;
-	pack.player.byIQ			= packet->player_table.iq;
-	pack.player.wMainPart		= packet->player_table.part_base;
-	pack.player.x			= packet->player_table.x;
-	pack.player.y			= packet->player_table.y;
-
-	peer->EncodeHeader(HEADER_DG_PLAYER_CREATE_SUCCESS, dwHandle, sizeof(TPacketDGCreateSuccess));
-	peer->Encode(pack);
-
-	sys_log(0, "7 name %s job %d", pack.player.szName, pack.player.byJob);
-
-	s_createTimeByAccountID[packet->account_id] = time(nullptr);
+		target->EncodeHeader(HEADER_DG_PLAYER_CREATE_SUCCESS, handle, sizeof(response));
+		target->Encode(&response, sizeof(response));
+	});
 }
 
 /*
  * PLAYER DELETE
  */
-void CClientManager::__QUERY_PLAYER_DELETE(CPeer* peer, DWORD dwHandle, TPlayerDeletePacket* packet)
+void CClientManager::__QUERY_PLAYER_DELETE(CPeer* peer, DWORD handle, TPlayerDeletePacket* packet)
 {
-	if (!packet->login[0] || !packet->player_id || packet->account_index >= PLAYER_PER_ACCOUNT)
+	const auto fail = [peer, handle, slot = packet->account_index]()
+	{
+		peer->EncodeHeader(HEADER_DG_PLAYER_DELETE_FAILED, handle, 1);
+		peer->EncodeBYTE(slot);
+	};
+
+	const DWORD playerId = packet->player_id;
+	if (!packet->login[0] || !memchr(packet->login, '\0', sizeof(packet->login)) ||
+		!playerId || packet->account_index >= PLAYER_PER_ACCOUNT)
+	{
+		fail();
 		return;
+	}
 
-	CLoginData * ld = GetLoginDataByLogin(packet->login);
-
-	if (!ld)
+	auto* login = GetLoginDataByLogin(packet->login);
+	if (!login || login->IsPlay() || login->GetConnectedPeerHandle() != peer->GetHandle() ||
+		m_deletingPlayers.size() >= 64 || m_deletingPlayers.count(playerId))
 	{
-		peer->EncodeHeader(HEADER_DG_PLAYER_DELETE_FAILED, dwHandle, 1);
-		peer->EncodeBYTE(packet->account_index);
+		fail();
 		return;
 	}
 
-	const TAccountTable & r = ld->GetAccountRef();
-
-	// block for japan
-	if (g_stLocale != "sjis")
+	const auto& account = login->GetAccountRef();
+	if (g_stLocale != "sjis" && !IsChinaEventServer() &&
+		(strlen(account.social_id) < 7 ||
+		strncmp(packet->private_code, account.social_id + strlen(account.social_id) - 7, 7)))
 	{
-		if (!IsChinaEventServer())
-		{
-			if (strlen(r.social_id) < 7 || strncmp(packet->private_code, r.social_id + strlen(r.social_id) - 7, 7))
-			{
-				sys_log(0, "PLAYER_DELETE FAILED len(%d)", strlen(r.social_id));
-				peer->EncodeHeader(HEADER_DG_PLAYER_DELETE_FAILED, dwHandle, 1);
-				peer->EncodeBYTE(packet->account_index);
-				return;
-			}
-
-			CPlayerTableCache * pkPlayerCache = GetPlayerCache(packet->player_id);
-			if (pkPlayerCache)
-			{
-				const TPlayerTable * pTab = pkPlayerCache->Get();
-
-				if (pTab->level >= m_iPlayerDeleteLevelLimit)
-				{
-					sys_log(0, "PLAYER_DELETE FAILED LEVEL %u >= DELETE LIMIT %d", pTab->level, m_iPlayerDeleteLevelLimit);
-					peer->EncodeHeader(HEADER_DG_PLAYER_DELETE_FAILED, dwHandle, 1);
-					peer->EncodeBYTE(packet->account_index);
-					return;
-				}
-
-				if (pTab->level < m_iPlayerDeleteLevelLimitLower)
-				{
-					sys_log(0, "PLAYER_DELETE FAILED LEVEL %u < DELETE LIMIT %d", pTab->level, m_iPlayerDeleteLevelLimitLower);
-					peer->EncodeHeader(HEADER_DG_PLAYER_DELETE_FAILED, dwHandle, 1);
-					peer->EncodeBYTE(packet->account_index);
-					return;
-				}
-			}
-		}
+		fail();
+		return;
 	}
 
-	char szQuery[128];
-	snprintf(szQuery, sizeof(szQuery), "SELECT p.id, p.level, p.name FROM player_index%s AS i, player%s AS p WHERE pid%u=%u AND pid%u=p.id",
-			GetTablePostfix(), GetTablePostfix(), packet->account_index + 1, packet->player_id, packet->account_index + 1);
-
-	const auto pi = new ClientHandleInfo(dwHandle, packet->player_id);
-	pi->account_index = packet->account_index;
-
-	sys_log(0, "PLAYER_DELETE TRY: %s %d pid%d", packet->login, packet->player_id, packet->account_index + 1);
-	CDBManager::instance().ReturnQuery(szQuery, QID_PLAYER_DELETE, peer->GetHandle(), pi);
-}
-
-//
-
-//
-void CClientManager::__RESULT_PLAYER_DELETE(CPeer *peer, SQLMsg* msg)
-{
-	const auto qi = (CQueryInfo *) msg->pvUserData;
-	const auto pi = (ClientHandleInfo *) qi->pvData;
-
-	if (msg->Get() && msg->Get()->uiNumRows)
+	auto* cache = GetPlayerCache(playerId);
+	if (cache && ((!IsChinaEventServer() && cache->Get()->level >= m_iPlayerDeleteLevelLimit) ||
+		cache->Get()->level < m_iPlayerDeleteLevelLimitLower))
 	{
-		const MYSQL_ROW row = mysql_fetch_row(msg->Get()->pSQLResult);
-
-		DWORD dwPID = 0;
-		str_to_number(dwPID, row[0]);
-
-		int deletedLevelLimit = 0;
-		str_to_number(deletedLevelLimit, row[1]);
-
-		char szName[64];
-		strlcpy(szName, row[2], sizeof(szName));
-
-		if (deletedLevelLimit >= m_iPlayerDeleteLevelLimit && !IsChinaEventServer())
-		{
-			sys_log(0, "PLAYER_DELETE FAILED LEVEL %u >= DELETE LIMIT %d", deletedLevelLimit, m_iPlayerDeleteLevelLimit);
-			peer->EncodeHeader(HEADER_DG_PLAYER_DELETE_FAILED, pi->dwHandle, 1);
-			peer->EncodeBYTE(pi->account_index);
-			return;
-		}
-
-		if (deletedLevelLimit < m_iPlayerDeleteLevelLimitLower)
-		{
-			sys_log(0, "PLAYER_DELETE FAILED LEVEL %u < DELETE LIMIT %d", deletedLevelLimit, m_iPlayerDeleteLevelLimitLower);
-			peer->EncodeHeader(HEADER_DG_PLAYER_DELETE_FAILED, pi->dwHandle, 1);
-			peer->EncodeBYTE(pi->account_index);
-			return;
-		}
-
-		char queryStr[QUERY_MAX_LEN];
-
-		snprintf(queryStr, sizeof(queryStr), "INSERT INTO player%s_deleted SELECT * FROM player%s WHERE id=%d",
-				GetTablePostfix(), GetTablePostfix(), pi->player_id);
-		const auto pIns(CDBManager::instance().DirectQuery(queryStr));
-
-		if (pIns->Get()->uiAffectedRows == 0 || pIns->Get()->uiAffectedRows == (uint32_t)-1)
-		{
-			sys_log(0, "PLAYER_DELETE FAILED %u CANNOT INSERT TO player%s_deleted", dwPID, GetTablePostfix());
-
-			peer->EncodeHeader(HEADER_DG_PLAYER_DELETE_FAILED, pi->dwHandle, 1);
-			peer->EncodeBYTE(pi->account_index);
-			return;
-		}
-
-		sys_log(0, "PLAYER_DELETE SUCCESS %u", dwPID);
-
-		char account_index_string[16];
-
-		snprintf(account_index_string, sizeof(account_index_string), "player_id%d", m_iPlayerIDStart + pi->account_index);
-
-		const CPlayerTableCache * pkPlayerCache = GetPlayerCache(pi->player_id);
-
-		if (pkPlayerCache)
-		{
-			m_map_playerCache.erase(pi->player_id);
-			delete pkPlayerCache;
-		}
-
-		TItemCacheSet * pSet = GetItemCacheSet(pi->player_id);
-
-		if (pSet)
-		{
-			auto it = pSet->begin();
-
-			while (it != pSet->end())
-			{
-				CItemCache * pkItemCache = *it++;
-				DeleteItemCache(pkItemCache->Get()->id);
-			}
-
-			pSet->clear();
-			delete pSet;
-
-			m_map_pkItemCacheSetPtr.erase(pi->player_id);
-		}
-
-		snprintf(queryStr, sizeof(queryStr), "UPDATE player_index%s SET pid%u=0 WHERE pid%u=%d",
-				GetTablePostfix(),
-				pi->account_index + 1,
-				pi->account_index + 1,
-				pi->player_id);
-
-		const auto pMsg(CDBManager::instance().DirectQuery(queryStr));
-		if (pMsg->Get()->uiAffectedRows == 0 || pMsg->Get()->uiAffectedRows == (uint32_t)-1)
-		{
-			sys_log(0, "PLAYER_DELETE FAIL WHEN UPDATE account table");
-			peer->EncodeHeader(HEADER_DG_PLAYER_DELETE_FAILED, pi->dwHandle, 1);
-			peer->EncodeBYTE(pi->account_index);
-			return;
-		}
-
-		snprintf(queryStr, sizeof(queryStr), "DELETE FROM player%s WHERE id=%d", GetTablePostfix(), pi->player_id);
-		CDBManager::instance().DirectQuery(queryStr);
-
-		snprintf(queryStr, sizeof(queryStr), "DELETE FROM item%s WHERE owner_id=%d AND (`window` in ('INVENTORY','EQUIPMENT','DRAGON_SOUL_INVENTORY','BELT_INVENTORY'))", GetTablePostfix(), pi->player_id);
-		CDBManager::instance().DirectQuery(queryStr);
-
-		snprintf(queryStr, sizeof(queryStr), "DELETE FROM quest%s WHERE dwPID=%d", GetTablePostfix(), pi->player_id);
-		CDBManager::instance().AsyncQuery(queryStr);
-
-		snprintf(queryStr, sizeof(queryStr), "DELETE FROM affect%s WHERE dwPID=%d", GetTablePostfix(), pi->player_id);
-		CDBManager::instance().AsyncQuery(queryStr);
-
-		snprintf(queryStr, sizeof(queryStr), "DELETE FROM guild_member%s WHERE pid=%d", GetTablePostfix(), pi->player_id);
-		CDBManager::instance().AsyncQuery(queryStr);
-
-		// MYSHOP_PRICE_LIST
-		snprintf(queryStr, sizeof(queryStr), "DELETE FROM myshop_pricelist%s WHERE owner_id=%d", GetTablePostfix(), pi->player_id);
-		CDBManager::instance().AsyncQuery(queryStr);
-		// END_OF_MYSHOP_PRICE_LIST
-
-		snprintf(queryStr, sizeof(queryStr), "DELETE FROM messenger_list%s WHERE account='%s' OR companion='%s'", GetTablePostfix(), szName, szName);
-		CDBManager::instance().AsyncQuery(queryStr);
-
-		peer->EncodeHeader(HEADER_DG_PLAYER_DELETE_SUCCESS, pi->dwHandle, 1);
-		peer->EncodeBYTE(pi->account_index);
+		fail();
+		return;
 	}
-	else
+
+	m_deletingPlayers.insert(playerId);
+	// Cache flushes and the deletion use the same PLAYER worker.
+	if (cache)
 	{
-		sys_log(0, "PLAYER_DELETE FAIL NO ROW");
-		peer->EncodeHeader(HEADER_DG_PLAYER_DELETE_FAILED, pi->dwHandle, 1);
-		peer->EncodeBYTE(pi->account_index);
+		cache->Flush();
+		m_map_playerCache.erase(playerId);
+		delete cache;
 	}
+	FlushItemCacheSet(playerId);
+	DeleteLogoutPlayer(playerId);
+
+	const auto slot = fmt::format("pid{}", packet->account_index + 1);
+	const auto query = fmt::format(R"sql(
+BEGIN NOT ATOMIC
+    DECLARE saved_name VARCHAR(64) DEFAULT NULL;
+    DECLARE saved_level INT DEFAULT NULL;
+    DECLARE status_code INT DEFAULT 0;
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN ROLLBACK; RESIGNAL; END;
+    START TRANSACTION;
+    SELECT p.name,p.level INTO saved_name,saved_level FROM player{0} p JOIN player_index{0} i
+        ON i.id=p.account_id AND i.{1}=p.id WHERE p.id={2} AND i.id={3} FOR UPDATE;
+    IF saved_level IS NOT NULL AND ({4} OR saved_level < {5}) AND saved_level >= {6} THEN
+        INSERT INTO player{0}_deleted SELECT * FROM player{0} WHERE id={2};
+        UPDATE player_index{0} SET {1}=0 WHERE id={3} AND {1}={2};
+        IF ROW_COUNT() <> 1 THEN
+            SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Character slot could not be cleared';
+        END IF;
+        DELETE FROM player{0} WHERE id={2};
+        DELETE FROM item{0} WHERE owner_id={2}
+            AND `window` IN ('INVENTORY','EQUIPMENT','DRAGON_SOUL_INVENTORY','BELT_INVENTORY');
+        SET status_code=1;
+    END IF;
+    COMMIT;
+    SELECT status_code,saved_name;
+END)sql", GetTablePostfix(), slot, playerId, account.id, IsChinaEventServer() ? 1 : 0,
+		m_iPlayerDeleteLevelLimit, m_iPlayerDeleteLevelLimitLower);
+
+	CDBManager::instance().ReturnQuery(query, [this, handle, playerId,
+		slotIndex = packet->account_index, peerId = peer->GetHandle()](SQLMsg& message)
+	{
+		m_deletingPlayers.erase(playerId);
+		auto* result = message.Get();
+		const auto row = !message.uiSQLErrno && result && result->pSQLResult ? mysql_fetch_row(result->pSQLResult) : nullptr;
+		const bool deleted = row && row[0] && row[0][0] == '1' && row[1];
+		if (deleted)
+		{
+			auto& db = CDBManager::instance();
+			const auto* suffix = GetTablePostfix();
+			for (const char* table : {"quest", "affect"})
+				db.AsyncQuery(fmt::format("DELETE FROM {}{} WHERE dwPID={}", table, suffix, playerId).c_str());
+			db.AsyncQuery(fmt::format("DELETE FROM guild_member{} WHERE pid={}", suffix, playerId).c_str());
+			db.AsyncQuery(fmt::format("DELETE FROM myshop_pricelist{} WHERE owner_id={}", suffix, playerId).c_str());
+			char name[129];
+			db.EscapeString(name, row[1], static_cast<unsigned long>(strlen(row[1])));
+			db.AsyncQuery(fmt::format("DELETE FROM messenger_list{} WHERE account='{}' OR companion='{}'",
+				suffix, name, name).c_str());
+		}
+
+		if (auto* target = GetPeer(peerId))
+		{
+			target->EncodeHeader(deleted ? HEADER_DG_PLAYER_DELETE_SUCCESS : HEADER_DG_PLAYER_DELETE_FAILED, handle, 1);
+			target->EncodeBYTE(slotIndex);
+		}
+	});
 }
 
 void CClientManager::QUERY_ADD_AFFECT(CPeer * peer, TPacketGDAddAffect * p) const

@@ -77,7 +77,7 @@ window = {
 			"width"		: WINDOW_WIDTH,
 			"height"	: WINDOW_HEIGHT,
 			
-			## ½ÂºÎ ¿¹Ãø ÀÌº¥Æ®
+			## Â½Ã‚ÂºÃ Â¿Â¹ÃƒÃ¸ Ã€ÃŒÂºÂ¥Ã†Â®
 			"title"		: localeInfo.SPORTS_MATCH_EVENT_PREDICT_UI_TITLE,
 
 			"children" :
@@ -155,7 +155,7 @@ window = {
 							"rect" : (0.0, 0.0, MAIN_WINDOW_PATTERN_X_COUNT - 1, MAIN_WINDOW_PATTERN_Y_COUNT),
 						},
 
-						## °¡·Î °æ°è ¶óÀÎ
+						## Â°Â¡Â·Ã Â°Ã¦Â°Ã¨ Â¶Ã³Ã€Ã
 						{
 							"name" : "line_window_horizontal_boundary_left_line",
 							"type" : "image",
@@ -236,7 +236,7 @@ window = {
 					],
 				},
 
-				## ¼³¸í window
+				## Â¼Â³Â¸Ã­ window
 				{
 					"name"		: "description_window",
 					"type"		: "window",
@@ -276,7 +276,7 @@ window = {
 					],
 				},
 
-				## ÆÀ Á¤º¸ ¸®½ºÆ® window
+				## Ã†Ã€ ÃÂ¤ÂºÂ¸ Â¸Â®Â½ÂºÃ†Â® window
 				{
 					"name"		: "team_list_window",
 					"type"		: "window",
@@ -302,10 +302,10 @@ window = {
 							
 					#		"image"		: SPORTS_MATCH_EVENT_PATH + "team_bg.sub",
 
-					#		# ÆÀ ÀÌ¹ÌÁö
-					#		# ÆÀ ¸íÄª
-					#		# ÀÀ¿ø È½¼ö
-					#		# ¹öÆ°
+					#		# Ã†Ã€ Ã€ÃŒÂ¹ÃŒÃÃ¶
+					#		# Ã†Ã€ Â¸Ã­Ã„Âª
+					#		# Ã€Ã€Â¿Ã¸ ÃˆÂ½Â¼Ã¶
+					#		# Â¹Ã¶Ã†Â°
 							
 					#	},
 
@@ -403,7 +403,7 @@ window = {
 					#],
 				},
 
-				## ÆäÀÌÁö ÀÌµ¿ ¹öÆ° ¿µ¿ª window
+				## Ã†Ã¤Ã€ÃŒÃÃ¶ Ã€ÃŒÂµÂ¿ Â¹Ã¶Ã†Â° Â¿ÂµÂ¿Âª window
 				{
 					"name"		: "page_button_window",
 					"type"		: "window",
@@ -429,7 +429,7 @@ window = {
 							"over_image" 	: "d:/ymir work/ui/privatesearch/private_first_prev_btn_02.sub",
 							"down_image" 	: "d:/ymir work/ui/privatesearch/private_first_prev_btn_01.sub",
 						},
-						## ÀÌÀü ¹öÆ° 10*10
+						## Ã€ÃŒÃ€Ã¼ Â¹Ã¶Ã†Â° 10*10
 						{
 							"name" : "prev_page_button",
 							"type" : "button",
@@ -504,7 +504,7 @@ window = {
 							"over_image" 	: "d:/ymir work/ui/privatesearch/private_pagenumber_01.sub",
 							"down_image" 	: "d:/ymir work/ui/privatesearch/private_pagenumber_02.sub",
 						},
-						## ´ÙÀ½ ¹öÆ° 10*10
+						## Â´Ã™Ã€Â½ Â¹Ã¶Ã†Â° 10*10
 						{
 							"name" : "next_page_button", 
 							"type" : "button",
@@ -516,7 +516,7 @@ window = {
 							"over_image" 	: "d:/ymir work/ui/privatesearch/private_next_btn_02.sub",
 							"down_image" 	: "d:/ymir work/ui/privatesearch/private_next_btn_01.sub",
 						},
-						## ´ÙÀ½ * 10 ¹öÆ° 13*10
+						## Â´Ã™Ã€Â½ * 10 Â¹Ã¶Ã†Â° 13*10
 						{
 							"name" : "last_next_page_button", 
 							"type" : "button",

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Syncs MartySama 5.9 DX9Ex (docs + metin2_server + metin2_client + metin2_svfiles + metin2_pack + client_scripts)
+    Syncs MartySama 5.9 DX9Ex x64 (docs + metin2_server + metin2_client_x64 + metin2_svfiles + metin2_pack + client_scripts)
     into a clean staging repo (.github-martysama-sync), excluding build artifacts/binaries/logs, and pushes to GitHub.
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File .\scripts\push_martysama_to_github.ps1 -DryRun
@@ -19,7 +19,7 @@ $ErrorActionPreference = "Stop"
 $rootDir = "C:\Users\djseb\Desktop\ServerMT2"
 $martyRoot = Join-Path $rootDir "#MartySama 5.9 DX9Ex"
 $srcRoot = Join-Path $martyRoot "SRC_extracted"
-$clientLive = Join-Path $martyRoot "Client_MartySama\S3llMetin2-v24.0.0.0"
+$clientLive = Join-Path $martyRoot "Client_MartySama_x64"
 $stageDir = Join-Path $rootDir ".github-martysama-sync"
 
 Write-Host "Preparing MartySama 5.9 DX9Ex repository snapshot..." -ForegroundColor Cyan
@@ -82,12 +82,12 @@ Copy-CleanTree `
     -ExcludeDirs @(".git", ".vs", "OBJDIR", "OBJDIR_GAME", "OBJDIR_DB", "bin") `
     -ExcludeFiles @("*.o", "*.a", "*.d", "*.core", "*.exe", "*.pdb", "game_r*", "db_r*")
 
-# 4. Copy metin2_client (exclude VS build outputs, intermediate files, .pch/.obj/.pdb/.exe)
+# 4. Copy metin2_client_x64 (exclude diagnostic copy, VS build outputs and binaries)
 Copy-CleanTree `
-    -Source (Join-Path $srcRoot "metin2_client") `
-    -Destination (Join-Path $stageDir "metin2_client") `
-    -ExcludeDirs @(".git", ".vs", "bin", "Debug", "Release", "Distribute", "x64", "ipch", "cryptopp\Win32") `
-    -ExcludeFiles @("*.pch", "*.obj", "*.pdb", "*.idb", "*.ipch", "*.tlog", "*.lastbuildstate", "*.exe", "*.ilk", "*.exp", "*.bak*", "*.log")
+    -Source (Join-Path $srcRoot "metin2_client_x64") `
+    -Destination (Join-Path $stageDir "metin2_client_x64") `
+    -ExcludeDirs @(".git", ".vs", "bin", "Debug", "Release", "Distribute", "x64", "ipch", "cryptopp\Win32", "Client_memory_profile") `
+    -ExcludeFiles @("*.pch", "*.obj", "*.pdb", "*.idb", "*.ipch", "*.tlog", "*.lastbuildstate", "*.exe", "*.ilk", "*.exp", "*.lib", "*.bak*", "*.log")
 
 # 5. Copy metin2_svfiles (exclude compiled binaries, logs, cores)
 Copy-CleanTree `
@@ -103,7 +103,7 @@ Copy-CleanTree `
     -ExcludeDirs @(".git", "__pycache__") `
     -ExcludeFiles @("*.pyc", "*.exe")
 
-# 7. Copy live client Python scripts & configs (ui.py, uishop.py, uicube.py, uidropnotify.py, interfacemodule.py, uiscript/, metin2.cfg)
+# 7. Copy live x64 client Python scripts & configs
 $clientScriptsOut = Join-Path $stageDir "client_scripts"
 New-Item -ItemType Directory -Path $clientScriptsOut -Force | Out-Null
 Get-ChildItem -Path (Join-Path $clientLive "*") -File -Include *.py,metin2.cfg,locale.cfg,atlasinfo.txt | ForEach-Object {
@@ -115,7 +115,22 @@ Copy-CleanTree `
     -ExcludeDirs @("__pycache__") `
     -ExcludeFiles @("*.pyc")
 
-# 8. Write clean .gitignore at repo root
+# 8. Publish the archived x32 client-specific files (shared assets remain used by x64)
+$x32Archive = Join-Path $martyRoot "MartySama_x32-client-20261208.zip"
+if (Test-Path $x32Archive) {
+    $archiveOut = Join-Path $stageDir "archives"
+    New-Item -ItemType Directory -Path $archiveOut -Force | Out-Null
+    Copy-Item $x32Archive (Join-Path $archiveOut "MartySama_x32-client-20261208.zip") -Force
+    @'
+# MartySama x32 archive
+
+MartySama_x32-client-20261208.zip contains the x32 executable and client-specific root/config/locale/UI files.
+Shared pack, data, bgm, icon, mark, and screenshot assets are not duplicated because the active x64 client uses those directories through junctions.
+The original distribution archive remains outside GitHub because it exceeds GitHub's per-file limit.
+'@ | Set-Content -Path (Join-Path $archiveOut "README.md") -Encoding UTF8
+}
+
+# 9. Write clean .gitignore at repo root
 @"
 # Build artifacts
 *.o
@@ -127,6 +142,7 @@ Copy-CleanTree `
 *.tlog
 *.ilk
 *.exp
+*.lib
 *.exe
 *.dll
 *.core
@@ -152,6 +168,9 @@ Write-Host "Total repository working tree size: $totalMB MB" -ForegroundColor Cy
 
 # Stage all changes
 git -C $stageDir add -A
+if (Test-Path $x32Archive) {
+    git -C $stageDir add -f -- "archives/MartySama_x32-client-20261208.zip"
+}
 
 $statusLines = git -C $stageDir status --short
 $fileCount = ($statusLines | Measure-Object).Count
@@ -166,7 +185,7 @@ if ($DryRun) {
 }
 
 if (-not $CommitMessage) {
-    $CommitMessage = "Sync MartySama 5.9 DX9Ex (server + client + svfiles + live client scripts + docs)"
+    $CommitMessage = "Sync MartySama 5.9 DX9Ex x64 (server + client + svfiles + live client scripts + docs)"
 }
 
 if ($statusLines) {

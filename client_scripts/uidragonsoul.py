@@ -638,7 +638,7 @@ class DragonSoulWindow(ui.ScriptWindow):
 			if kindIndex!=tabKey:
 				tabButton.SetUp()
 
-		for tabValue in self.tabDict.itervalues():
+		for tabValue in self.tabDict.values():
 			tabValue.Hide()
 
 		self.tabDict[kindIndex].Show()
@@ -1215,12 +1215,12 @@ class DragonSoulRefineWindow(ui.ScriptWindow):
 		self.Refresh()
 
 	def __OverInRefineItem(self, slotIndex):
-		if self.refineItemInfo.has_key(slotIndex):
+		if (slotIndex in self.refineItemInfo):
 			inven_type, inven_pos, item_count = self.refineItemInfo[slotIndex]
 			self.tooltipItem.SetInventoryItem(inven_pos, inven_type)
 
 	def __OverInResultItem(self, slotIndex):
-		if self.resultItemInfo.has_key(slotIndex):
+		if (slotIndex in self.resultItemInfo):
 			inven_type, inven_pos, item_count = self.resultItemInfo[slotIndex]
 			self.tooltipItem.SetInventoryItem(inven_pos, inven_type)
 

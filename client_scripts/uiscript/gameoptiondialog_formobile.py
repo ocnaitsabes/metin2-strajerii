@@ -58,7 +58,7 @@ window = {
 					],
 				},
 
-				## �̸���
+				## ÀÌ¸§»ö
 				{
 					"name" : "name_color",
 					"type" : "text",
@@ -95,7 +95,7 @@ window = {
 					"down_image" : ROOT_PATH + "Middle_Button_03.sub",
 				},
 
-				## Ÿ��â
+				## Å¸°ÙÃ¢
 				{
 					"name" : "target_board",
 					"type" : "text",
@@ -437,7 +437,7 @@ window = {
 					"down_image" : ROOT_PATH + "middle_button_03.sub",
 				},
 				
-			## �ǸŹ���
+			## ÆÇ¸Å¹®±¸
 				
 				{
 					"name" : "salestext_on_off",
@@ -531,7 +531,7 @@ if app.ENABLE_KEYCHANGE_SYSTEM:
 	window["height"] = window["height"] + 25
 	window["children"][0]["height"] = window["children"][0]["height"] + 25
 	window["children"][0]["children"] = window["children"][0]["children"] + [
- 				    ## Ű����
+ 				    ## Å°¼³Á¤
 				    {
 					    "name" : "key_setting_show",
 					    "type" : "text",

@@ -27,7 +27,7 @@ if app.ENABLE_ELEMENTAL_TARGET:
 			return ""
 
 		dwRaceFlag = nonplayer.GetMonsterRaceFlag(mobVnum)
-		for k,v in SUB_RACE_FLAG_TO_FILENAME.iteritems():
+		for k,v in SUB_RACE_FLAG_TO_FILENAME.items():
 			curFlag = k
 			if HAS_FLAG(dwRaceFlag, curFlag):
 				return v
@@ -297,7 +297,7 @@ class TargetBoard(ui.ThinBoard):
 		nameFront = ""
 		if -1 != level:
 			nameFront += "Lv." + str(level) + " "
-		if self.GRADE_NAME.has_key(grade):
+		if (grade in self.GRADE_NAME):
 			nameFront += "(" + self.GRADE_NAME[grade] + ") "
 
 		self.SetTargetName(nameFront + name)
@@ -348,7 +348,7 @@ class TargetBoard(ui.ThinBoard):
 
 	def __ShowButton(self, name):
 
-		if not self.buttonDict.has_key(name):
+		if not (name in self.buttonDict):
 			return
 
 		self.buttonDict[name].Show()
@@ -356,7 +356,7 @@ class TargetBoard(ui.ThinBoard):
 
 	def __HideButton(self, name):
 
-		if not self.buttonDict.has_key(name):
+		if not (name in self.buttonDict):
 			return
 
 		button = self.buttonDict[name]

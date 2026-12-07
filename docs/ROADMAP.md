@@ -1,6 +1,6 @@
 # Roadmap ServerMT2
 
-M2Dev rămâne baza proiectului. Ideile de mai jos provin din changelog-ul EterCore Dx9Ex și Legacy v5.9 și sunt propuneri de evaluat. Modificările de cod vor porni dintr-o copie de lucru separată, după ce salvăm în Git starea locală.
+Baza proiectului se decide între M2Dev și MartySama după inventarul sistemelor funcționale din [analiza de decizie](ANALIZA_M2DEV_MARTYSAMA.md). Ținta de producție este FreeBSD sau Linux. Ideile de mai jos provin din changelog-ul EterCore Dx9Ex și Legacy v5.9 și sunt propuneri de evaluat. Modificările de cod vor porni dintr-o copie de lucru separată, după ce salvăm în Git starea locală.
 
 ## Prioritatea curentă
 
@@ -32,9 +32,10 @@ M2Dev rămâne baza proiectului. Ideile de mai jos provin din changelog-ul EterC
 - [ ] **Regen și statusul channel-urilor.** Măsoară costul evenimentelor periodice de spawn și al cererilor de status înainte de a schimba programarea sau caching-ul.
 - [ ] **Unelte și mentenabilitate.** Evaluează generarea `serverinfo.py`, diagnosticarea SQL și îmbunătățirile punctuale de build Windows. Prioritizează problemele reproductibile.
 
-## Migrare pe Linux (VPS producție)
+## Migrare pe FreeBSD sau Linux (VPS producție)
 
-- [ ] **Portare și migrare server M2Dev x64 pe Linux (Debian 12/13 sau Ubuntu 24.04 LTS).**
+- [ ] **Alegerea OS-ului de producție și a bazei.** MartySama are deja un server funcțional pe FreeBSD cu `kqueue`. Evaluează portarea pe Linux separat dacă alegem Linux. Pentru M2Dev, evaluează portarea pe OS-ul ales înainte de decizia finală.
+- [ ] **Dacă alegem M2Dev și Linux, portare și migrare server M2Dev x64** (distribuția se stabilește ulterior).
   - Adaugă backend nativ `epoll` în `src/libthecore/fdwatch.cpp` pentru `OS_LINUX` (înlocuind fallback-ul `select()` cu limita `FD_SETSIZE = 1024`).
   - Auditează tipurile `long` (`LP64` 8 bytes pe Linux x64 vs `LLP64` 4 bytes pe Windows x64) în `packet.h`, `tables.h` și structurile binare pentru compatibilitate 100% cu clientul Windows x64.
   - Testează build-ul CMake nativ (GCC/Clang C++20), adaptează scripturile de start/stop (`systemd` / Python), configurează firewall (`nftables`/`ufw`) cu izolare MariaDB/DB/P2P și rulează un playtest complet de pe clientul Windows.
@@ -106,8 +107,3 @@ M2Dev rămâne baza proiectului. Ideile de mai jos provin din changelog-ul EterC
 ### Ordine recomandată de execuție (MVP → Endgame)
 1. **Faza 1 — Piață & Farm (MVP lansabil):** Offline Shop + Search Shop → Buffi portabil → Metin Queue (`3/6`) → Multifarm Block (`2/PC`) → Dungeon Info Panel.
 2. **Faza 2 — Progresie & Retenție:** Echilibrare EXP/drop/boși (`Nemere → Razador → Jotun → Hydra` + World Boss) → Pets/Mounts pe roluri → Battle Pass → Item Shop vandabil pe Yang.
-
-## Amânate
-
-- [ ] Paleta, iluminarea și texturile din Map1.
-- [ ] Animațiile ferestrelor, schimbările de layout și alte extensii vizuale ale interfețelor.

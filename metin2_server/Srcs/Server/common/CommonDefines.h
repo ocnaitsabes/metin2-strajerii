@@ -55,6 +55,7 @@
 #define ENABLE_DB_SQL_LOG
 #define ENABLE_ITEM_SAFE_FLUSH
 #define ENABLE_ITEM_GROUND_EX
+#define DISABLE_MONSTER_CHAT
 
 #define __PET_SYSTEM__
 #ifdef __PET_SYSTEM__

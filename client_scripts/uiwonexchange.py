@@ -9,7 +9,7 @@ from _weakref import proxy
 class WonExchangeWindow(ui.ScriptWindow):
 	WON_NAME_VALUE = 100000000
 	TAX_NAME_MUL = 0
-	PAGE_BUY, PAGE_SELL = range(2)
+	PAGE_BUY, PAGE_SELL = list(range(2))
 
 	def __init__(self):
 		ui.ScriptWindow.__init__(self)
@@ -90,7 +90,7 @@ class WonExchangeWindow(ui.ScriptWindow):
 		self.acceptButton = self.GetChild("AcceptButton")
 
 		if localeInfo.IsARABIC():
-			for tab in self.tabDict.itervalues():
+			for tab in self.tabDict.values():
 				tab.SetScale(-1.0, 1.0)
 				tab.SetRenderingRect(-1.0, 0.0, 1.0, 0.0)
 
@@ -101,7 +101,7 @@ class WonExchangeWindow(ui.ScriptWindow):
 		for (tabKey, tabButton) in self.tabButtonDict.items():
 			tabButton.SetEvent(ui.__mem_func__(self.__OnClickTabButton), tabKey)
 
-		for titleBarValue in self.titleBarDict.itervalues():
+		for titleBarValue in self.titleBarDict.values():
 			titleBarValue.SetCloseEvent(ui.__mem_func__(self.Close))
 
 		self.inputWon.OnIMEUpdate = ui.__mem_func__(self.__CustomeIMEUpdate)
@@ -138,13 +138,13 @@ class WonExchangeWindow(ui.ScriptWindow):
 			if pageKey!=tabKey:
 				tabButton.SetUp()
 
-		for tabValue in self.tabDict.itervalues():
+		for tabValue in self.tabDict.values():
 			tabValue.Hide()
 
-		for pageValue in self.pageDict.itervalues():
+		for pageValue in self.pageDict.values():
 			pageValue.Hide()
 
-		for titleBarValue in self.titleBarDict.itervalues():
+		for titleBarValue in self.titleBarDict.values():
 			titleBarValue.Hide()
 
 		self.titleBarDict[pageKey].Show()

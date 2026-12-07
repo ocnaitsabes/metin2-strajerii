@@ -113,7 +113,7 @@ class DropNotifyWindow(ui.BoardWithTitleBar):
 
 		now = app.GetTime()
 		if (now - self.initTime) >= STARTUP_GRACE_SECONDS:
-			for vnum, newTotal in curCounts.iteritems():
+			for vnum, newTotal in curCounts.items():
 				oldTotal = self.lastInvCounts.get(vnum, 0)
 				if newTotal > oldTotal:
 					self.AddItem(vnum, newTotal - oldTotal)

@@ -344,7 +344,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 								"x" : 0,
 								"y" : 1,
 								"all_align" : "center",
-								"text" : "1 ´Ü°è ¹Ì¼Ç",
+								"text" : "1 Â´ÃœÂ°Ã¨ Â¹ÃŒÂ¼Ã‡",
 							},
 						),
 					},
@@ -593,7 +593,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 					},
 					
 					## selected card image
-					## ÃÊ»óÈ­0
+					## ÃƒÃŠÂ»Ã³ÃˆÂ­0
 					{
 						"name" : "selected_img0",
 						"type" : "image",
@@ -603,7 +603,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						
 						"image" : ROOT_PATH + "empty_card.sub",
 					},
-					## ¹Ì¼Ç Å¬¸®¾î 0
+					## Â¹ÃŒÂ¼Ã‡ Ã…Â¬Â¸Â®Â¾Ã® 0
 					{
 						"name" : "selected_clear_img0",
 						"type" : "image",
@@ -613,7 +613,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						
 						"image" : ROOT_PATH + "clear_img.sub",
 					},
-					## ÇÁ·¹ÀÓ 0
+					## Ã‡ÃÂ·Â¹Ã€Ã“ 0
 					{
 						"name" : "selected_frame0",
 						"type" : "image",
@@ -623,7 +623,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						"y" : 136 - 75,
 						"image" : ROOT_PATH + "card_frame.sub",
 					},
-					## ÃâÇöÁö¿ª0
+					## ÃƒÃ¢Ã‡Ã¶ÃÃ¶Â¿Âª0
 					{
 						"name" : "selected_area_window0",
 						"type" : "window",
@@ -637,7 +637,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 							{ "name" : "selected_area0", "type" : "image", "x" : 0, "y" : 0, "image" : ROOT_PATH + "area_bg.sub", },						
 						),
 					},
-					## ÃÊ»óÈ­1
+					## ÃƒÃŠÂ»Ã³ÃˆÂ­1
 					{
 						"name" : "selected_img1",
 						"type" : "image",
@@ -647,7 +647,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						
 						"image" : ROOT_PATH + "empty_card.sub",
 					},
-					## ¹Ì¼Ç Å¬¸®¾î 1
+					## Â¹ÃŒÂ¼Ã‡ Ã…Â¬Â¸Â®Â¾Ã® 1
 					{
 						"name" : "selected_clear_img1",
 						"type" : "image",
@@ -657,7 +657,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						
 						"image" : ROOT_PATH + "clear_img.sub",
 					},
-					## ÃâÇöÁö¿ª1
+					## ÃƒÃ¢Ã‡Ã¶ÃÃ¶Â¿Âª1
 					{
 						"name" : "selected_area_window1",
 						"type" : "window",
@@ -671,7 +671,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 							{ "name" : "selected_area1", "type" : "image", "x" : 0, "y" : 0, "image" : ROOT_PATH + "area_bg.sub", },
 						),
 					},
-					## ÇÁ·¹ÀÓ 1
+					## Ã‡ÃÂ·Â¹Ã€Ã“ 1
 					{
 						"name" : "selected_frame1",
 						"type" : "image",
@@ -679,7 +679,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						"y" : 136 - 75,
 						"image" : ROOT_PATH + "card_frame.sub",
 					},
-					## ÃÊ»óÈ­2
+					## ÃƒÃŠÂ»Ã³ÃˆÂ­2
 					{
 						"name" : "selected_img2",
 						"type" : "image",
@@ -689,7 +689,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						
 						"image" : ROOT_PATH + "empty_card.sub",
 					},
-					## ¹Ì¼Ç Å¬¸®¾î 2
+					## Â¹ÃŒÂ¼Ã‡ Ã…Â¬Â¸Â®Â¾Ã® 2
 					{
 						"name" : "selected_clear_img2",
 						"type" : "image",
@@ -699,7 +699,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						
 						"image" : ROOT_PATH + "clear_img.sub",
 					},
-					## ÃâÇöÁö¿ª2
+					## ÃƒÃ¢Ã‡Ã¶ÃÃ¶Â¿Âª2
 					{
 						"name" : "selected_area_window2",
 						"type" : "window",
@@ -713,7 +713,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 							{ "name" : "selected_area2", "type" : "image", "x" : 0, "y" : 0, "image" : ROOT_PATH + "area_bg.sub", },
 						),
 					},
-					## ÇÁ·¹ÀÓ 2
+					## Ã‡ÃÂ·Â¹Ã€Ã“ 2
 					{
 						"name" : "selected_frame2",
 						"type" : "image",
@@ -724,7 +724,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 							
 					## Buttons
 					{
-						## ¹Ì¼Ç ¹Ş±â
+						## Â¹ÃŒÂ¼Ã‡ Â¹ÃÂ±Ã¢
 						"name" : "recive_mission_button",
 						"type" : "button",
 
@@ -736,7 +736,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						"down_image" : BUTTON_PATH + "recive_mission/recive_mission_button_down.sub",
 					},
 					{
-						## Ä«µå ¹èÄ¡
+						## Ã„Â«ÂµÃ¥ Â¹Ã¨Ã„Â¡
 						"name" : "shuffle_card_button",
 						"type" : "button",
 
@@ -748,7 +748,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						"down_image" : BUTTON_PATH + "shuffle_card/shuffle_card_button_down.sub",
 					},
 					{
-						## Ä«µå ¹Ş±â
+						## Ã„Â«ÂµÃ¥ Â¹ÃÂ±Ã¢
 						"name" : "reward_card_button",
 						"type" : "button",
 
@@ -760,7 +760,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						"down_image" : BUTTON_PATH + "reward_card/reward_card_down.sub",
 					},
 					{
-						## ÃÊ±âÈ­
+						## ÃƒÃŠÂ±Ã¢ÃˆÂ­
 						"name" : "mission_init_button",
 						"type" : "button",
 
@@ -772,7 +772,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						"down_image" : BUTTON_PATH + "mission_init/mission_init_button_down.sub",
 					},
 					{
-						## ¹°À½Ç¥
+						## Â¹Â°Ã€Â½Ã‡Â¥
 						"name" : "init_question_button",
 						"type" : "button",
 
@@ -797,7 +797,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 				"height" : MAIN_WINDOW_HEIGHT,
 				"children" :
 				(
-					## ÃÊ»óÈ­ window
+					## ÃƒÃŠÂ»Ã³ÃˆÂ­ window
 					{
 						"name" : "illustrated_window",
 						"type" : "window",
@@ -808,7 +808,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						"height" : 351,
 					},
 					
-					## µî±Ş00 window
+					## ÂµÃ®Â±Ã00 window
 					{
 						"name" : "star_window00",
 						"type" : "window",
@@ -817,7 +817,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						"width" : STAR_WINDOW_WIDTH,
 						"height" : 15,
 					},
-					## µî±Ş01 window
+					## ÂµÃ®Â±Ã01 window
 					{
 						"name" : "star_window01",
 						"type" : "window",
@@ -826,7 +826,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						"width" : STAR_WINDOW_WIDTH,
 						"height" : 15,
 					},
-					## µî±Ş02 window
+					## ÂµÃ®Â±Ã02 window
 					{
 						"name" : "star_window02",
 						"type" : "window",
@@ -835,7 +835,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						"width" : STAR_WINDOW_WIDTH,
 						"height" : 15,
 					},
-					## µî±Ş03 window
+					## ÂµÃ®Â±Ã03 window
 					{
 						"name" : "star_window03",
 						"type" : "window",
@@ -844,7 +844,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						"width" : STAR_WINDOW_WIDTH,
 						"height" : 15,
 					},
-					## µî±Ş10 window
+					## ÂµÃ®Â±Ã10 window
 					{
 						"name" : "star_window10",
 						"type" : "window",
@@ -853,7 +853,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						"width" : STAR_WINDOW_WIDTH,
 						"height" : 15,
 					},
-					## µî±Ş11 window
+					## ÂµÃ®Â±Ã11 window
 					{
 						"name" : "star_window11",
 						"type" : "window",
@@ -862,7 +862,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						"width" : STAR_WINDOW_WIDTH,
 						"height" : 15,
 					},
-					## µî±Ş12 window
+					## ÂµÃ®Â±Ã12 window
 					{
 						"name" : "star_window12",
 						"type" : "window",
@@ -871,7 +871,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						"width" : STAR_WINDOW_WIDTH,
 						"height" : 15,
 					},
-					## µî±Ş13 window
+					## ÂµÃ®Â±Ã13 window
 					{
 						"name" : "star_window13",
 						"type" : "window",
@@ -881,7 +881,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						"height" : 15,
 					},
 					
-					## ÃâÇöÁö¿ª00
+					## ÃƒÃ¢Ã‡Ã¶ÃÃ¶Â¿Âª00
 					{
 						"name" : "illustrated_area00",
 						"type" : "image",
@@ -889,7 +889,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						"y" : 268 - 75,
 						"image" : ROOT_PATH + "area_bg.sub",
 					},
-					## ÃâÇöÁö¿ª01
+					## ÃƒÃ¢Ã‡Ã¶ÃÃ¶Â¿Âª01
 					{
 						"name" : "illustrated_area01",
 						"type" : "image",
@@ -897,7 +897,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						"y" : 268 - 75,
 						"image" : ROOT_PATH + "area_bg.sub",
 					},
-					## ÃâÇöÁö¿ª02
+					## ÃƒÃ¢Ã‡Ã¶ÃÃ¶Â¿Âª02
 					{
 						"name" : "illustrated_area02",
 						"type" : "image",
@@ -905,7 +905,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						"y" : 268 - 75,
 						"image" : ROOT_PATH + "area_bg.sub",
 					},
-					## ÃâÇöÁö¿ª03
+					## ÃƒÃ¢Ã‡Ã¶ÃÃ¶Â¿Âª03
 					{
 						"name" : "illustrated_area03",
 						"type" : "image",
@@ -913,7 +913,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						"y" : 268 - 75,
 						"image" : ROOT_PATH + "area_bg.sub",
 					},
-					## ÃâÇöÁö¿ª10
+					## ÃƒÃ¢Ã‡Ã¶ÃÃ¶Â¿Âª10
 					{
 						"name" : "illustrated_area10",
 						"type" : "image",
@@ -921,7 +921,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						"y" : 469 - 75,
 						"image" : ROOT_PATH + "area_bg.sub",
 					},
-					## ÃâÇöÁö¿ª11
+					## ÃƒÃ¢Ã‡Ã¶ÃÃ¶Â¿Âª11
 					{
 						"name" : "illustrated_area11",
 						"type" : "image",
@@ -929,7 +929,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						"y" : 469 - 75,
 						"image" : ROOT_PATH + "area_bg.sub",
 					},
-					## ÃâÇöÁö¿ª12
+					## ÃƒÃ¢Ã‡Ã¶ÃÃ¶Â¿Âª12
 					{
 						"name" : "illustrated_area12",
 						"type" : "image",
@@ -937,7 +937,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						"y" : 469 - 75,
 						"image" : ROOT_PATH + "area_bg.sub",
 					},
-					## ÃâÇöÁö¿ª13
+					## ÃƒÃ¢Ã‡Ã¶ÃÃ¶Â¿Âª13
 					{
 						"name" : "illustrated_area13",
 						"type" : "image",
@@ -946,7 +946,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						"image" : ROOT_PATH + "area_bg.sub",
 					},
 					
-					## ¸ğµ¨ ºä
+					## Â¸Ã°ÂµÂ¨ ÂºÃ¤
 					{
 						"name" : "model_view_window",
 						"type" : "window",
@@ -1086,7 +1086,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 
 								"index" : 0,
 							},
-							## »ó ¹öÆ°
+							## Â»Ã³ Â¹Ã¶Ã†Â°
 							{
 								"name" : "mv_up_camera_button",
 								"type" : "button",
@@ -1097,7 +1097,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 								"over_image" 	: BUTTON_PATH + "up_camera/up_camera_button_over.sub",
 								"down_image" 	: BUTTON_PATH + "up_camera/up_camera_button_down.sub",
 							},
-							## ÇÏ ¹öÆ°
+							## Ã‡Ã Â¹Ã¶Ã†Â°
 							{
 								"name" : "mv_down_camera_button",
 								"type" : "button",
@@ -1108,7 +1108,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 								"over_image" 	: BUTTON_PATH + "down_camera/down_camera_button_over.sub",
 								"down_image" 	: BUTTON_PATH + "down_camera/down_camera_button_down.sub",
 							},
-							## ¿ŞÂÊ È¸Àü ¹öÆ°
+							## Â¿ÃÃ‚ÃŠ ÃˆÂ¸Ã€Ã¼ Â¹Ã¶Ã†Â°
 							{
 								"name" : "mv_left_rotation_button",
 								"type" : "button",
@@ -1119,7 +1119,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 								"over_image" 	: BUTTON_PATH + "left_rotation/left_rotation_button_over.sub",
 								"down_image" 	: BUTTON_PATH + "left_rotation/left_rotation_button_down.sub",
 							},
-							## ¿À¸¥ÂÊ È¸Àü ¹öÆ°
+							## Â¿Ã€Â¸Â¥Ã‚ÃŠ ÃˆÂ¸Ã€Ã¼ Â¹Ã¶Ã†Â°
 							{
 								"name" : "mv_right_rotation_button", 
 								"type" : "button",
@@ -1130,7 +1130,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 								"over_image" 	: BUTTON_PATH + "right_rotation/right_rotation_button_over.sub",
 								"down_image" 	: BUTTON_PATH + "right_rotation/right_rotation_button_down.sub",
 							},
-							## ÃÊ±âÈ­ ¹öÆ°
+							## ÃƒÃŠÂ±Ã¢ÃˆÂ­ Â¹Ã¶Ã†Â°
 							{
 								"name" : "mv_reset_button",
 								"type" : "button",
@@ -1141,7 +1141,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 								"over_image" 	: BUTTON_PATH + "mv_reset/mv_reset_button_over.sub",
 								"down_image" 	: BUTTON_PATH + "mv_reset/mv_reset_button_down.sub",
 							},
-							## È®´ë
+							## ÃˆÂ®Â´Ã«
 							{
 								"name" : "mv_zoomin_button",
 								"type" : "button",
@@ -1152,7 +1152,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 								"over_image" 	: BUTTON_PATH + "zoomin/zoomin_rotation_button_over.sub",
 								"down_image" 	: BUTTON_PATH + "zoomin/zoomin_rotation_button_down.sub",
 							},
-							## Ãà¼Ò
+							## ÃƒÃ Â¼Ã’
 							{
 								"name" : "mv_zoomout_button", 
 								"type" : "button",
@@ -1215,7 +1215,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 									{ "name" : "MV_countText", "type" : "text", "x" : 0, "y" : 0, "all_align" : "center", "text" : "", },
 								),
 							},
-							## ½Â±Ş ¹öÆ°
+							## Â½Ã‚Â±Ã Â¹Ã¶Ã†Â°
 							{
 								"name" : "promotion_button",
 								"type" : "button",
@@ -1227,7 +1227,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 								"over_image" : BUTTON_PATH + "promotion/promotion_button_over.sub",
 								"down_image" : BUTTON_PATH + "promotion/promotion_button_down.sub",
 							},
-							## ±³È¯ ¹öÆ°
+							## Â±Â³ÃˆÂ¯ Â¹Ã¶Ã†Â°
 							{
 								"name" : "exchange_button",
 								"type" : "button",
@@ -1239,7 +1239,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 								"over_image" : BUTTON_PATH + "trade_card/trade_card_button_over.sub",
 								"down_image" : BUTTON_PATH + "trade_card/trade_card_button_down.sub",
 							},
-							## ¸ğ¼Ç ¹öÆ°
+							## Â¸Ã°Â¼Ã‡ Â¹Ã¶Ã†Â°
 							{
 								"name" : "motion_button",
 								"type" : "button",
@@ -1251,7 +1251,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 								"over_image" : BUTTON_PATH + "motion/motion_button_over.sub",
 								"down_image" : BUTTON_PATH + "motion/motion_button_down.sub",
 							},
-							## º¯½Å ¹öÆ°
+							## ÂºÂ¯Â½Ã… Â¹Ã¶Ã†Â°
 							{
 								"name" : "poly_button",
 								"type" : "button",
@@ -1263,7 +1263,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 								"over_image" : BUTTON_PATH + "poly/poly_button_over.sub",
 								"down_image" : BUTTON_PATH + "poly/poly_button_down.sub",
 							},
-							## ÀÌµ¿ ¹öÆ°
+							## Ã€ÃŒÂµÂ¿ Â¹Ã¶Ã†Â°
 							{
 								"name" : "warp_button",
 								"type" : "button",
@@ -1275,7 +1275,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 								"over_image" : BUTTON_PATH + "warp/warp_button_over.sub",
 								"down_image" : BUTTON_PATH + "warp/warp_button_down.sub",
 							},
-							## ¼ÒÈ¯ ¹öÆ°
+							## Â¼Ã’ÃˆÂ¯ Â¹Ã¶Ã†Â°
 							{
 								"name" : "summon_button",
 								"type" : "button",
@@ -1291,7 +1291,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 					},
 					
 					##width 461
-					## ÀÌÀü * 10 ¹öÆ° 13*10
+					## Ã€ÃŒÃ€Ã¼ * 10 Â¹Ã¶Ã†Â° 13*10
 					{
 						"name" : "first_prev_button",
 						"type" : "button",
@@ -1303,7 +1303,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						"over_image" 	: "d:/ymir work/ui/privatesearch/private_first_prev_btn_02.sub",
 						"down_image" 	: "d:/ymir work/ui/privatesearch/private_first_prev_btn_01.sub",
 					},
-					## ÀÌÀü ¹öÆ° 10*10
+					## Ã€ÃŒÃ€Ã¼ Â¹Ã¶Ã†Â° 10*10
 					{
 						"name" : "prev_button",
 						"type" : "button",
@@ -1374,7 +1374,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						"over_image" 	: "d:/ymir work/ui/privatesearch/private_pagenumber_01.sub",
 						"down_image" 	: "d:/ymir work/ui/privatesearch/private_pagenumber_02.sub",
 					},
-					## ´ÙÀ½ ¹öÆ° 10*10
+					## Â´Ã™Ã€Â½ Â¹Ã¶Ã†Â° 10*10
 					{
 						"name" : "next_button", 
 						"type" : "button",
@@ -1385,7 +1385,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 						"over_image" 	: "d:/ymir work/ui/privatesearch/private_next_btn_02.sub",
 						"down_image" 	: "d:/ymir work/ui/privatesearch/private_next_btn_01.sub",
 					},
-					## ´ÙÀ½ * 10 ¹öÆ° 13*10
+					## Â´Ã™Ã€Â½ * 10 Â¹Ã¶Ã†Â° 13*10
 					{
 						"name" : "last_next_button", 
 						"type" : "button",
@@ -1398,17 +1398,17 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 					},
 				),
 			},
-			## ¸ó½ºÅÍÄ«µå ¾÷Àû ÆäÀÌÁö
+			## Â¸Ã³Â½ÂºÃ…ÃÃ„Â«ÂµÃ¥ Â¾Ã·Ã€Ã» Ã†Ã¤Ã€ÃŒÃÃ¶
 			{
 				"name" : "achiev_page", "type" : "window", "style" : ("attach", "ltr",), "x" : 21, "y" : 75, "width" : MAIN_WINDOW_WIDTH, "height" : MAIN_WINDOW_HEIGHT,
 				"children" :
 				(
-					## ÇÊµå ¾÷Àû º¸±â ¹öÆ°
+					## Ã‡ÃŠÂµÃ¥ Â¾Ã·Ã€Ã» ÂºÂ¸Â±Ã¢ Â¹Ã¶Ã†Â°
 					{ "name" : "field_achiev_button", "type" : "button", "x" : 40-21, "y" : 82-75, "default_image" : ACHIEV_BUTTON_PATH + "achiev_tab1_default_button.sub", "over_image" 	: ACHIEV_BUTTON_PATH + "achiev_tab1_default_button.sub", "down_image" 	: ACHIEV_BUTTON_PATH + "achiev_tab1_down_button.sub", },
-					## ´øÀü ¾÷Àû º¸±â ¹öÆ°
+					## Â´Ã¸Ã€Ã¼ Â¾Ã·Ã€Ã» ÂºÂ¸Â±Ã¢ Â¹Ã¶Ã†Â°
 					{ "name" : "dungeon_achiev_button",  "type" : "button", "x" : 103-21, "y" : 82-75, "default_image" : ACHIEV_BUTTON_PATH + "achiev_tab2_default_button.sub", "over_image" 	: ACHIEV_BUTTON_PATH + "achiev_tab2_default_button.sub", "down_image" 	: ACHIEV_BUTTON_PATH + "achiev_tab2_down_button.sub", },
-					## ¿ŞÂÊ ¾÷Àû ¸ñ·Ï ½ÃÀÛ
-					## ¿ŞÂÊ Å×µÎ¸®( ¾÷Àû ¸®½ºÆ® )
+					## Â¿ÃÃ‚ÃŠ Â¾Ã·Ã€Ã» Â¸Ã±Â·Ã Â½ÃƒÃ€Ã›
+					## Â¿ÃÃ‚ÃŠ Ã…Ã—ÂµÃÂ¸Â®( Â¾Ã·Ã€Ã» Â¸Â®Â½ÂºÃ†Â® )
 					{ "name" : "achiev_left_LeftTop", "type" : "image", "style" : ("ltr",), "x" : 31 - 21, "y" : 116 - 75, "image" : PATTERN_PATH + "border_A_left_top.tga", },
 					{ "name" : "achiev_left_RightTop", "type" : "image", "style" : ("ltr",), "x" : 490 - 21, "y" : 116 - 75, "image" : PATTERN_PATH + "border_A_right_top.tga", },
 					{ "name" : "achiev_left_LeftBottom", "type" : "image", "style" : ("ltr",), "x" : 31 - 21, "y" : 515 - 75, "image" : PATTERN_PATH + "border_A_left_bottom.tga", },
@@ -1417,13 +1417,13 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 					{ "name" : "achiev_left_LeftCenterImg", "type" : "expanded_image", "style" : ("ltr",), "x" : 31 - 21, "y" : 116 - 75 + 16, "image" : PATTERN_PATH + "border_A_left.tga", "rect" : (0.0, 0.0, 0, ACHIEV_LEFT_PATTERN_Y_COUNT), },
 					{ "name" : "achiev_left_RightCenterImg", "type" : "expanded_image", "style" : ("ltr",),  "x" : 490 - 21, "y" : 116 - 75 + 16, "image" : PATTERN_PATH + "border_A_right.tga", "rect" : (0.0, 0.0, 0, ACHIEV_LEFT_PATTERN_Y_COUNT), },
 					{ "name" : "achiev_left_BottomCenterImg", "type" : "expanded_image", "style" : ("ltr",), "x" : 31 - 21 + 16, "y" : 515 - 75, "image" : PATTERN_PATH + "border_A_bottom.tga", "rect" : (0.0, 0.0, ACHIEV_LEFT_PATTERN_X_COUNT, 0), },
-					## ¾÷Àû ¸ñ·Ï ¸®½ºÆ® ¹Ù(10°³) 476
+					## Â¾Ã·Ã€Ã» Â¸Ã±Â·Ã Â¸Â®Â½ÂºÃ†Â® Â¹Ã™(10Â°Â³) 476
 					{ "name" : "achiev_card_list_window", "type" : "window", "style" : ("attach",), "x" : 37 - 21, "y" : 123 - 75, "width" : 476, "height" : 407, },
-					## ¾÷Àû ¸ñ·Ï ´øÀü ¸®½ºÆ® scroll bar
+					## Â¾Ã·Ã€Ã» Â¸Ã±Â·Ã Â´Ã¸Ã€Ã¼ Â¸Â®Â½ÂºÃ†Â® scroll bar
 					{ "name" : "achiev_list_scrollbar", "type" : "scrollbar", "x" : 490 - 21, "y" : 121 - 75, "size" : 404,},
-					## ¾÷Àû ¸®½ºÆ® Á¤·Ä È­»ìÇ¥ ¹öÆ°
-					## ÆÄÆ¼ ¸ÅÄª °ü·Ã ¸®¼Ò½º °°ÀÌ »ç¿ë
-					## ¾÷Àû Á¤·Ä ¸ñ·Ï
+					## Â¾Ã·Ã€Ã» Â¸Â®Â½ÂºÃ†Â® ÃÂ¤Â·Ã„ ÃˆÂ­Â»Ã¬Ã‡Â¥ Â¹Ã¶Ã†Â°
+					## Ã†Ã„Ã†Â¼ Â¸Ã…Ã„Âª Â°Ã¼Â·Ãƒ Â¸Â®Â¼Ã’Â½Âº Â°Â°Ã€ÃŒ Â»Ã§Â¿Ã«
+					## Â¾Ã·Ã€Ã» ÃÂ¤Â·Ã„ Â¸Ã±Â·Ã
 					{ "name" : "achiev_sort_list_button", "type" : "button", "x" : 376 - 21, "y" : 89 - 75, "text" : uiScriptLocale.MC_ACHIEV_SORT_ALL, "default_image" : "d:/ymir work/ui/game/party_match/button_one.sub", "over_image" : "d:/ymir work/ui/game/party_match/button_one.sub", "down_image" : "d:/ymir work/ui/game/party_match/button_one.sub", },
 					{ 
 						"name" : "achiev_sort_list_window", "type" : "window", "x" : 376 - 21, "y" : 105 - 75, "width" : 130, "height" : 80,
@@ -1438,8 +1438,8 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 					},
 					{ "name" : "achiev_sort_list_arrow_button", "type" : "button", "x" : 490 - 21, "y" : 89 - 75, "default_image" : "d:/ymir work/ui/game/party_match/arrow_default.sub", "over_image" : "d:/ymir work/ui/game/party_match/arrow_over.sub", "down_image" : "d:/ymir work/ui/game/party_match/arrow_down.sub", },
 					{ "name" : "achiev_sort_list_mouse_over_image", "type" : "expanded_image", "style" : ("not_pick",), "x" : 376 - 21, "y" : 89 - 75, "image" : "d:/ymir work/ui/game/party_match/button_over.sub", },
-					## ¿À¸¥ÂÊ ¾÷Àû º¸³Ê½º ¸ñ·Ï ºÎºĞ ½ÃÀÛ
-					## ¿À¸¥ÂÊ Å×µÎ¸®( ¾÷Àû ¸ñ·Ï )
+					## Â¿Ã€Â¸Â¥Ã‚ÃŠ Â¾Ã·Ã€Ã» ÂºÂ¸Â³ÃŠÂ½Âº Â¸Ã±Â·Ã ÂºÃÂºÃ Â½ÃƒÃ€Ã›
+					## Â¿Ã€Â¸Â¥Ã‚ÃŠ Ã…Ã—ÂµÃÂ¸Â®( Â¾Ã·Ã€Ã» Â¸Ã±Â·Ã )
 					{ "name" : "achiev_right_LeftTop", "type" : "image", "style" : ("ltr",), "x" : 515 - 21, "y" : 88 - 75, "image" : PATTERN_PATH + "border_A_left_top.tga", },
 					{ "name" : "achiev_right_RightTop", "type" : "image", "style" : ("ltr",), "x" : 761 - 21 - 16, "y" : 88 - 75, "image" : PATTERN_PATH + "border_A_right_top.tga", },
 					{ "name" : "achiev_right_LeftBottom", "type" : "image", "style" : ("ltr",), "x" : 515 - 21, "y" : 515 - 75, "image" : PATTERN_PATH + "border_A_left_bottom.tga", },
@@ -1448,36 +1448,36 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 					{ "name" : "achiev_right_LeftCenterImg", "type" : "expanded_image", "style" : ("ltr",), "x" : 515 - 21, "y" : 88 - 75 + 16, "image" : PATTERN_PATH + "border_A_left.tga", "rect" : (0.0, 0.0, 0, ACHIEV_RIGHT_PATTERN_Y_COUNT), },
 					{ "name" : "achiev_right_RightCenterImg", "type" : "expanded_image", "style" : ("ltr",), "x" : 761 - 21 - 16, "y" : 88 - 75 + 16, "image" : PATTERN_PATH + "border_A_right.tga", "rect" : (0.0, 0.0, 0, ACHIEV_RIGHT_PATTERN_Y_COUNT), },
 					{ "name" : "achiev_right_BottomCenterImg", "type" : "expanded_image", "style" : ("ltr",), "x" : 515 - 21 + 16, "y" : 515 - 75, "image" : PATTERN_PATH + "border_A_bottom.tga", "rect" : (0.0, 0.0, ACHIEV_RIGHT_PATTERN_X_COUNT, 0), },
-					## ¾÷Àû º¸³Ê½º&¸ğµ¨ ¸ñ·Ï ¸ÇÀ§¿¡ ¹Ù
+					## Â¾Ã·Ã€Ã» ÂºÂ¸Â³ÃŠÂ½Âº&Â¸Ã°ÂµÂ¨ Â¸Ã±Â·Ã Â¸Ã‡Ã€Â§Â¿Â¡ Â¹Ã™
 					{
 						"name" : "achiev_bonus_bar_img", "type" : "image", "x" : 497, "y" : 16, "image" : ACHIEV_ROOT_PATH+"achiev_bonus_bar_img.sub",
 						"children" :
 						(
 							## Text
 							{ "name" : "achiev_bonus_bar_text", "type" : "text",	"x" : 0, "y" : 1, "all_align" : "horizontal_align", },
-							## ÀüÈ¯ ¹öÆ°
+							## Ã€Ã¼ÃˆÂ¯ Â¹Ã¶Ã†Â°
 							{ "name" : "achiev_list_change_view_button",	"type" : "button",	"x" : 20, "y" : 0, "horizontal_align":"right", "default_image" : ACHIEV_BUTTON_PATH + "achiev_change_default_button.sub", "over_image" : ACHIEV_BUTTON_PATH + "achiev_change_over_button.sub", "down_image" : ACHIEV_BUTTON_PATH + "achiev_change_down_button.sub", },
 
-							## ¾÷Àû º¸³Ê½º À©µµ¿ì
+							## Â¾Ã·Ã€Ã» ÂºÂ¸Â³ÃŠÂ½Âº Ã€Â©ÂµÂµÂ¿Ã¬
 							{ 
 								"name" : "achiev_card_bonus_list_window", "type" : "window", "style" : ("attach",), "x" :  0, "y" : 20, "width" : 240, "height" : 407, 
 								"children" :
 								(
-									## ÇÊµå º¸³Ê½º name
+									## Ã‡ÃŠÂµÃ¥ ÂºÂ¸Â³ÃŠÂ½Âº name
 									{ "name" : "achiev_field_bonus_text",			"type" : "text", "x" : 0, "y" : 10, "color" : 0xFFFCC23C, "horizontal_align":"center", "text_horizontal_align":"center", "text" : uiScriptLocale.MC_ACHIEV_FIELD_BONUS, },
-									## ÇÊµå º¸³Ê½º text value (ÀÎ´øÀº µû·Î »ı¼ºÇÔ)
+									## Ã‡ÃŠÂµÃ¥ ÂºÂ¸Â³ÃŠÂ½Âº text value (Ã€ÃÂ´Ã¸Ã€Âº ÂµÃ»Â·Ã Â»Ã½Â¼ÂºÃ‡Ã”)
 									{ "name" : "achiev_field_bonus_text_value",		"type" : "text", "x" : 0, "y" : 30, "color" : 0xFFFFE3AD, "horizontal_align":"center", "text_horizontal_align":"center", "text" : uiScriptLocale.MC_ACHIEV_BONUS_NONE, },
-									## ¾÷Àû ¸ñ·Ï ÇÊµå º¸³Ê½º ±¸ºĞ
+									## Â¾Ã·Ã€Ã» Â¸Ã±Â·Ã Ã‡ÃŠÂµÃ¥ ÂºÂ¸Â³ÃŠÂ½Âº Â±Â¸ÂºÃ
 									{ "name" : "achiev_bonus_tab_img",				"type" : "image", "x" : 0, "y" : 65, "horizontal_align":"center", "image" : ACHIEV_ROOT_PATH+"achiev_bonus_tab_img.sub", },
-									## ´øÀü º¸³Ê½º name
+									## Â´Ã¸Ã€Ã¼ ÂºÂ¸Â³ÃŠÂ½Âº name
 									{ "name" : "achiev_dungeon_bonus_text",			"type" : "text", "x" : 0, "y" : 75, "color" : 0xFFFCC23C, "horizontal_align":"center", "text_horizontal_align":"center", "text" : uiScriptLocale.MC_ACHIEV_DUNGEON_BONUS, },
-									## ¾÷Àû ¸ñ·Ï ´øÀü º¸³Ê½º ³¡
+									## Â¾Ã·Ã€Ã» Â¸Ã±Â·Ã Â´Ã¸Ã€Ã¼ ÂºÂ¸Â³ÃŠÂ½Âº Â³Â¡
 									{ "name" : "achiev_bonus_tab_end_img",			"type" : "image", "x" : 0, "y" : 380, "horizontal_align":"center", "image" : ACHIEV_ROOT_PATH+"achiev_bonus_tab_img.sub", },		
 								),
 							},
-							## ¾÷Àû ¸ğµ¨ À©µµ¿ì
-							## ¸ğµç ¹öÆ°µéÀº »ç¿ë ¾ÈÇÏ±â·Î ÇùÀÇ, ±×´ë·Î È¤½Ã ¸ô¶ó ÀÌ¹ÌÁö·Î ¾ÈÇÏ°í ¹öÆ°À¸·Î µÒ
-							## ÀÛµ¿ÇÏ´Â°Ç text µé.
+							## Â¾Ã·Ã€Ã» Â¸Ã°ÂµÂ¨ Ã€Â©ÂµÂµÂ¿Ã¬
+							## Â¸Ã°ÂµÃ§ Â¹Ã¶Ã†Â°ÂµÃ©Ã€Âº Â»Ã§Â¿Ã« Â¾ÃˆÃ‡ÃÂ±Ã¢Â·Ã Ã‡Ã¹Ã€Ã‡, Â±Ã—Â´Ã«Â·Ã ÃˆÂ¤Â½Ãƒ Â¸Ã´Â¶Ã³ Ã€ÃŒÂ¹ÃŒÃÃ¶Â·Ã Â¾ÃˆÃ‡ÃÂ°Ã­ Â¹Ã¶Ã†Â°Ã€Â¸Â·Ã ÂµÃ’
+							## Ã€Ã›ÂµÂ¿Ã‡ÃÂ´Ã‚Â°Ã‡ text ÂµÃ©.
 							{ 
 								"name" : "achiev_card_model_window", "type" : "window", "style" : ("attach",), "x" :  0, "y" : 23, "width" : 240, "height" : 407, 
 								"children" :
@@ -1514,7 +1514,7 @@ if app.ENABLE_MONSTER_CARD_ACHIEV:
 							},							
 						),
 					},
-					## ¾÷Àû ¸ñ·Ï ´øÀü ¸®½ºÆ® scroll bar
+					## Â¾Ã·Ã€Ã» Â¸Ã±Â·Ã Â´Ã¸Ã€Ã¼ Â¸Â®Â½ÂºÃ†Â® scroll bar
 					{ "name" : "achiev_bonus_list_scrollbar",		"type" : "scrollbar", "x" : 497+225, "y" : 110, "horizontal_align":"left", "size" : 303, },
 				),
 			},
@@ -1795,7 +1795,7 @@ else:
 								"x" : 0,
 								"y" : 1,
 								"all_align" : "center",
-								"text" : "1 ´Ü°è ¹Ì¼Ç",
+								"text" : "1 Â´ÃœÂ°Ã¨ Â¹ÃŒÂ¼Ã‡",
 							},
 						),
 					},
@@ -2044,7 +2044,7 @@ else:
 					},
 					
 					## selected card image
-					## ÃÊ»óÈ­0
+					## ÃƒÃŠÂ»Ã³ÃˆÂ­0
 					{
 						"name" : "selected_img0",
 						"type" : "image",
@@ -2054,7 +2054,7 @@ else:
 						
 						"image" : ROOT_PATH + "empty_card.sub",
 					},
-					## ¹Ì¼Ç Å¬¸®¾î 0
+					## Â¹ÃŒÂ¼Ã‡ Ã…Â¬Â¸Â®Â¾Ã® 0
 					{
 						"name" : "selected_clear_img0",
 						"type" : "image",
@@ -2064,7 +2064,7 @@ else:
 						
 						"image" : ROOT_PATH + "clear_img.sub",
 					},
-					## ÇÁ·¹ÀÓ 0
+					## Ã‡ÃÂ·Â¹Ã€Ã“ 0
 					{
 						"name" : "selected_frame0",
 						"type" : "image",
@@ -2074,7 +2074,7 @@ else:
 						"y" : 136 - 75,
 						"image" : ROOT_PATH + "card_frame.sub",
 					},
-					## ÃâÇöÁö¿ª0
+					## ÃƒÃ¢Ã‡Ã¶ÃÃ¶Â¿Âª0
 					{
 						"name" : "selected_area_window0",
 						"type" : "window",
@@ -2088,7 +2088,7 @@ else:
 							{ "name" : "selected_area0", "type" : "image", "x" : 0, "y" : 0, "image" : ROOT_PATH + "area_bg.sub", },						
 						),
 					},
-					## ÃÊ»óÈ­1
+					## ÃƒÃŠÂ»Ã³ÃˆÂ­1
 					{
 						"name" : "selected_img1",
 						"type" : "image",
@@ -2098,7 +2098,7 @@ else:
 						
 						"image" : ROOT_PATH + "empty_card.sub",
 					},
-					## ¹Ì¼Ç Å¬¸®¾î 1
+					## Â¹ÃŒÂ¼Ã‡ Ã…Â¬Â¸Â®Â¾Ã® 1
 					{
 						"name" : "selected_clear_img1",
 						"type" : "image",
@@ -2108,7 +2108,7 @@ else:
 						
 						"image" : ROOT_PATH + "clear_img.sub",
 					},
-					## ÃâÇöÁö¿ª1
+					## ÃƒÃ¢Ã‡Ã¶ÃÃ¶Â¿Âª1
 					{
 						"name" : "selected_area_window1",
 						"type" : "window",
@@ -2122,7 +2122,7 @@ else:
 							{ "name" : "selected_area1", "type" : "image", "x" : 0, "y" : 0, "image" : ROOT_PATH + "area_bg.sub", },
 						),
 					},
-					## ÇÁ·¹ÀÓ 1
+					## Ã‡ÃÂ·Â¹Ã€Ã“ 1
 					{
 						"name" : "selected_frame1",
 						"type" : "image",
@@ -2130,7 +2130,7 @@ else:
 						"y" : 136 - 75,
 						"image" : ROOT_PATH + "card_frame.sub",
 					},
-					## ÃÊ»óÈ­2
+					## ÃƒÃŠÂ»Ã³ÃˆÂ­2
 					{
 						"name" : "selected_img2",
 						"type" : "image",
@@ -2140,7 +2140,7 @@ else:
 						
 						"image" : ROOT_PATH + "empty_card.sub",
 					},
-					## ¹Ì¼Ç Å¬¸®¾î 2
+					## Â¹ÃŒÂ¼Ã‡ Ã…Â¬Â¸Â®Â¾Ã® 2
 					{
 						"name" : "selected_clear_img2",
 						"type" : "image",
@@ -2150,7 +2150,7 @@ else:
 						
 						"image" : ROOT_PATH + "clear_img.sub",
 					},
-					## ÃâÇöÁö¿ª2
+					## ÃƒÃ¢Ã‡Ã¶ÃÃ¶Â¿Âª2
 					{
 						"name" : "selected_area_window2",
 						"type" : "window",
@@ -2164,7 +2164,7 @@ else:
 							{ "name" : "selected_area2", "type" : "image", "x" : 0, "y" : 0, "image" : ROOT_PATH + "area_bg.sub", },
 						),
 					},
-					## ÇÁ·¹ÀÓ 2
+					## Ã‡ÃÂ·Â¹Ã€Ã“ 2
 					{
 						"name" : "selected_frame2",
 						"type" : "image",
@@ -2175,7 +2175,7 @@ else:
 							
 					## Buttons
 					{
-						## ¹Ì¼Ç ¹Ş±â
+						## Â¹ÃŒÂ¼Ã‡ Â¹ÃÂ±Ã¢
 						"name" : "recive_mission_button",
 						"type" : "button",
 
@@ -2187,7 +2187,7 @@ else:
 						"down_image" : BUTTON_PATH + "recive_mission/recive_mission_button_down.sub",
 					},
 					{
-						## Ä«µå ¹èÄ¡
+						## Ã„Â«ÂµÃ¥ Â¹Ã¨Ã„Â¡
 						"name" : "shuffle_card_button",
 						"type" : "button",
 
@@ -2199,7 +2199,7 @@ else:
 						"down_image" : BUTTON_PATH + "shuffle_card/shuffle_card_button_down.sub",
 					},
 					{
-						## Ä«µå ¹Ş±â
+						## Ã„Â«ÂµÃ¥ Â¹ÃÂ±Ã¢
 						"name" : "reward_card_button",
 						"type" : "button",
 
@@ -2211,7 +2211,7 @@ else:
 						"down_image" : BUTTON_PATH + "reward_card/reward_card_down.sub",
 					},
 					{
-						## ÃÊ±âÈ­
+						## ÃƒÃŠÂ±Ã¢ÃˆÂ­
 						"name" : "mission_init_button",
 						"type" : "button",
 
@@ -2223,7 +2223,7 @@ else:
 						"down_image" : BUTTON_PATH + "mission_init/mission_init_button_down.sub",
 					},
 					{
-						## ¹°À½Ç¥
+						## Â¹Â°Ã€Â½Ã‡Â¥
 						"name" : "init_question_button",
 						"type" : "button",
 
@@ -2248,7 +2248,7 @@ else:
 				"height" : MAIN_WINDOW_HEIGHT,
 				"children" :
 				(
-					## ÃÊ»óÈ­ window
+					## ÃƒÃŠÂ»Ã³ÃˆÂ­ window
 					{
 						"name" : "illustrated_window",
 						"type" : "window",
@@ -2259,7 +2259,7 @@ else:
 						"height" : 351,
 					},
 					
-					## µî±Ş00 window
+					## ÂµÃ®Â±Ã00 window
 					{
 						"name" : "star_window00",
 						"type" : "window",
@@ -2268,7 +2268,7 @@ else:
 						"width" : STAR_WINDOW_WIDTH,
 						"height" : 15,
 					},
-					## µî±Ş01 window
+					## ÂµÃ®Â±Ã01 window
 					{
 						"name" : "star_window01",
 						"type" : "window",
@@ -2277,7 +2277,7 @@ else:
 						"width" : STAR_WINDOW_WIDTH,
 						"height" : 15,
 					},
-					## µî±Ş02 window
+					## ÂµÃ®Â±Ã02 window
 					{
 						"name" : "star_window02",
 						"type" : "window",
@@ -2286,7 +2286,7 @@ else:
 						"width" : STAR_WINDOW_WIDTH,
 						"height" : 15,
 					},
-					## µî±Ş03 window
+					## ÂµÃ®Â±Ã03 window
 					{
 						"name" : "star_window03",
 						"type" : "window",
@@ -2295,7 +2295,7 @@ else:
 						"width" : STAR_WINDOW_WIDTH,
 						"height" : 15,
 					},
-					## µî±Ş10 window
+					## ÂµÃ®Â±Ã10 window
 					{
 						"name" : "star_window10",
 						"type" : "window",
@@ -2304,7 +2304,7 @@ else:
 						"width" : STAR_WINDOW_WIDTH,
 						"height" : 15,
 					},
-					## µî±Ş11 window
+					## ÂµÃ®Â±Ã11 window
 					{
 						"name" : "star_window11",
 						"type" : "window",
@@ -2313,7 +2313,7 @@ else:
 						"width" : STAR_WINDOW_WIDTH,
 						"height" : 15,
 					},
-					## µî±Ş12 window
+					## ÂµÃ®Â±Ã12 window
 					{
 						"name" : "star_window12",
 						"type" : "window",
@@ -2322,7 +2322,7 @@ else:
 						"width" : STAR_WINDOW_WIDTH,
 						"height" : 15,
 					},
-					## µî±Ş13 window
+					## ÂµÃ®Â±Ã13 window
 					{
 						"name" : "star_window13",
 						"type" : "window",
@@ -2332,7 +2332,7 @@ else:
 						"height" : 15,
 					},
 					
-					## ÃâÇöÁö¿ª00
+					## ÃƒÃ¢Ã‡Ã¶ÃÃ¶Â¿Âª00
 					{
 						"name" : "illustrated_area00",
 						"type" : "image",
@@ -2340,7 +2340,7 @@ else:
 						"y" : 268 - 75,
 						"image" : ROOT_PATH + "area_bg.sub",
 					},
-					## ÃâÇöÁö¿ª01
+					## ÃƒÃ¢Ã‡Ã¶ÃÃ¶Â¿Âª01
 					{
 						"name" : "illustrated_area01",
 						"type" : "image",
@@ -2348,7 +2348,7 @@ else:
 						"y" : 268 - 75,
 						"image" : ROOT_PATH + "area_bg.sub",
 					},
-					## ÃâÇöÁö¿ª02
+					## ÃƒÃ¢Ã‡Ã¶ÃÃ¶Â¿Âª02
 					{
 						"name" : "illustrated_area02",
 						"type" : "image",
@@ -2356,7 +2356,7 @@ else:
 						"y" : 268 - 75,
 						"image" : ROOT_PATH + "area_bg.sub",
 					},
-					## ÃâÇöÁö¿ª03
+					## ÃƒÃ¢Ã‡Ã¶ÃÃ¶Â¿Âª03
 					{
 						"name" : "illustrated_area03",
 						"type" : "image",
@@ -2364,7 +2364,7 @@ else:
 						"y" : 268 - 75,
 						"image" : ROOT_PATH + "area_bg.sub",
 					},
-					## ÃâÇöÁö¿ª10
+					## ÃƒÃ¢Ã‡Ã¶ÃÃ¶Â¿Âª10
 					{
 						"name" : "illustrated_area10",
 						"type" : "image",
@@ -2372,7 +2372,7 @@ else:
 						"y" : 469 - 75,
 						"image" : ROOT_PATH + "area_bg.sub",
 					},
-					## ÃâÇöÁö¿ª11
+					## ÃƒÃ¢Ã‡Ã¶ÃÃ¶Â¿Âª11
 					{
 						"name" : "illustrated_area11",
 						"type" : "image",
@@ -2380,7 +2380,7 @@ else:
 						"y" : 469 - 75,
 						"image" : ROOT_PATH + "area_bg.sub",
 					},
-					## ÃâÇöÁö¿ª12
+					## ÃƒÃ¢Ã‡Ã¶ÃÃ¶Â¿Âª12
 					{
 						"name" : "illustrated_area12",
 						"type" : "image",
@@ -2388,7 +2388,7 @@ else:
 						"y" : 469 - 75,
 						"image" : ROOT_PATH + "area_bg.sub",
 					},
-					## ÃâÇöÁö¿ª13
+					## ÃƒÃ¢Ã‡Ã¶ÃÃ¶Â¿Âª13
 					{
 						"name" : "illustrated_area13",
 						"type" : "image",
@@ -2397,7 +2397,7 @@ else:
 						"image" : ROOT_PATH + "area_bg.sub",
 					},
 					
-					## ¸ğµ¨ ºä
+					## Â¸Ã°ÂµÂ¨ ÂºÃ¤
 					{
 						"name" : "model_view_window",
 						"type" : "window",
@@ -2537,7 +2537,7 @@ else:
 
 								"index" : 0,
 							},
-							## »ó ¹öÆ°
+							## Â»Ã³ Â¹Ã¶Ã†Â°
 							{
 								"name" : "mv_up_camera_button",
 								"type" : "button",
@@ -2548,7 +2548,7 @@ else:
 								"over_image" 	: BUTTON_PATH + "up_camera/up_camera_button_over.sub",
 								"down_image" 	: BUTTON_PATH + "up_camera/up_camera_button_down.sub",
 							},
-							## ÇÏ ¹öÆ°
+							## Ã‡Ã Â¹Ã¶Ã†Â°
 							{
 								"name" : "mv_down_camera_button",
 								"type" : "button",
@@ -2559,7 +2559,7 @@ else:
 								"over_image" 	: BUTTON_PATH + "down_camera/down_camera_button_over.sub",
 								"down_image" 	: BUTTON_PATH + "down_camera/down_camera_button_down.sub",
 							},
-							## ¿ŞÂÊ È¸Àü ¹öÆ°
+							## Â¿ÃÃ‚ÃŠ ÃˆÂ¸Ã€Ã¼ Â¹Ã¶Ã†Â°
 							{
 								"name" : "mv_left_rotation_button",
 								"type" : "button",
@@ -2570,7 +2570,7 @@ else:
 								"over_image" 	: BUTTON_PATH + "left_rotation/left_rotation_button_over.sub",
 								"down_image" 	: BUTTON_PATH + "left_rotation/left_rotation_button_down.sub",
 							},
-							## ¿À¸¥ÂÊ È¸Àü ¹öÆ°
+							## Â¿Ã€Â¸Â¥Ã‚ÃŠ ÃˆÂ¸Ã€Ã¼ Â¹Ã¶Ã†Â°
 							{
 								"name" : "mv_right_rotation_button", 
 								"type" : "button",
@@ -2581,7 +2581,7 @@ else:
 								"over_image" 	: BUTTON_PATH + "right_rotation/right_rotation_button_over.sub",
 								"down_image" 	: BUTTON_PATH + "right_rotation/right_rotation_button_down.sub",
 							},
-							## ÃÊ±âÈ­ ¹öÆ°
+							## ÃƒÃŠÂ±Ã¢ÃˆÂ­ Â¹Ã¶Ã†Â°
 							{
 								"name" : "mv_reset_button",
 								"type" : "button",
@@ -2592,7 +2592,7 @@ else:
 								"over_image" 	: BUTTON_PATH + "mv_reset/mv_reset_button_over.sub",
 								"down_image" 	: BUTTON_PATH + "mv_reset/mv_reset_button_down.sub",
 							},
-							## È®´ë
+							## ÃˆÂ®Â´Ã«
 							{
 								"name" : "mv_zoomin_button",
 								"type" : "button",
@@ -2603,7 +2603,7 @@ else:
 								"over_image" 	: BUTTON_PATH + "zoomin/zoomin_rotation_button_over.sub",
 								"down_image" 	: BUTTON_PATH + "zoomin/zoomin_rotation_button_down.sub",
 							},
-							## Ãà¼Ò
+							## ÃƒÃ Â¼Ã’
 							{
 								"name" : "mv_zoomout_button", 
 								"type" : "button",
@@ -2665,7 +2665,7 @@ else:
 									},
 									{ "name" : "MV_countText", "type" : "text", "x" : 0, "y" : 0, "all_align" : "center", "text" : "", },								),
 							},
-							## ½Â±Ş ¹öÆ°
+							## Â½Ã‚Â±Ã Â¹Ã¶Ã†Â°
 							{
 								"name" : "promotion_button",
 								"type" : "button",
@@ -2677,7 +2677,7 @@ else:
 								"over_image" : BUTTON_PATH + "promotion/promotion_button_over.sub",
 								"down_image" : BUTTON_PATH + "promotion/promotion_button_down.sub",
 							},
-							## ±³È¯ ¹öÆ°
+							## Â±Â³ÃˆÂ¯ Â¹Ã¶Ã†Â°
 							{
 								"name" : "exchange_button",
 								"type" : "button",
@@ -2689,7 +2689,7 @@ else:
 								"over_image" : BUTTON_PATH + "trade_card/trade_card_button_over.sub",
 								"down_image" : BUTTON_PATH + "trade_card/trade_card_button_down.sub",
 							},
-							## ¸ğ¼Ç ¹öÆ°
+							## Â¸Ã°Â¼Ã‡ Â¹Ã¶Ã†Â°
 							{
 								"name" : "motion_button",
 								"type" : "button",
@@ -2701,7 +2701,7 @@ else:
 								"over_image" : BUTTON_PATH + "motion/motion_button_over.sub",
 								"down_image" : BUTTON_PATH + "motion/motion_button_down.sub",
 							},
-							## º¯½Å ¹öÆ°
+							## ÂºÂ¯Â½Ã… Â¹Ã¶Ã†Â°
 							{
 								"name" : "poly_button",
 								"type" : "button",
@@ -2713,7 +2713,7 @@ else:
 								"over_image" : BUTTON_PATH + "poly/poly_button_over.sub",
 								"down_image" : BUTTON_PATH + "poly/poly_button_down.sub",
 							},
-							## ÀÌµ¿ ¹öÆ°
+							## Ã€ÃŒÂµÂ¿ Â¹Ã¶Ã†Â°
 							{
 								"name" : "warp_button",
 								"type" : "button",
@@ -2725,7 +2725,7 @@ else:
 								"over_image" : BUTTON_PATH + "warp/warp_button_over.sub",
 								"down_image" : BUTTON_PATH + "warp/warp_button_down.sub",
 							},
-							## ¼ÒÈ¯ ¹öÆ°
+							## Â¼Ã’ÃˆÂ¯ Â¹Ã¶Ã†Â°
 							{
 								"name" : "summon_button",
 								"type" : "button",
@@ -2741,7 +2741,7 @@ else:
 					},
 					
 					##width 461
-					## ÀÌÀü * 10 ¹öÆ° 13*10
+					## Ã€ÃŒÃ€Ã¼ * 10 Â¹Ã¶Ã†Â° 13*10
 					{
 						"name" : "first_prev_button",
 						"type" : "button",
@@ -2753,7 +2753,7 @@ else:
 						"over_image" 	: "d:/ymir work/ui/privatesearch/private_first_prev_btn_02.sub",
 						"down_image" 	: "d:/ymir work/ui/privatesearch/private_first_prev_btn_01.sub",
 					},
-					## ÀÌÀü ¹öÆ° 10*10
+					## Ã€ÃŒÃ€Ã¼ Â¹Ã¶Ã†Â° 10*10
 					{
 						"name" : "prev_button",
 						"type" : "button",
@@ -2824,7 +2824,7 @@ else:
 						"over_image" 	: "d:/ymir work/ui/privatesearch/private_pagenumber_01.sub",
 						"down_image" 	: "d:/ymir work/ui/privatesearch/private_pagenumber_02.sub",
 					},
-					## ´ÙÀ½ ¹öÆ° 10*10
+					## Â´Ã™Ã€Â½ Â¹Ã¶Ã†Â° 10*10
 					{
 						"name" : "next_button", 
 						"type" : "button",
@@ -2835,7 +2835,7 @@ else:
 						"over_image" 	: "d:/ymir work/ui/privatesearch/private_next_btn_02.sub",
 						"down_image" 	: "d:/ymir work/ui/privatesearch/private_next_btn_01.sub",
 					},
-					## ´ÙÀ½ * 10 ¹öÆ° 13*10
+					## Â´Ã™Ã€Â½ * 10 Â¹Ã¶Ã†Â° 13*10
 					{
 						"name" : "last_next_button", 
 						"type" : "button",

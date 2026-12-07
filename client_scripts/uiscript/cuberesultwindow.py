@@ -40,7 +40,7 @@ window = {
 
 					"children" :
 					(
-						{ "name":"TitleName", "type":"text", "x":77, "y":3, "text":"гу╪╨ ╟А╟З", "text_horizontal_align":"center" },
+						{ "name":"TitleName", "type":"text", "x":77, "y":3, "text":"ц┤ц∙б╪б╨ б╟ц║б╟ц╨", "text_horizontal_align":"center" },
 					),
 				},
 
@@ -72,7 +72,7 @@ window = {
 					"vertical_align" : "bottom",
 					"horizontal_align" : "center",
 
-					"text":"гу╪╨©║ ╪╨╟Ь гъ╫ю╢о╢ы",
+					"text":"ц┤ц∙б╪б╨б©б║ б╪б╨б╟ц╦ ц┤ц÷б╫ц─б╢ц▐б╢ц≥",
 					"text_horizontal_align":"center",
 				},
 

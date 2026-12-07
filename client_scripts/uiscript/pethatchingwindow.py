@@ -76,7 +76,7 @@ window = {
 					"name" : "HatchingMoneyWindow", "type" : "window", "x" : 13, "y" : 132, "width" : 150, "height" : 14, "style" : ("attach",),
 					"children" :
 					(
-						{"name":"HatchingMoney", "type":"text", "x":0, "y":0, "text": "Coin : 100000 ¾ç", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "all_align" : "center"},
+						{"name":"HatchingMoney", "type":"text", "x":0, "y":0, "text": "Coin : 100000 Â¾Ã§", "r":1.0, "g":1.0, "b":1.0, "a":1.0, "all_align" : "center"},
 					),
 				},
 				

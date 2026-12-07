@@ -31,7 +31,7 @@ if not app.ENABLE_GUILD_VOTE_SYSTEM_OFF:
 				
 				"children" :
 				(
-					## Å¸ÀÌÆ² ¹Ù
+					## Ã…Â¸Ã€ÃŒÃ†Â² Â¹Ã™
 					{
 						"name" : "titlebar",
 						"type" : "titlebar",
@@ -53,9 +53,9 @@ if not app.ENABLE_GUILD_VOTE_SYSTEM_OFF:
 						),
 					},
 					
-					## °Å·¡ ±æµå
+					## Â°Ã…Â·Â¡ Â±Ã¦ÂµÃ¥
 					{"name" : "DealGuildName", "type" : "text", "x" : 20, "y" : 40, "text" : uiScriptLocale.GUILD_LANDDEAL_VOTE_DEALGUILDNAME,	},
-					## °Å·¡ ±æµå ÀÌ¸§ ½½·Ô
+					## Â°Ã…Â·Â¡ Â±Ã¦ÂµÃ¥ Ã€ÃŒÂ¸Â§ Â½Â½Â·Ã”
 					{
 						"name" : "dealguildname_slot",
 						"type" : "image",
@@ -84,9 +84,9 @@ if not app.ENABLE_GUILD_VOTE_SYSTEM_OFF:
 							},
 						),
 					},		
-					## °Å·¡ Èñ¸Á¾×
+					## Â°Ã…Â·Â¡ ÃˆÃ±Â¸ÃÂ¾Ã—
 					{"name" : "DealGuildMoney", "type" : "text", "x" : 20, "y" : 70, "text" : uiScriptLocale.GUILD_LANDDEAL_VOTE_DEALGOLD,},
-					## °Å·¡ Èñ¸Á¾× ½½·Ô
+					## Â°Ã…Â·Â¡ ÃˆÃ±Â¸ÃÂ¾Ã— Â½Â½Â·Ã”
 					{
 						"name" : "dealguildmoney_slot",
 						"type" : "image",
@@ -115,7 +115,7 @@ if not app.ENABLE_GUILD_VOTE_SYSTEM_OFF:
 							},
 						),
 					},					
-					## È®ÀÎ ¹öÆ°
+					## ÃˆÂ®Ã€Ã Â¹Ã¶Ã†Â°
 					{
 						"name" : "Lbutton",
 						"type" : "button",
@@ -133,7 +133,7 @@ if not app.ENABLE_GUILD_VOTE_SYSTEM_OFF:
 						"over_image" : "d:/ymir work/ui/public/middle_button_02.sub",
 						"down_image" : "d:/ymir work/ui/public/middle_button_03.sub",
 					},
-					## Ãë¼Ò ¹öÆ°
+					## ÃƒÃ«Â¼Ã’ Â¹Ã¶Ã†Â°
 					{
 						"name" : "Rbutton",
 						"type" : "button",

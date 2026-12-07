@@ -215,7 +215,7 @@ class SelectCharacterWindow(ui.Window):
 
 	def SetEmpire(self, id):
 		self.empireName.SetText(self.EMPIRE_NAME.get(id, ""))
-		if self.flagDict.has_key(id):
+		if (id in self.flagDict):
 			self.flagDict[id].Show()
 
 	def HideAllFlag(self):
@@ -227,7 +227,7 @@ class SelectCharacterWindow(ui.Window):
 			return
 
 		# SLOT4
-		indexArray = range(self.SLOT_COUNT-1, -1, -1)
+		indexArray = list(range(self.SLOT_COUNT-1, -1, -1))
 		for index in indexArray:
 			id=net.GetAccountCharacterSlotDataInteger(index, net.ACCOUNT_CHARACTER_SLOT_ID)
 			race=net.GetAccountCharacterSlotDataInteger(index, net.ACCOUNT_CHARACTER_SLOT_RACE)

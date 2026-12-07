@@ -264,6 +264,12 @@ Compară CPU, RAM, memory management, networking, SQL, code quality, security, c
 - Distinge configurația runtime de source code.
 - Verifică fișierele, funcțiile și variabilele reale; nu inventa structuri sau setări.
 
+### Scopul lucrărilor pe client
+
+- Țintele active pentru fixuri, build și testare sunt MartySama x64 și, când este relevantă, copia lui de diagnostic.
+- M2Dev se consultă doar ca referință pentru portări. Menționarea unui fișier M2Dev într-un raport de bug nu autorizează modificări, build sau deploy pe M2Dev. Lucrează pe M2Dev doar dacă utilizatorul îl cere explicit.
+- Clientul MartySama Win32 se păstrează ca arhivă pentru comparații și rollback. Lucrează pe Win32 doar dacă utilizatorul îl cere explicit.
+
 ### Code changes
 
 - Identifică fișierul, funcția și codul relevant.

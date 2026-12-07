@@ -138,7 +138,7 @@ class SelectEmpireWindow(ui.ScriptWindow):
 		self.empireID = arg
 
 		event.ClearEventSet(self.descIndex)
-		if self.EMPIRE_DESCRIPTION_TEXT_FILE_NAME.has_key(arg):
+		if (arg in self.EMPIRE_DESCRIPTION_TEXT_FILE_NAME):
 			self.descIndex = event.RegisterEventSet(self.EMPIRE_DESCRIPTION_TEXT_FILE_NAME[arg])
 
 			event.SetFontColor(self.descIndex, 0.7843, 0.7843, 0.7843)

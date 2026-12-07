@@ -154,7 +154,7 @@ window = {
 					],
 				},
 				
-				# ÁøÂ¥ ¾Öµé
+				# ÃÃ¸Ã‚Â¥ Â¾Ã–ÂµÃ©
 				{
 					"name"			: "desc_board",
 					"type"			: "bar",
@@ -207,7 +207,7 @@ window = {
 					"image"			: ROOT_PATH + "dividing_line.sub",
 				},
 				
-				# º¸½ºÀ¯Áö½Ã°£
+				# ÂºÂ¸Â½ÂºÃ€Â¯ÃÃ¶Â½ÃƒÂ°Â£
 				{
 					"name" : "run_time_label_text_window",
 					"type" : "window",
@@ -264,7 +264,7 @@ window = {
 					],
 				},
 					
-				# ÈŞ½Ä½Ã°£	
+				# ÃˆÃÂ½Ã„Â½ÃƒÂ°Â£	
 				{
 					"name" : "break_time_label_text_window",
 					"type" : "window",
@@ -321,7 +321,7 @@ window = {
 					],
 				},		
 				
-				# ´©Àûµ¥¹ÌÁö
+				# Â´Â©Ã€Ã»ÂµÂ¥Â¹ÃŒÃÃ¶
 				{
 					"name" : "total_damage_label_text_window",
 					"type" : "window",
@@ -378,7 +378,7 @@ window = {
 					],
 				},	
 			
-				# º¸»ó±âÁØµ¥¹ÌÁö
+				# ÂºÂ¸Â»Ã³Â±Ã¢ÃÃ˜ÂµÂ¥Â¹ÃŒÃÃ¶
 				{
 					"name" : "min_damage_label_text_window",
 					"type" : "window",
@@ -435,7 +435,7 @@ window = {
 					],
 				},	
 				
-				#¹öÆ°
+				#Â¹Ã¶Ã†Â°
 				{
 					"name"			: "ranking_button",
 					"type"			: "button",

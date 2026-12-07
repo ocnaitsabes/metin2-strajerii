@@ -85,7 +85,7 @@ window = {
 					),	
 				},
 				
-				## ÇÊ¿ä¾ÆÀÌÅÛ ½½·Ô
+				## Ã‡ÃŠÂ¿Ã¤Â¾Ã†Ã€ÃŒÃ…Ã› Â½Â½Â·Ã”
 				{
 					"name" : "required_items_slot_window",
 					"type" : "window",
@@ -120,7 +120,7 @@ window = {
 					),
 				},
 				
-				## ¹öÆ°
+				## Â¹Ã¶Ã†Â°
 			    {
 				    "name" : "MatchingButton",
 				    "type" : "button",
@@ -149,7 +149,7 @@ window = {
 				    "down_image" : "d:/ymir work/ui/public/middle_button_03.sub",
 			    },
 			    
-			    ## ´øÀü ¼±ÅÃ Text
+			    ## Â´Ã¸Ã€Ã¼ Â¼Â±Ã…Ãƒ Text
 				{
 					"name" : "dungeon_select_text_window",
 					"type" : "window",
@@ -164,7 +164,7 @@ window = {
 						{"name":"dungeon_select_text", "type":"text", "x":0, "y":0, "text": uiScriptLocale.PARTY_MATCH_TEXT_DUNGEON_SELECT, "color":FONT_COLOR2, "all_align" : "center"},
 					),
 				},
-				## ´øÀü ÀÌ¸§ ¹öÆ°µé
+				## Â´Ã¸Ã€Ã¼ Ã€ÃŒÂ¸Â§ Â¹Ã¶Ã†Â°ÂµÃ©
 				{
 					"name" : "dungeon_select_window",
 					"type" : "window",
@@ -174,7 +174,7 @@ window = {
 					"width" : 130,
 					"height" : 0,
 				},
-				## ´øÀü ¼±ÅÃ ¹öÆ°
+				## Â´Ã¸Ã€Ã¼ Â¼Â±Ã…Ãƒ Â¹Ã¶Ã†Â°
 				{
 					"name" : "dungeon_select_button",
 					"type" : "button",

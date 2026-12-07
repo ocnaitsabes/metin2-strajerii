@@ -18,21 +18,21 @@ window = {
 			"type" : "text",
 			"x" : 18,
 			"y" : 7,
-			"text" : "¹øÈ£",
+			"text" : "Â¹Ã¸ÃˆÂ£",
 		},
 		{
 			"name" : "NamePrint",
 			"type" : "text",
 			"x" : 79,
 			"y" : 7,
-			"text" : "¾ÆÀÌÅÛ ÀÌ¸§",
+			"text" : "Â¾Ã†Ã€ÃŒÃ…Ã› Ã€ÃŒÂ¸Â§",
 		},
 		{
 			"name" : "NamePrint",
 			"type" : "text",
 			"x" : 228,
 			"y" : 7,
-			"text" : "°¡°İ",
+			"text" : "Â°Â¡Â°Ã",
 		},
 
 		{
@@ -51,7 +51,7 @@ window = {
 					"type" : "text",
 					"x" : 0,
 					"y" : 0,
-					"text" : "¾ÆÀÌÅÛ °Ë»öÇÏ±â",
+					"text" : "Â¾Ã†Ã€ÃŒÃ…Ã› Â°Ã‹Â»Ã¶Ã‡ÃÂ±Ã¢",
 					"all_align" : "center",
 				},
 
@@ -63,7 +63,7 @@ window = {
 			"type" : "text",
 			"x" : SEARCHING_AREA_X_POS + 5,
 			"y" : SEARCHING_AREA_Y_POS + 24,
-			"text" : "¾ÆÀÌÅÛÀÌ¸§",
+			"text" : "Â¾Ã†Ã€ÃŒÃ…Ã›Ã€ÃŒÂ¸Â§",
 		},
 		{
 			"name" : "SearchingNameSlot",
@@ -78,7 +78,7 @@ window = {
 			"type" : "text",
 			"x" : SEARCHING_AREA_X_POS + 5,
 			"y" : SEARCHING_AREA_Y_POS + 44,
-			"text" : "¹øÈ£·ÎÃ£±â",
+			"text" : "Â¹Ã¸ÃˆÂ£Â·ÃÃƒÂ£Â±Ã¢",
 		},
 		{
 			"name" : "SearchingIDSlot",
@@ -93,7 +93,7 @@ window = {
 			"type" : "text",
 			"x" : SEARCHING_AREA_X_POS + 205,
 			"y" : SEARCHING_AREA_Y_POS + 24,
-			"text" : "¼ÒÄÏ¿©ºÎ",
+			"text" : "Â¼Ã’Ã„ÃÂ¿Â©ÂºÃ",
 		},
 
 		{
@@ -101,7 +101,7 @@ window = {
 			"type" : "button",
 			"x" : SEARCHING_AREA_X_POS + 295,
 			"y" : SEARCHING_AREA_Y_POS + 20,
-			"text" : "Ã£±â",
+			"text" : "ÃƒÂ£Â±Ã¢",
 			"default_image" : "d:/ymir work/ui/public/small_button_01.sub",
 			"over_image" : "d:/ymir work/ui/public/small_button_02.sub",
 			"down_image" : "d:/ymir work/ui/public/small_button_03.sub",
@@ -111,7 +111,7 @@ window = {
 			"type" : "button",
 			"x" : SEARCHING_AREA_X_POS + 295,
 			"y" : SEARCHING_AREA_Y_POS + 40,
-			"text" : "Ã£±â",
+			"text" : "ÃƒÂ£Â±Ã¢",
 			"default_image" : "d:/ymir work/ui/public/small_button_01.sub",
 			"over_image" : "d:/ymir work/ui/public/small_button_02.sub",
 			"down_image" : "d:/ymir work/ui/public/small_button_03.sub",

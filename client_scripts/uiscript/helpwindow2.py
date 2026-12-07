@@ -145,12 +145,12 @@ window = {
 				{
 					"name" : "help_02_01", "type" : "text", "outline" : 1,
 					"x" : 0, "y" : SCREEN_HEIGHT * HEIGHT_STEP*0,
-					"text" : "- �����ٶ󸶹ٻ� 01",
+					"text" : "- °¡³ª´Ù¶ó¸¶¹Ù»ç 01",
 				},
 				{
 					"name" : "help_02_02", "type" : "text", "outline" : 1,
 					"x" : 0, "y" : HEIGHT_STEP*1,
-					"text" : "- �����ٶ󸶹ٻ� 02",
+					"text" : "- °¡³ª´Ù¶ó¸¶¹Ù»ç 02",
 				},
 
 			),

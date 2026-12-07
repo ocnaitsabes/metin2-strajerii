@@ -85,6 +85,10 @@ class SECTREE
 		{
 			// <Factor> Using snapshot copy to avoid side-effects
 			FCollectEntity collector;
+			size_t count = 0;
+			for (const auto* sectree : m_neighbor_list)
+				count += sectree->m_set_entity.size();
+			collector.result.reserve(count);
 #ifdef __clang__
 			LPSECTREE_LIST::const_iterator it = m_neighbor_list.begin();
 #else

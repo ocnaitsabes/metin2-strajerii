@@ -31,7 +31,7 @@ window = {
 					"x" : 10,
 					"y" : 17,
 
-					"text" : "½ºÅ³Æ÷ÀÎÆ® ¸®¼Â",
+					"text" : "Â½ÂºÃ…Â³Ã†Ã·Ã€ÃŽÃ†Â® Â¸Â®Â¼Ã‚",
 
 					"default_image" : ROOT + "XLarge_Button_01.sub",
 					"over_image" : ROOT + "XLarge_Button_02.sub",
@@ -45,7 +45,7 @@ window = {
 					"x" : 10,
 					"y" : 57,
 
-					"text" : "Ãë¼Ò",
+					"text" : "ÃƒÃ«Â¼Ã’",
 
 					"default_image" : ROOT + "XLarge_Button_01.sub",
 					"over_image" : ROOT + "XLarge_Button_02.sub",

@@ -327,27 +327,20 @@ void CInputDB::PlayerLoad(LPDESC d, const char * data) const
 		return;
 
 	long lMapIndex = pTab->lMapIndex;
-	PIXEL_POSITION pos;
-
+	PIXEL_POSITION pos = {pTab->x, pTab->y, pTab->z};
+	auto& sectree = SECTREE_MANAGER::instance();
 	if (lMapIndex == 0)
 	{
-		lMapIndex = SECTREE_MANAGER::instance().GetMapIndex(pTab->x, pTab->y);
-
+		lMapIndex = sectree.GetMapIndex(pos.x, pos.y);
 		if (lMapIndex == 0)
 		{
-			lMapIndex = EMPIRE_START_MAP(d->GetAccountTable().bEmpire);
-			pos.x = EMPIRE_START_X(d->GetAccountTable().bEmpire);
-			pos.y = EMPIRE_START_Y(d->GetAccountTable().bEmpire);
-		}
-		else
-		{
-			pos.x = pTab->x;
-			pos.y = pTab->y;
+			lMapIndex = EMPIRE_START_MAP(d->GetEmpire());
+			pos.x = EMPIRE_START_X(d->GetEmpire());
+			pos.y = EMPIRE_START_Y(d->GetEmpire());
 		}
 	}
-	pTab->lMapIndex = lMapIndex;
 
-	if (!SECTREE_MANAGER::instance().GetValidLocation(pTab->lMapIndex, pTab->x, pTab->y, lMapIndex, pos, d->GetEmpire()))
+	if (!sectree.GetValidLocation(lMapIndex, pos.x, pos.y, lMapIndex, pos, d->GetEmpire()))
 	{
 		sys_err("InputDB::PlayerLoad : cannot find valid location %d x %d (name: %s)", pTab->x, pTab->y, pTab->name);
 #ifdef ENABLE_GOHOME_IF_MAP_NOT_EXIST
@@ -359,10 +352,6 @@ void CInputDB::PlayerLoad(LPDESC d, const char * data) const
 		return;
 #endif
 	}
-
-	pTab->x = pos.x;
-	pTab->y = pos.y;
-	pTab->lMapIndex = lMapIndex;
 
 	if (d->GetCharacter() || d->IsPhase(PHASE_GAME))
 	{
@@ -376,6 +365,27 @@ void CInputDB::PlayerLoad(LPDESC d, const char * data) const
 		sys_err("InputDB: PlayerLoad : %s already exist in game", pTab->name);
 		return;
 	}
+
+	// Send the same position in MainCharacterPacket that Entergame will use.
+	const PIXEL_POSITION requested = pos;
+	if (!sectree.GetMovablePosition(lMapIndex, pos.x, pos.y, pos) &&
+		(!sectree.GetRecallPositionByEmpire(lMapIndex, d->GetEmpire(), pos) ||
+		 !sectree.GetMovablePosition(lMapIndex, pos.x, pos.y, pos)))
+	{
+		sys_err("InputDB::PlayerLoad: no movable spawn in map %ld for %s at (%ld, %ld)",
+			lMapIndex, pTab->name, requested.x, requested.y);
+		d->SetPhase(PHASE_CLOSE);
+		return;
+	}
+
+	if (requested.x != pos.x || requested.y != pos.y)
+		sys_log(0, "InputDB::PlayerLoad: adjusted spawn for %s in map %ld from (%ld, %ld) to (%ld, %ld)",
+			pTab->name, lMapIndex, requested.x, requested.y, pos.x, pos.y);
+
+	pTab->x = pos.x;
+	pTab->y = pos.y;
+	pTab->z = pos.z;
+	pTab->lMapIndex = lMapIndex;
 
 	const LPCHARACTER ch = CHARACTER_MANAGER::instance().CreateCharacter(pTab->name, pTab->id);
 

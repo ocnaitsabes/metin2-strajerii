@@ -69,8 +69,8 @@ window = {
 							"height" : 200,
 					
 							"slot" : (
-								{"index":0, "x":26, "y":20, "width":31, "height":96},  # ¸ÞÀÎ
-								{"index":1, "x":125, "y":20, "width":31, "height":96},  # ¼­ºê
+								{"index":0, "x":26, "y":20, "width":31, "height":96},  # Â¸ÃžÃ€ÃŽ
+								{"index":1, "x":125, "y":20, "width":31, "height":96},  # Â¼Â­ÂºÃª
 							),
 						},
 						{
@@ -84,12 +84,12 @@ window = {
 							"height" : 31,
 					
 							"slot" : (
-								{"index":0, "x":1, "y":1, "width":31, "height":31},  # À¯·á¾ÆÀÌÅÛ
+								{"index":0, "x":1, "y":1, "width":31, "height":31},  # Ã€Â¯Â·Ã¡Â¾Ã†Ã€ÃŒÃ…Ã›
 							),
 						},
 					),
 				},
-				## ºñ¿ë
+				## ÂºÃ±Â¿Ã«
 				{
 					"name" : "Cost",
 					"type" : "text",

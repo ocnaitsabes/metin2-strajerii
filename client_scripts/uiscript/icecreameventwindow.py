@@ -72,7 +72,7 @@ window = {
 			"width"		: WINDOW_WIDTH,
 			"height"	: WINDOW_HEIGHT,
 			
-			## ¿©¸§ ÀÌº¥Æ®
+			## Â¿Â©Â¸Â§ Ã€ÃŒÂºÂ¥Ã†Â®
 			"title"		: uiScriptLocale.ICECREAM_EVENT_TITL,
 
 			"children" :
@@ -193,7 +193,7 @@ window = {
 							"rect" : (0.0, 0.0, MAIN_WINDOW_PATTERN_X_COUNT, MAIN_WINDOW_PATTERN_Y_COUNT),
 						},
 
-						## °¡·Î °æ°è ¶óÀÎ
+						## Â°Â¡Â·ÃŽ Â°Ã¦Â°Ã¨ Â¶Ã³Ã€ÃŽ
 						{
 							"name" : "line_window_horizontal_boundary_left_line",
 							"type" : "image",
@@ -228,7 +228,7 @@ window = {
 							"rect" : (0.0, 0.0, MAIN_WINDOW_PATTERN_X_COUNT+1, 0),
 						},
 
-						## ¼¼·Î °æ°è¶óÀÎ
+						## Â¼Â¼Â·ÃŽ Â°Ã¦Â°Ã¨Â¶Ã³Ã€ÃŽ
 						#{
 						#	"name" : "line_window_vertical_boundary_top_line",
 						#	"type" : "image",

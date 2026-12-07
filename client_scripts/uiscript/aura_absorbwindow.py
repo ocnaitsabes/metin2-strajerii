@@ -69,9 +69,9 @@ window = {
 							"height" : 200,
 					
 							"slot" : (
-								{"index":0, "x":26, "y":41, "width":31, "height":31},  # ¸ÞÀÎ
-								{"index":1, "x":125, "y":8, "width":31, "height":96},  # ¼­ºê
-								{"index":2, "x":75, "y":126, "width":31, "height":31}, # °á°ú
+								{"index":0, "x":26, "y":41, "width":31, "height":31},  # Â¸ÃžÃ€ÃŽ
+								{"index":1, "x":125, "y":8, "width":31, "height":96},  # Â¼Â­ÂºÃª
+								{"index":2, "x":75, "y":126, "width":31, "height":31}, # Â°Ã¡Â°Ãº
 							),
 						},
 					),

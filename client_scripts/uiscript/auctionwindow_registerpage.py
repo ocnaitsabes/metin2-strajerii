@@ -42,7 +42,7 @@ window = {
 			"y" : 150,
 			"horizontal_align" : "center",
 			"text_horizontal_align" : "center",
-			"text" : "¾ÆÀÌÅÛÀ» ÀÌ°÷¿¡ µå·¡±×ÇÏ¿© ³Ö¾îÁÖ¼¼¿ä",
+			"text" : "Â¾Ã†Ã€ÃŒÃ…Ã›Ã€Â» Ã€ÃŒÂ°Ã·Â¿Â¡ ÂµÃ¥Â·Â¡Â±Ã—Ã‡ÃÂ¿Â© Â³Ã–Â¾Ã®ÃÃ–Â¼Â¼Â¿Ã¤",
 		},
 
 		{
@@ -50,7 +50,7 @@ window = {
 			"type" : "text",
 			"x" : 70,
 			"y" : 185,
-			"text" : "¸Å¸Å ÃÖÀú°¡",
+			"text" : "Â¸Ã…Â¸Ã… ÃƒÃ–Ã€ÃºÂ°Â¡",
 		},
 		{
 			"name" : "LowerSellingPriceSlot",
@@ -76,7 +76,7 @@ window = {
 			"type" : "text",
 			"x" : 70,
 			"y" : 205,
-			"text" : "¸Å¸Å Æò±Õ°¡",
+			"text" : "Â¸Ã…Â¸Ã… Ã†Ã²Â±Ã•Â°Â¡",
 		},
 		{
 			"name" : "AverageSellingPriceSlot",
@@ -123,7 +123,7 @@ window = {
 			"x" : 230,
 			"y" : 250 - 3,
 
-			"text" : "µî·Ï",
+			"text" : "ÂµÃ®Â·Ã",
 
 			"default_image" : "d:/ymir work/ui/public/small_button_01.sub",
 			"over_image" : "d:/ymir work/ui/public/small_button_02.sub",

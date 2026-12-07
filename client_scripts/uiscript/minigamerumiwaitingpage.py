@@ -183,7 +183,7 @@ if app.ENABLE_OKEY_EVENT_FLAG_RENEWAL:
 								"rect"	: (0.0, 0.0, 18, 16),
 							},
 
-							## °¡·Î °æ°è ¶óÀÎ
+							## Â°Â¡Â·ÃŽ Â°Ã¦Â°Ã¨ Â¶Ã³Ã€ÃŽ
 							{
 								"name"	: "line_window_horizontal_boundary_left_line",
 								"type"	: "image",

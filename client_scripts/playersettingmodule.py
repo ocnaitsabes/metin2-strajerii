@@ -123,8 +123,8 @@ def RegisterSkill(race, group, empire=0):
 	job = chr.RaceToJob(race)
 
 	## Character Skill
-	if SKILL_INDEX_DICT.has_key(job):
-		if SKILL_INDEX_DICT[job].has_key(group):
+	if (job in SKILL_INDEX_DICT):
+		if (group in SKILL_INDEX_DICT[job]):
 
 			activeSkillList = SKILL_INDEX_DICT[job][group]
 
@@ -496,31 +496,31 @@ def __LoadGameEffect():
 	EmoticonStr = "d:/ymir work/effect/etc/emoticon/"
 
 	chrmgr.RegisterEffect(chrmgr.EFFECT_EMOTICON+0, "", EmoticonStr+"sweat.mse")
-	net.RegisterEmoticonString("(»≤¥Á)")
+	net.RegisterEmoticonString("(√à¬≤¬¥√ß)")
 
 	chrmgr.RegisterEffect(chrmgr.EFFECT_EMOTICON+1, "", EmoticonStr+"money.mse")
-	net.RegisterEmoticonString("(µ∑)")
+	net.RegisterEmoticonString("(¬µ¬∑)")
 
 	chrmgr.RegisterEffect(chrmgr.EFFECT_EMOTICON+2, "", EmoticonStr+"happy.mse")
-	net.RegisterEmoticonString("(±‚ª›)")
+	net.RegisterEmoticonString("(¬±√¢¬ª√ù)")
 
 	chrmgr.RegisterEffect(chrmgr.EFFECT_EMOTICON+3, "", EmoticonStr+"love_s.mse")
-	net.RegisterEmoticonString("(¡¡æ∆)")
+	net.RegisterEmoticonString("(√Å√Å¬æ√Ü)")
 
 	chrmgr.RegisterEffect(chrmgr.EFFECT_EMOTICON+4, "", EmoticonStr+"love_l.mse")
-	net.RegisterEmoticonString("(ªÁ∂˚)")
+	net.RegisterEmoticonString("(¬ª√ß¬∂√ª)")
 
 	chrmgr.RegisterEffect(chrmgr.EFFECT_EMOTICON+5, "", EmoticonStr+"angry.mse")
-	net.RegisterEmoticonString("(∫–≥Î)")
+	net.RegisterEmoticonString("(¬∫√ê¬≥√´)")
 
 	chrmgr.RegisterEffect(chrmgr.EFFECT_EMOTICON+6, "", EmoticonStr+"aha.mse")
-	net.RegisterEmoticonString("(æ∆«œ)")
+	net.RegisterEmoticonString("(¬æ√Ü√á√è)")
 
 	chrmgr.RegisterEffect(chrmgr.EFFECT_EMOTICON+7, "", EmoticonStr+"gloom.mse")
-	net.RegisterEmoticonString("(øÏøÔ)")
+	net.RegisterEmoticonString("(¬ø√¨¬ø√Ø)")
 
 	chrmgr.RegisterEffect(chrmgr.EFFECT_EMOTICON+8, "", EmoticonStr+"sorry.mse")
-	net.RegisterEmoticonString("(¡Àº€)")
+	net.RegisterEmoticonString("(√Å√ã¬º√õ)")
 
 	chrmgr.RegisterEffect(chrmgr.EFFECT_EMOTICON+9, "", EmoticonStr+"!_mix_back.mse")
 	net.RegisterEmoticonString("(!)")

@@ -2,7 +2,7 @@ class Sandbox(object):
 	# DO NOT REMOVE ANY ENTRY OF WHITE LIST
 	# THIS ENTIES ARE USED FOR Sandbox.
 	# 	(If sys.modules['__main__'] is changed, you can see the hell.)
-	WHITE_LIST = ['__builtin__', 'types', __name__.lower(), '__main__', 'sys']
+	WHITE_LIST = ['__builtin__', 'builtins', 'types', __name__.lower(), '__main__', 'sys']
 	def __init__(self, prevent_imported_modules = False, allowed_modules = []):
 		self.prevent_imported_modules = prevent_imported_modules
 		self.allowed_modules = [module.lower() for module in allowed_modules]
@@ -13,7 +13,7 @@ class Sandbox(object):
 
 		for allowed_module_name in self.allowed_modules:
 			try:
-				exec 'import {0}'.format(allowed_module_name)
+				exec('import {0}'.format(allowed_module_name))
 
 			except:
 				# Just now, pass the exception.
@@ -37,10 +37,10 @@ class Sandbox(object):
 						sys.modules[k] = None
 
 		try:
-			f = open(filename, 'rb')
+			f = open(filename, 'r')
 			data = f.read()
 			code = compile(data, filename, 'exec')
-			exec code in dic
+			exec(code, dic)
 
 		except Exception as e:
 			old_modules['dbg'].TraceError("UISCRIPT_LOAD_ERROR: %s [filename %s]" % (str(e), filename)) # @fixme004 (sys.stderr.write to dbg.TraceError)
@@ -48,10 +48,10 @@ class Sandbox(object):
 		finally:
 			# Restore original settings.
 			#sys.modules = old_modules# <- This is not effective. I don't know why, but I guess some where got old sys.modules reference and access old one.
-			for k, v in sys.modules.items():
+			for k in list(sys.modules.keys()):
 				if not k in old_modules:
 					del sys.modules[k]
-			for k, v in old_modules.items():
+			for k, v in list(old_modules.items()):
 				sys.modules[k] = v
 
 			sys.path = old_path

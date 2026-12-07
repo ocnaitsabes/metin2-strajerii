@@ -283,7 +283,7 @@ class OptionDialog(ui.ScriptWindow):
 	def __SetPKMode(self, mode):
 		for btn in self.pvpModeButtonDict.values():
 			btn.SetUp()
-		if self.pvpModeButtonDict.has_key(mode):
+		if (mode in self.pvpModeButtonDict):
 			self.pvpModeButtonDict[mode].Down()
 
 	def __SetPeacePKMode(self):

@@ -68,10 +68,10 @@ window = {
 							"height" : BG_HEIGHT,
 					
 							"slot" : (
-								{"index":SLOT_INDEX_WEAPON,		"x":83-BG_START_X,	"y":48-BG_START_Y,	"width":32, "height":32},	# »ó( ¹«±â )
-								{"index":SLOT_INDEX_ELEMENT,	"x":83-BG_START_X,	"y":162-BG_START_Y,	"width":32, "height":32},	# ÇÏ( ¿¤¸®¸àÅ» )
-								{"index":SLOT_INDEX_ARMOR,		"x":26-BG_START_X,	"y":105-BG_START_Y,	"width":32, "height":32},	# ÁÂ( ¹æ¾î±¸ )
-								{"index":SLOT_INDEX_ACCE,		"x":140-BG_START_X,	"y":105-BG_START_Y,	"width":32, "height":32},	# ¿ì( ¾×¼¼¼­¸® )
+								{"index":SLOT_INDEX_WEAPON,		"x":83-BG_START_X,	"y":48-BG_START_Y,	"width":32, "height":32},	# Â»Ã³( Â¹Â«Â±Ã¢ )
+								{"index":SLOT_INDEX_ELEMENT,	"x":83-BG_START_X,	"y":162-BG_START_Y,	"width":32, "height":32},	# Ã‡Ã( Â¿Â¤Â¸Â®Â¸Ã Ã…Â» )
+								{"index":SLOT_INDEX_ARMOR,		"x":26-BG_START_X,	"y":105-BG_START_Y,	"width":32, "height":32},	# ÃÃ‚( Â¹Ã¦Â¾Ã®Â±Â¸ )
+								{"index":SLOT_INDEX_ACCE,		"x":140-BG_START_X,	"y":105-BG_START_Y,	"width":32, "height":32},	# Â¿Ã¬( Â¾Ã—Â¼Â¼Â¼Â­Â¸Â® )
 							),
 						},
 						## passive job up slot
@@ -86,7 +86,7 @@ window = {
 							"height" : 32,
 					
 							"slot" : (
-								{"index":SLOT_INDEX_JOB, "x":0,	"y":0,	"width":32, "height":32},	# Áß¾Ó( Á÷¾÷ À¯¹° )
+								{"index":SLOT_INDEX_JOB, "x":0,	"y":0,	"width":32, "height":32},	# ÃÃŸÂ¾Ã“( ÃÃ·Â¾Ã· Ã€Â¯Â¹Â° )
 							),
 						},
 						## passive job down slot
@@ -101,11 +101,11 @@ window = {
 							"height" : 32,
 					
 							"slot" : (
-								{"index":SLOT_INDEX_JOB, "x":0,	"y":0,	"width":32, "height":32},	# Áß¾Ó( Á÷¾÷ À¯¹° )
+								{"index":SLOT_INDEX_JOB, "x":0,	"y":0,	"width":32, "height":32},	# ÃÃŸÂ¾Ã“( ÃÃ·Â¾Ã· Ã€Â¯Â¹Â° )
 							),
 						},
 						
-						## »ó ¹öÆ°
+						## Â»Ã³ Â¹Ã¶Ã†Â°
 						{
 							"name" : "deck_button1",
 							"type" : "radio_button",
@@ -118,7 +118,7 @@ window = {
 							"down_image" : ROOT + "up_button_down.sub",
 						},
 						
-						## ÇÏ ¹öÆ°
+						## Ã‡Ã Â¹Ã¶Ã†Â°
 						{
 							"name" : "deck_button2",
 							"type" : "radio_button",
@@ -133,7 +133,7 @@ window = {
 					),
 				},
 				
-				## ÃæÀü ¹öÆ°
+				## ÃƒÃ¦Ã€Ã¼ Â¹Ã¶Ã†Â°
 				{
 					"name" : "ChargeButton",
 					"type" : "button",
@@ -148,7 +148,7 @@ window = {
 					"text" : uiScriptLocale.PASSIVE_ATTR_UI_CHARGE_BUTTON,
 				},
 
-				## ºÎ¿© ¹öÆ°
+				## ÂºÃÂ¿Â© Â¹Ã¶Ã†Â°
 				{
 					"name" : "AddButton",
 					"type" : "button",
@@ -163,7 +163,7 @@ window = {
 					"text" : uiScriptLocale.PASSIVE_ATTR_UI_ADD_BUTTON,
 				},
 				
-				## È°¼ºÈ­ ¹öÆ°
+				## ÃˆÂ°Â¼ÂºÃˆÂ­ Â¹Ã¶Ã†Â°
 				{
 					"name" : "ActivateButton",
 					"type" : "toggle_button",

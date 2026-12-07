@@ -206,7 +206,7 @@ window = {
 					"name" : "rank1_name_window", "type" : "window", "x" : 15+66, "y" : 60+1, "width" : 115, "height" : 18, "style" : ("attach", "not_pick"),
 					"children" :
 					(
-						{ "name" : "rank1_name", "type":"text", "x":0, "y":0, "text": "�̸�1", "all_align" : "center", },
+						{ "name" : "rank1_name", "type":"text", "x":0, "y":0, "text": "ÀÌ¸§1", "all_align" : "center", },
 					),
 				},
 				{ 
@@ -229,7 +229,7 @@ window = {
 					"name" : "rank2_name_window", "type" : "window", "x" : 15+66, "y" : 60+MENU_RANK_HEIGHT*1 + MENU_RANK_GAP*1+1, "width" : 115, "height" : 18, "style" : ("attach", "not_pick"),
 					"children" :
 					(
-						{ "name" : "rank2_name", "type":"text", "x":0, "y":0, "text": "�̸�2", "all_align" : "center", },
+						{ "name" : "rank2_name", "type":"text", "x":0, "y":0, "text": "ÀÌ¸§2", "all_align" : "center", },
 					),
 				},
 				{ 
@@ -252,7 +252,7 @@ window = {
 					"name" : "rank3_name_window", "type" : "window", "x" : 15+66, "y" : 60+MENU_RANK_HEIGHT*2 + MENU_RANK_GAP*2+1, "width" : 115, "height" : 18, "style" : ("attach", "not_pick"),
 					"children" :
 					(
-						{ "name" : "rank3_name", "type":"text", "x":0, "y":0, "text": "�̸�3", "all_align" : "center", },
+						{ "name" : "rank3_name", "type":"text", "x":0, "y":0, "text": "ÀÌ¸§3", "all_align" : "center", },
 					),
 				},
 				{ 
@@ -275,7 +275,7 @@ window = {
 					"name" : "rank4_name_window", "type" : "window", "x" : 15+66, "y" : 60+MENU_RANK_HEIGHT*3 + MENU_RANK_GAP*3+1, "width" : 115, "height" : 18, "style" : ("attach", "not_pick"),
 					"children" :
 					(
-						{ "name" : "rank4_name", "type":"text", "x":0, "y":0, "text": "�̸�4", "all_align" : "center", },
+						{ "name" : "rank4_name", "type":"text", "x":0, "y":0, "text": "ÀÌ¸§4", "all_align" : "center", },
 					),
 				},
 				{ 
@@ -298,7 +298,7 @@ window = {
 					"name" : "rank5_name_window", "type" : "window", "x" : 15+66, "y" : 60+MENU_RANK_HEIGHT*4 + MENU_RANK_GAP*4+1, "width" : 115, "height" : 18, "style" : ("attach", "not_pick"),
 					"children" :
 					(
-						{ "name" : "rank5_name", "type":"text", "x":0, "y":0, "text": "�̸�5", "all_align" : "center", },
+						{ "name" : "rank5_name", "type":"text", "x":0, "y":0, "text": "ÀÌ¸§5", "all_align" : "center", },
 					),
 				},
 				{ 
@@ -321,7 +321,7 @@ window = {
 					"name" : "rank6_name_window", "type" : "window", "x" : 15+66, "y" : 60+MENU_RANK_HEIGHT*5 + MENU_RANK_GAP*5+1, "width" : 115, "height" : 18, "style" : ("attach", "not_pick"),
 					"children" :
 					(
-						{ "name" : "rank6_name", "type":"text", "x":0, "y":0, "text": "�̸�6", "all_align" : "center", },
+						{ "name" : "rank6_name", "type":"text", "x":0, "y":0, "text": "ÀÌ¸§6", "all_align" : "center", },
 					),
 				},
 				{ 
@@ -344,7 +344,7 @@ window = {
 					"name" : "rank7_name_window", "type" : "window", "x" : 15+66, "y" : 60+MENU_RANK_HEIGHT*6 + MENU_RANK_GAP*6+1, "width" : 115, "height" : 18, "style" : ("attach", "not_pick"),
 					"children" :
 					(
-						{ "name" : "rank7_name", "type":"text", "x":0, "y":0, "text": "�̸�7", "all_align" : "center", },
+						{ "name" : "rank7_name", "type":"text", "x":0, "y":0, "text": "ÀÌ¸§7", "all_align" : "center", },
 					),
 				},
 				{ 
@@ -367,7 +367,7 @@ window = {
 					"name" : "rank8_name_window", "type" : "window", "x" : 15+66, "y" : 60+MENU_RANK_HEIGHT*7 + MENU_RANK_GAP*7+1, "width" : 115, "height" : 18, "style" : ("attach", "not_pick"),
 					"children" :
 					(
-						{ "name" : "rank8_name", "type":"text", "x":0, "y":0, "text": "�̸�8", "all_align" : "center", },
+						{ "name" : "rank8_name", "type":"text", "x":0, "y":0, "text": "ÀÌ¸§8", "all_align" : "center", },
 					),
 				},
 				{ 
@@ -390,7 +390,7 @@ window = {
 					"name" : "rank9_name_window", "type" : "window", "x" : 15+66, "y" : 60+MENU_RANK_HEIGHT*8 + MENU_RANK_GAP*8+1, "width" : 115, "height" : 18, "style" : ("attach", "not_pick"),
 					"children" :
 					(
-						{ "name" : "rank9_name", "type":"text", "x":0, "y":0, "text": "�̸�9", "all_align" : "center", },
+						{ "name" : "rank9_name", "type":"text", "x":0, "y":0, "text": "ÀÌ¸§9", "all_align" : "center", },
 					),
 				},
 				{ 
@@ -413,7 +413,7 @@ window = {
 					"name" : "rank10_name_window", "type" : "window", "x" : 15+66, "y" : 60+MENU_RANK_HEIGHT*9 + MENU_RANK_GAP*9+1, "width" : 115, "height" : 18, "style" : ("attach", "not_pick"),
 					"children" :
 					(
-						{ "name" : "rank10_name", "type":"text", "x":0, "y":0, "text": "�̸�10", "all_align" : "center", },
+						{ "name" : "rank10_name", "type":"text", "x":0, "y":0, "text": "ÀÌ¸§10", "all_align" : "center", },
 					),
 				},
 				{ 
@@ -436,7 +436,7 @@ window = {
 					"name" : "rank_my_name_window", "type" : "window", "x" : 15+66, "y" : 60+MENU_RANK_HEIGHT*10 + MENU_RANK_GAP*9+1+5, "width" : 115, "height" : 18, "style" : ("attach", "not_pick"),
 					"children" :
 					(
-						{ "name" : "rank_my_name", "type":"text", "x":0, "y":0, "text": "���̸�", "all_align" : "center", },
+						{ "name" : "rank_my_name", "type":"text", "x":0, "y":0, "text": "³»ÀÌ¸§", "all_align" : "center", },
 					),
 				},
 				{ 

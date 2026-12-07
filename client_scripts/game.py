@@ -852,7 +852,7 @@ class GameWindow(ui.ScriptWindow):
 		self.interface.RecvWhisper(name)
 
 	def OnRecvWhisperError(self, mode, name, line):
-		if localeInfo.WHISPER_ERROR.has_key(mode):
+		if (mode in localeInfo.WHISPER_ERROR):
 			chat.AppendWhisper(chat.WHISPER_TYPE_SYSTEM, name, localeInfo.WHISPER_ERROR[mode](name))
 		else:
 			chat.AppendWhisper(chat.WHISPER_TYPE_SYSTEM, name, "Whisper Unknown Error(mode=%d, name=%s)" % (mode, name))
@@ -903,10 +903,10 @@ class GameWindow(ui.ScriptWindow):
 	# END_OF_MINING
 
 	def OnCannotUseSkill(self, vid, type):
-		if localeInfo.USE_SKILL_ERROR_TAIL_DICT.has_key(type):
+		if (type in localeInfo.USE_SKILL_ERROR_TAIL_DICT):
 			textTail.RegisterInfoTail(vid, localeInfo.USE_SKILL_ERROR_TAIL_DICT[type])
 
-		if localeInfo.USE_SKILL_ERROR_CHAT_DICT.has_key(type):
+		if (type in localeInfo.USE_SKILL_ERROR_CHAT_DICT):
 			chat.AppendChat(chat.CHAT_TYPE_INFO, localeInfo.USE_SKILL_ERROR_CHAT_DICT[type])
 
 	def	OnCannotShotError(self, vid, type):
@@ -1674,7 +1674,7 @@ class GameWindow(ui.ScriptWindow):
 			resultCount = len(self.cubeInformation[npcVNUM])
 			requestCount = 7
 			modCount = resultCount % requestCount
-			splitCount = resultCount / requestCount
+			splitCount = resultCount // requestCount
 			for i in xrange(splitCount):
 				#print("/cube r_info %d %d" % (i * requestCount, requestCount))
 				net.SendChatPacket("/cube r_info %d %d" % (i * requestCount, requestCount))

@@ -35,7 +35,7 @@ if app.ENABLE_PREMIUM_PRIVATE_SHOP:
 
 				"children" :
 				(
-					## Áı icon( ÁÂÇ¥ Ç¥½Ã¿ë )
+					## ÃÃ½ icon( ÃÃ‚Ã‡Â¥ Ã‡Â¥Â½ÃƒÂ¿Ã« )
 					{
 						"name"	: "position_icon",
 						"type"	: "image",
@@ -44,7 +44,7 @@ if app.ENABLE_PREMIUM_PRIVATE_SHOP:
 						"image"	: ROOT_PATH + "position_icon.sub",
 					},
 					
-					## °³ÀÎ»óÁ¡ÀÌ¸§
+					## Â°Â³Ã€ÃÂ»Ã³ÃÂ¡Ã€ÃŒÂ¸Â§
 					{
 						"name" : "shop_name_text_window", "type" : "window", "style" : ("attach",), "x" : 27, "y" : 36, "width" : 158, "height" : 19,
 						"children" :
@@ -54,7 +54,7 @@ if app.ENABLE_PREMIUM_PRIVATE_SHOP:
 						),
 					},
 					
-					## ³»¿ë¾Ë¸²
+					## Â³Â»Â¿Ã«Â¾Ã‹Â¸Â²
 					{
 						"name" : "shop_notice_window", "type" : "window", "style" : ("attach",), "x" : 11, "y" : 55, "width" : 173, "height" : 19,
 						"children" :
@@ -111,7 +111,7 @@ if app.ENABLE_PREMIUM_PRIVATE_SHOP:
 						"down_image" : "d:/ymir work/ui/game/windows/tab_button_small_03.sub",
 					},
 					
-					## ¸ğ·¡ ½Ã°è
+					## Â¸Ã°Â·Â¡ Â½ÃƒÂ°Ã¨
 					{
 						"name"	: "sandglass_icon",
 						"type"	: "image",
@@ -120,7 +120,7 @@ if app.ENABLE_PREMIUM_PRIVATE_SHOP:
 						"image"	: ROOT_PATH + "sandglass_icon.sub",
 					},
 					
-					## ³²Àº ½Ã°£
+					## Â³Â²Ã€Âº Â½ÃƒÂ°Â£
 					{
 						"name" : "remain_time_text_window", "type" : "window", "style" : ("attach",), "x" : 40, "y" : 357, "width" : 137, "height" : 18,
 						"children" :
@@ -171,7 +171,7 @@ if app.ENABLE_PREMIUM_PRIVATE_SHOP:
 						),
 					},
 					
-					# ¼öÁ¤ÇÏ±â ¹öÆ°
+					# Â¼Ã¶ÃÂ¤Ã‡ÃÂ±Ã¢ Â¹Ã¶Ã†Â°
 					{
 						"name" : "modify_button",
 						"type" : "button",
@@ -184,7 +184,7 @@ if app.ENABLE_PREMIUM_PRIVATE_SHOP:
 						"down_image" : ROOT_PATH + "modify_button_down.sub",
 					},
 					
-					# »óÁ¡ Àç°³¼³
+					# Â»Ã³ÃÂ¡ Ã€Ã§Â°Â³Â¼Â³
 					{
 						"name" : "reopen_button",
 						"type" : "button",
@@ -197,7 +197,7 @@ if app.ENABLE_PREMIUM_PRIVATE_SHOP:
 						"down_image" : ROOT_PATH + "reopen_button_down.sub",
 					},
 					
-					# Á¤»êÇÏ±â ¹öÆ°
+					# ÃÂ¤Â»ÃªÃ‡ÃÂ±Ã¢ Â¹Ã¶Ã†Â°
 					{
 						"name" : "tax_adjustment_button",
 						"type" : "button",
@@ -210,7 +210,7 @@ if app.ENABLE_PREMIUM_PRIVATE_SHOP:
 						"down_image" : ROOT_PATH + "tax_adjustment_button_down.sub",
 					},
 					
-					# °³¼³ÇÑ »óÁ¡ ´İ±â ¹öÆ°
+					# Â°Â³Â¼Â³Ã‡Ã‘ Â»Ã³ÃÂ¡ Â´ÃÂ±Ã¢ Â¹Ã¶Ã†Â°
 					{
 						"name" : "shop_close_button",
 						"type" : "button",
