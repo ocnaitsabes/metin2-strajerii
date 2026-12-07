@@ -403,3 +403,9 @@
 
 - Clientul MartySama x32 are un snapshot local `#MartySama 5.9 DX9Ex/MartySama_x32-client-20261208.zip` (fișiere de executabil/config/locale/UI; resursele comune `pack`, `data` și celelalte junction-uri au rămas în locația folosită de clientul x64).
 - Scriptul de sync MartySama a fost adaptat pentru sursa x64 și arhiva x32. Push-ul repo-ului MartySama și sync-ul documentației către repo-ul M2Dev sunt încă în așteptare; nu șterge arhiva x32 până la confirmarea upload-ului.
+
+## GitHub sync (2026-12-08)
+
+- MartySama x64 și arhiva clientului x32 au fost publicate în `ocnaitsabes/metin2-strajerii`, commit `9ee4bde`. Copia ZIP locală a fost eliminată după push; resursele partajate x32/x64 au rămas la locul lor. Arhiva x32 din GitHub include executabilul și fișierele clientului/config/UI, nu și packurile/datele partajate.
+- Documentația M2Dev a fost publicată în `ocnaitsabes/metin2dev-2.0`, commit `dd0688e`; sursele erau deja sincronizate la commiturile locale.
+- `python314_static.lib` (99,7 MB) și binarele de build nu au fost publicate. Arhiva originală `.rar` de 1,74 GB rămâne locală până la o decizie privind GitHub Releases sau Git LFS.

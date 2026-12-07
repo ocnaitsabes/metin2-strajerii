@@ -34,7 +34,7 @@ if (-not (Test-Path (Join-Path $stageDir ".git"))) {
 }
 
 # Clean previous working files (preserve .git)
-Get-ChildItem -Path $stageDir -Force | Where-Object { $_.Name -ne ".git" } | Remove-Item -Recurse -Force
+Get-ChildItem -Path $stageDir -Force | Where-Object { $_.Name -notin @(".git", "archives") } | Remove-Item -Recurse -Force
 
 # Helper for clean robocopy (robocopy returns 0..7 on success)
 function Copy-CleanTree {

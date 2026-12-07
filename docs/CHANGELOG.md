@@ -596,3 +596,11 @@ Toate modificările de cod sunt izolate pe branch-uri/worktree-uri separate (`ma
 - În snapshotul MartySama, `db_prefix_remove.sh` cere acum `DB_PASSWORD` din environment în locul valorii implicite `password`; userul și prefixurile au valori implicite sigure pentru scriptul de migrare. Nu s-au rulat operațiuni SQL.
 - `metin2-client_x64` conține cod upstream Acce/Wolfman; utilizatorul a autorizat publicarea sursei cu notă documentară. Hook-urile sunt păstrate ca parte a snapshotului sursă, fără activare sau schimbare de gameplay în această operațiune.
 - Remote-urile locale sunt `ocnaitsabes/metin2-strajerii` și `ocnaitsabes/metin2dev-2.0`. Push-ul este încă pending din cauza restricției de rețea a sandbox-ului; se va verifica și publica după aprobarea escaladării.
+
+## [OpenAI] 2026-12-08 — Push-uri GitHub finalizate
+
+- MartySama: commitul `9ee4bde` a fost publicat pe `main` în `ocnaitsabes/metin2-strajerii`. Repo-ul are acum clientul x64 în locul arborelui x32, sursele serverului/configurațiile șablon, documentația și arhiva x32 în `archives/`. Arhiva include fișierele clientului x32, nu duplică resursele partajate folosite de x64. Copia locală ZIP a fost eliminată după push; instalarea x32 existentă nu a fost ștearsă.
+- M2Dev: commitul `dd0688e` a fost publicat pe `main` în `ocnaitsabes/metin2dev-2.0`; documentele actualizate sunt sincronizate. Sursele din repo erau deja la commiturile locale `server@a047361`, `client@648aff4`.
+- Pentru MartySama x64, nu au fost incluse binare `.exe/.dll/.lib`, builduri sau chei. Biblioteca `python314_static.lib` (99,7 MB) este exclusă de limita normală GitHub. Scriptul de migrare SQL folosește acum `DB_PASSWORD` din environment. Niciun binar nu a fost compilat sau instalat.
+- Sursa clientului x64 păstrează hook-urile upstream Acce/Wolfman conform instrucțiunii ulterioare de publicare; această operațiune nu activează sistemele în gameplay.
+- Arhiva originală x32 `.rar` de 1,74 GB rămâne locală; nu a fost încărcată în Git. Opțiunea de distribuire potrivită pentru fișiere atât de mari este un asset GitHub Release (sub 2 GiB/fișier), sau Git LFS cu atenție la cotele de stocare/bandwidth.
